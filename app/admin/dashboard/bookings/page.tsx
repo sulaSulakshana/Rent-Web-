@@ -22,6 +22,7 @@ export default async function BookingsPage() {
   const confirmedBookings = getCount("CONFIRMED");
   const rejectedBookings = getCount("REJECTED");
   const completedBookings = getCount("COMPLETED");
+  const cancelledBookings = getCount("CANCELLED");
 
   return (
     <div className="space-y-6">
@@ -82,6 +83,12 @@ export default async function BookingsPage() {
             {completedBookings}
           </p>
         </div>
+        <div className="rounded-xl border border-gray-200 bg-white p-5">
+  <p className="text-sm font-medium text-gray-500">Cancelled</p>
+  <p className="mt-2 text-3xl font-bold text-gray-600">
+    {cancelledBookings}
+  </p>
+</div>
       </div>
 
       {/* Bookings Table */}
