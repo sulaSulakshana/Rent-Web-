@@ -22,6 +22,7 @@ import {
   Menu,
   X,
   Tags,
+  ChartNoAxesCombined,
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
@@ -84,6 +85,12 @@ const navigation: NavigationItem[] = [
   {
     label: "Inquiries",
     icon: MessageSquare,
+    href: "/admin/dashboard/inquiries",
+  },
+  {
+    label: "Reports",
+    icon: ChartNoAxesCombined,
+    href: "/admin/dashboard/reports",
   },
   {
     label: "Settings",
@@ -145,17 +152,21 @@ export default function AdminLayout({
   const pageTitle =
     pathname === "/admin/dashboard"
       ? "Dashboard Overview"
-      : pathname.startsWith("/admin/dashboard/bookings")
-        ? "Booking Management"
-        : pathname.startsWith("/admin/dashboard/content/categories")
-          ? "Service Categories"
-          : pathname.startsWith("/admin/dashboard/content/services")
-            ? "Services Management"
-            : pathname.startsWith("/admin/dashboard/content/gallery")
-              ? "Gallery Management"
-              : pathname.startsWith("/admin/dashboard/content/pages")
-                ? "Website Pages"
-                : "Admin Management";
+      : pathname.startsWith("/admin/dashboard/reports")
+        ? "Reports & Exports"
+        : pathname.startsWith("/admin/dashboard/inquiries")
+          ? "Inquiry Management"
+          : pathname.startsWith("/admin/dashboard/bookings")
+            ? "Booking Management"
+            : pathname.startsWith("/admin/dashboard/content/categories")
+              ? "Service Categories"
+              : pathname.startsWith("/admin/dashboard/content/services")
+                ? "Services Management"
+                : pathname.startsWith("/admin/dashboard/content/gallery")
+                  ? "Gallery Management"
+                  : pathname.startsWith("/admin/dashboard/content/pages")
+                    ? "Website Pages"
+                    : "Admin Management";
 
   function Sidebar({ mobile = false }: { mobile?: boolean }) {
     return (
