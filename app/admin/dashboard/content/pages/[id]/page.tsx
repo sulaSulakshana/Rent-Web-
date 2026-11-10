@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/admin/require-admin";
 import { getPageById } from "@/lib/prisma/pages";
 
 import SectionEditButton from "./section-edit-button";
+import PageStatusForm from "./page-status-form";
 
 export const instant = false;
 
@@ -61,12 +62,16 @@ export default async function PageDetails({
             </p>
           </div>
 
-          <div>
-            <p className="text-sm text-gray-500">Publishing Status</p>
-            <p className="mt-1 font-semibold text-gray-900">
-              {page.status}
-            </p>
-          </div>
+       <div>
+  <p className="text-sm text-gray-500">Publishing Status</p>
+  <p className="mt-1 font-semibold text-gray-900">
+    {page.status}
+  </p>
+</div>
+<PageStatusForm
+  pageId={page.id}
+  currentStatus={page.status}
+/>
 
           <div>
             <p className="text-sm text-gray-500">Total Sections</p>
@@ -148,9 +153,18 @@ export default async function PageDetails({
                   </p>
                 )}
 
-                {section.imageUrl && (
+                {(section.imageUrl || section.sectionKey === "hero") && (
                   <p className="mt-2 break-all text-xs text-blue-600">
-                    Image: {section.imageUrl}
+                    {section.sectionKey === "hero"
+                      ? "Hero video: "
+                      : "Image: "}
+                    {section.sectionKey === "hero"
+                      ? section.imageUrl?.split(/[?#]/, 1)[0]
+                          .toLowerCase()
+                          .endsWith(".mp4")
+                        ? section.imageUrl
+                        : "/videos/hero.mp4"
+                      : section.imageUrl}
                   </p>
                 )}
 

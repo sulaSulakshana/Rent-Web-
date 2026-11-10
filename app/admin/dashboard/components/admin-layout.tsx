@@ -8,7 +8,6 @@ import Link from "next/link";
 import {
   LayoutDashboard,
   Home,
-  Info,
   BriefcaseBusiness,
   Images,
   FileText,
@@ -56,10 +55,6 @@ const navigation: NavigationItem[] = [
     href: "/admin/dashboard/content/pages",
   },
   {
-    label: "About Page",
-    icon: Info,
-  },
-  {
     label: "Services",
     icon: BriefcaseBusiness,
     href: "/admin/dashboard/content/services",
@@ -72,10 +67,12 @@ const navigation: NavigationItem[] = [
   {
     label: "Blog",
     icon: FileText,
+    href: "/admin/dashboard/content/blog",
   },
   {
     label: "Reviews",
     icon: Star,
+    href: "/admin/dashboard/content/testimonials",
   },
   {
     label: "Bookings",
@@ -95,6 +92,7 @@ const navigation: NavigationItem[] = [
   {
     label: "Settings",
     icon: Settings,
+    href: "/admin/dashboard/settings",
   },
 ];
 
@@ -158,15 +156,21 @@ export default function AdminLayout({
           ? "Inquiry Management"
           : pathname.startsWith("/admin/dashboard/bookings")
             ? "Booking Management"
-            : pathname.startsWith("/admin/dashboard/content/categories")
-              ? "Service Categories"
-              : pathname.startsWith("/admin/dashboard/content/services")
-                ? "Services Management"
-                : pathname.startsWith("/admin/dashboard/content/gallery")
-                  ? "Gallery Management"
-                  : pathname.startsWith("/admin/dashboard/content/pages")
-                    ? "Website Pages"
-                    : "Admin Management";
+            : pathname.startsWith("/admin/dashboard/settings")
+              ? "Website Settings"
+              : pathname.startsWith("/admin/dashboard/content/categories")
+                ? "Service Categories"
+                : pathname.startsWith("/admin/dashboard/content/services")
+                  ? "Services Management"
+                  : pathname.startsWith("/admin/dashboard/content/gallery")
+                    ? "Gallery Management"
+                    : pathname.startsWith("/admin/dashboard/content/testimonials")
+                      ? "Reviews Management"
+                      : pathname.startsWith("/admin/dashboard/content/blog")
+                        ? "Blog Management"
+                        : pathname.startsWith("/admin/dashboard/content/pages")
+                          ? "Website Pages"
+                          : "Admin Management";
 
   function Sidebar({ mobile = false }: { mobile?: boolean }) {
     return (

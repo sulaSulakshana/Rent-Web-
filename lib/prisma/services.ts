@@ -200,3 +200,44 @@ export async function updateServiceStatus(
     throw new Error("Unable to update service status.");
   }
 }
+// ==========================================
+// 8. GET PUBLISHED SERVICES FOR HOME PAGE
+// ==========================================
+
+export async function getPublishedServices() {
+  try {
+    return await prisma.service.findMany({
+      where: {
+        status: "PUBLISHED",
+      },
+      include: {
+        category: true,
+      },
+      orderBy: [
+        { isFeatured: "desc" },
+        { sortOrder: "asc" },
+        { createdAt: "desc" },
+      ],
+      take: 6,
+    });
+  } catch (error) {
+    console.error("Failed to fetch published services:", error);
+    throw new Error("Unable to load published services.");
+  }
+}
+export async function getPublishedServiceBySlug(slug: string) {
+  try {
+    return await prisma.service.findFirst({
+      where: {
+        slug,
+        status: "PUBLISHED",
+      },
+      include: {
+        category: true,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to fetch published service:", error);
+    throw new Error("Unable to load service details.");
+  }
+}
