@@ -39,61 +39,17 @@ type NavigationItem = {
 };
 
 const navigation: NavigationItem[] = [
-  {
-    label: "Dashboard",
-    icon: LayoutDashboard,
-    href: "/admin/dashboard",
-  },
-  {
-    label: "Service Categories",
-    icon: Tags,
-    href: "/admin/dashboard/content/categories",
-  },
-  {
-    label: "Home Page",
-    icon: Home,
-    href: "/admin/dashboard/content/pages",
-  },
-  {
-    label: "Services",
-    icon: BriefcaseBusiness,
-    href: "/admin/dashboard/content/services",
-  },
-  {
-    label: "Gallery",
-    icon: Images,
-    href: "/admin/dashboard/content/gallery",
-  },
-  {
-    label: "Blog",
-    icon: FileText,
-    href: "/admin/dashboard/content/blog",
-  },
-  {
-    label: "Reviews",
-    icon: Star,
-    href: "/admin/dashboard/content/testimonials",
-  },
-  {
-    label: "Bookings",
-    icon: CalendarDays,
-    href: "/admin/dashboard/bookings",
-  },
-  {
-    label: "Inquiries",
-    icon: MessageSquare,
-    href: "/admin/dashboard/inquiries",
-  },
-  {
-    label: "Reports",
-    icon: ChartNoAxesCombined,
-    href: "/admin/dashboard/reports",
-  },
-  {
-    label: "Settings",
-    icon: Settings,
-    href: "/admin/dashboard/settings",
-  },
+  { label: "Dashboard", icon: LayoutDashboard, href: "/admin/dashboard" },
+  { label: "Service Categories", icon: Tags, href: "/admin/dashboard/content/categories" },
+  { label: "Home Page", icon: Home, href: "/admin/dashboard/content/pages" },
+  { label: "Services", icon: BriefcaseBusiness, href: "/admin/dashboard/content/services" },
+  { label: "Gallery", icon: Images, href: "/admin/dashboard/content/gallery" },
+  { label: "Blog", icon: FileText, href: "/admin/dashboard/content/blog" },
+  { label: "Reviews", icon: Star, href: "/admin/dashboard/content/testimonials" },
+  { label: "Bookings", icon: CalendarDays, href: "/admin/dashboard/bookings" },
+  { label: "Inquiries", icon: MessageSquare, href: "/admin/dashboard/inquiries" },
+  { label: "Reports", icon: ChartNoAxesCombined, href: "/admin/dashboard/reports" },
+  { label: "Settings", icon: Settings, href: "/admin/dashboard/settings" },
 ];
 
 type AdminLayoutProps = {
@@ -178,18 +134,18 @@ export default function AdminLayout({
         id={mobile ? "mobile-admin-sidebar" : "desktop-admin-sidebar"}
         className={
           mobile
-            ? "fixed inset-y-0 left-0 z-50 flex h-screen w-72 flex-col overflow-y-auto bg-slate-950 px-5 py-6 text-white shadow-2xl lg:hidden"
-            : "hidden min-h-screen w-64 shrink-0 flex-col bg-slate-950 px-5 py-6 text-white lg:flex"
+            ? "fixed inset-y-0 left-0 z-50 flex h-screen w-72 flex-col overflow-y-auto border-r border-white/10 bg-[#0B1F3A] px-5 py-6 text-white shadow-2xl lg:hidden"
+            : "fixed inset-y-0 left-0 z-30 hidden h-screen w-64 flex-col overflow-y-auto border-r border-white/10 bg-[#0B1F3A] px-5 py-6 text-white shadow-xl lg:flex"
         }
       >
         {/* Logo */}
-        <div className="mb-7 flex items-start justify-between">
+        <div className="mb-8 flex items-start justify-between border-b border-white/10 pb-6">
           <div>
-            <h1 className="text-3xl font-bold">
-              Rent<span className="text-blue-400">.lk</span>
+            <h1 className="text-3xl font-black tracking-tight text-white">
+              Rent<span className="text-cyan-400">.lk</span>
             </h1>
 
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs font-medium tracking-wide text-slate-400">
               Administration Panel
             </p>
           </div>
@@ -199,48 +155,19 @@ export default function AdminLayout({
               type="button"
               onClick={closeMobileMenu}
               aria-label="Close navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
               <X size={20} />
             </button>
           )}
         </div>
 
-        {/* Logout */}
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={isLoggingOut}
-          className="mb-5 flex min-h-12 w-full items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 disabled:opacity-60"
-        >
-          {isLoggingOut ? (
-            <>
-              <Loader2 size={19} className="animate-spin" />
-              Logging out...
-            </>
-          ) : (
-            <>
-              <LogOut size={19} />
-              Logout
-            </>
-          )}
-        </button>
-
-        {logoutError && (
-          <p
-            role="alert"
-            className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300"
-          >
-            {logoutError}
-          </p>
-        )}
-
         {/* Navigation */}
-        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Main Menu
-        </p>
+        <div className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
+          Main Navigation
+        </div>
 
-        <nav className="space-y-1">
+        <nav className="space-y-1.5">
           {navigation.map((item) => {
             const Icon = item.icon;
 
@@ -260,10 +187,8 @@ export default function AdminLayout({
                   className="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500"
                 >
                   <Icon size={19} />
-
                   <span>{item.label}</span>
-
-                  <span className="ml-auto text-[10px] text-slate-600">
+                  <span className="ml-auto text-[10px] text-slate-500">
                     Soon
                   </span>
                 </div>
@@ -276,30 +201,63 @@ export default function AdminLayout({
                 href={item.href}
                 onClick={closeMobileMenu}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${
+                className={`group flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-all duration-200 ${
                   isActive
-                    ? "bg-blue-600 font-semibold text-white shadow-lg shadow-blue-950/30"
-                    : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                    ? "bg-blue-500 font-bold text-white shadow-lg shadow-blue-950/30 ring-1 ring-blue-400/30"
+                    : "text-slate-300 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Icon size={19} />
+                <Icon
+                  size={19}
+                  className={`shrink-0 transition ${
+                    isActive
+                      ? "text-white"
+                      : "text-slate-400 group-hover:text-cyan-300"
+                  }`}
+                />
 
                 <span>{item.label}</span>
+
+                {isActive && (
+                  <span className="ml-auto h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.8)]" />
+                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Admin Profile */}
-        <div className="mt-auto rounded-2xl border border-slate-800 bg-slate-900 p-4">
-          <p className="text-sm font-semibold">{adminName}</p>
+        {/* Bottom Section */}
+        <div className="mt-auto space-y-3 border-t border-white/10 pt-6">
+          {logoutError && (
+            <p
+              role="alert"
+              className="rounded-xl border border-red-400/20 bg-red-500/10 p-3 text-xs text-red-300"
+            >
+              {logoutError}
+            </p>
+          )}
 
-          <p className="mt-1 break-all text-xs text-slate-400">
-            {admin.email}
-          </p>
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={isLoggingOut}
+            className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-300 transition hover:border-red-400/30 hover:bg-red-500/15 hover:text-red-300 disabled:opacity-60"
+          >
+            {isLoggingOut ? (
+              <>
+                <Loader2 size={19} className="animate-spin" />
+                Logging out...
+              </>
+            ) : (
+              <>
+                <LogOut size={19} />
+                Logout
+              </>
+            )}
+          </button>
 
-          <p className="mt-2 text-xs font-medium text-blue-400">
-            {admin.role}
+          <p className="text-center text-[10px] font-medium tracking-wider text-slate-500">
+            RENT.LK ADMIN PANEL
           </p>
         </div>
       </aside>
@@ -307,7 +265,8 @@ export default function AdminLayout({
   }
 
   return (
-    <main className="min-h-screen bg-slate-100 lg:flex">
+    <main className="h-screen overflow-hidden bg-[#f5f8ff] lg:flex">
+      {/* Desktop Sidebar */}
       <Sidebar />
 
       {/* Mobile Navigation */}
@@ -317,16 +276,17 @@ export default function AdminLayout({
             type="button"
             aria-label="Close navigation menu"
             onClick={closeMobileMenu}
-            className="absolute inset-0 h-full w-full bg-slate-950/60"
+            className="absolute inset-0 h-full w-full bg-slate-950/60 backdrop-blur-sm"
           />
 
           <Sidebar mobile />
         </div>
       )}
 
-      <section className="min-w-0 flex-1">
+      {/* Main Content Area */}
+      <section className="flex h-screen min-w-0 flex-1 flex-col overflow-hidden lg:ml-64">
         {/* Header */}
-        <header className="flex min-h-20 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-8">
+        <header className="relative z-20 flex min-h-20 shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-4 shadow-[0_4px_20px_rgba(15,23,42,0.03)] backdrop-blur-xl sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -334,7 +294,7 @@ export default function AdminLayout({
               aria-label="Open navigation menu"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-admin-sidebar"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 lg:hidden"
             >
               <Menu size={21} />
             </button>
@@ -344,7 +304,7 @@ export default function AdminLayout({
                 RENT.LK / ADMIN
               </p>
 
-              <h2 className="mt-1 truncate text-xl font-bold text-slate-900 sm:text-2xl">
+              <h2 className="mt-1 truncate text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
                 {pageTitle}
               </h2>
             </div>
@@ -361,7 +321,7 @@ export default function AdminLayout({
               <Bell size={19} />
             </button>
 
-            <div className="hidden items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 sm:flex">
+            <div className="hidden items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 sm:flex">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
                 {adminInitial}
               </div>
@@ -379,8 +339,10 @@ export default function AdminLayout({
           </div>
         </header>
 
-        {/* Page Content */}
-        <div className="p-4 sm:p-8">{children}</div>
+        {/* Page Content - Only This Area Scrolls */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-8">
+          {children}
+        </div>
       </section>
     </main>
   );

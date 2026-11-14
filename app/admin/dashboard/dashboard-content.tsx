@@ -1,16 +1,14 @@
-
 "use client";
 
 import Link from "next/link";
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import {
   LayoutDashboard,
-  Home,
   BriefcaseBusiness,
   Images,
   FileText,
   MessageSquare,
-  Clock3,
   Tags,
   CalendarCheck,
   CheckCircle2,
@@ -26,15 +24,12 @@ import {
 
 type AdminInfo = {
   fullName: string | null;
-  email: string;
-  role: string;
 };
 
 type DashboardStats = {
   totalServices: number;
   totalGalleryImages: number;
   totalBlogPosts: number;
-  totalPortfolioProjects: number;
   totalInquiries: number;
   totalBookings: number;
 
@@ -60,82 +55,11 @@ type MonthlyAnalytics = {
   inquiries: number;
 };
 
-type RecentActivity = {
-  id: string;
-  type:
-    | "service"
-    | "gallery"
-    | "blog"
-    | "portfolio"
-    | "inquiry"
-    | "booking";
-  description: string;
-  createdAt: string;
-};
-
 type DashboardContentProps = {
   admin: AdminInfo;
   stats: DashboardStats;
-  recentActivities: RecentActivity[];
   monthlyAnalytics: MonthlyAnalytics[];
 };
-
-// ==========================================
-// ACTIVITY CONFIGURATION
-// ==========================================
-
-const activityConfig = {
-  service: {
-    label: "Service Added",
-    icon: BriefcaseBusiness,
-    style: "bg-blue-50 text-blue-600",
-  },
-
-  gallery: {
-    label: "Gallery Item Added",
-    icon: Images,
-    style: "bg-purple-50 text-purple-600",
-  },
-
-  blog: {
-    label: "Blog Post Added",
-    icon: FileText,
-    style: "bg-green-50 text-green-600",
-  },
-
-  portfolio: {
-    label: "Portfolio Project Added",
-    icon: Home,
-    style: "bg-orange-50 text-orange-600",
-  },
-
-  inquiry: {
-    label: "New Customer Inquiry",
-    icon: MessageSquare,
-    style: "bg-emerald-50 text-emerald-600",
-  },
-
-  booking: {
-    label: "New Rental Booking",
-    icon: CalendarCheck,
-    style: "bg-amber-50 text-amber-600",
-  },
-};
-
-// ==========================================
-// DATE FORMAT
-// ==========================================
-
-function formatActivityDate(date: string) {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "Asia/Colombo",
-  }).format(new Date(date));
-}
 
 // ==========================================
 // REUSABLE STAT CARD
@@ -157,9 +81,7 @@ function StatCard({
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-slate-500">
-          {title}
-        </span>
+        <span className="text-sm font-medium text-slate-500">{title}</span>
 
         <div className={`rounded-xl p-2 ${iconStyle}`}>
           <Icon size={22} />
@@ -170,9 +92,7 @@ function StatCard({
         {value.toLocaleString("en-US")}
       </h3>
 
-      <p className="mt-2 text-xs text-slate-400">
-        {description}
-      </p>
+      <p className="mt-2 text-xs text-slate-400">{description}</p>
     </div>
   );
 }
@@ -205,17 +125,10 @@ function StatusCard({
 // MONTHLY ANALYTICS CHART
 // ==========================================
 
-function MonthlyAnalyticsChart({
-  data,
-}: {
-  data: MonthlyAnalytics[];
-}) {
+function MonthlyAnalyticsChart({ data }: { data: MonthlyAnalytics[] }) {
   const maxValue = Math.max(
     1,
-    ...data.flatMap((item) => [
-      item.bookings,
-      item.inquiries,
-    ])
+    ...data.flatMap((item) => [item.bookings, item.inquiries]),
   );
 
   return (
@@ -227,9 +140,7 @@ function MonthlyAnalyticsChart({
           </div>
 
           <div>
-            <h3 className="font-bold text-slate-900">
-              Monthly Analytics
-            </h3>
+            <h3 className="font-bold text-slate-900">Monthly Analytics</h3>
 
             <p className="mt-1 text-xs text-slate-500">
               Booking and inquiry activity over the last 6 months.
@@ -247,16 +158,12 @@ function MonthlyAnalyticsChart({
       <div className="mb-6 flex flex-wrap items-center gap-5">
         <div className="flex items-center gap-2">
           <span className="h-3 w-3 rounded-sm bg-blue-600" />
-          <span className="text-xs font-medium text-slate-600">
-            Bookings
-          </span>
+          <span className="text-xs font-medium text-slate-600">Bookings</span>
         </div>
 
         <div className="flex items-center gap-2">
           <span className="h-3 w-3 rounded-sm bg-emerald-500" />
-          <span className="text-xs font-medium text-slate-600">
-            Inquiries
-          </span>
+          <span className="text-xs font-medium text-slate-600">Inquiries</span>
         </div>
       </div>
 
@@ -276,10 +183,7 @@ function MonthlyAnalyticsChart({
                 : 0;
 
             return (
-              <div
-                key={item.month}
-                className="min-w-0"
-              >
+              <div key={item.month} className="min-w-0">
                 <div className="mb-2 flex h-44 items-end justify-center gap-1 border-b border-slate-200 px-1 sm:gap-2">
                   <div className="flex h-full w-full max-w-7 items-end">
                     <div
@@ -321,16 +225,117 @@ function MonthlyAnalyticsChart({
         </div>
       ) : (
         <div className="rounded-xl bg-slate-50 px-4 py-10 text-center">
-          <BarChart3
-            className="mx-auto mb-2 text-slate-400"
-            size={28}
-          />
+          <BarChart3 className="mx-auto mb-2 text-slate-400" size={28} />
 
           <p className="text-sm font-medium text-slate-600">
             No monthly analytics available.
           </p>
         </div>
       )}
+    </section>
+  );
+}
+
+type PieChartDatum = {
+  name: string;
+  value: number;
+  color: string;
+};
+
+function StatusPieChart({
+  title,
+  description,
+  data,
+}: {
+  title: string;
+  description: string;
+  data: PieChartDatum[];
+}) {
+  const total = data.reduce((sum, item) => sum + item.value, 0);
+
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-4">
+        <h3 className="font-bold text-slate-900">{title}</h3>
+        <p className="mt-1 text-xs text-slate-500">{description}</p>
+      </div>
+
+      <div className="grid items-center gap-3 sm:grid-cols-2">
+        <div className="relative h-56 min-w-0">
+          {total > 0 ? (
+            <>
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={data}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={62}
+                    outerRadius={88}
+                    paddingAngle={3}
+                    stroke="none"
+                  >
+                    {data.map((item) => (
+                      <Cell key={item.name} fill={item.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    formatter={(value) => Number(value).toLocaleString("en-US")}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+
+              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-xs font-medium text-slate-500">
+                  Total
+                </span>
+                <span className="mt-1 text-2xl font-bold text-slate-900">
+                  {total.toLocaleString("en-US")}
+                </span>
+              </div>
+            </>
+          ) : (
+            <div className="flex h-full items-center justify-center rounded-xl bg-slate-50 text-sm text-slate-500">
+              No records yet
+            </div>
+          )}
+        </div>
+
+        <ul className="space-y-3">
+          {data.map((item) => {
+            const percentage =
+              total > 0 ? Math.round((item.value / total) * 100) : 0;
+
+            return (
+              <li
+                key={item.name}
+                className="flex items-center justify-between gap-3"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <span className="truncate text-sm text-slate-600">
+                    {item.name}
+                  </span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="text-sm font-semibold text-slate-900">
+                    {item.value.toLocaleString("en-US")}
+                  </span>
+                  <span className="ml-2 text-xs text-slate-400">
+                    {percentage}%
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -342,28 +347,57 @@ function MonthlyAnalyticsChart({
 export default function DashboardContent({
   admin,
   stats,
-  recentActivities,
   monthlyAnalytics,
 }: DashboardContentProps) {
   const adminName = admin.fullName?.trim() || "Administrator";
+  const bookingStatusData: PieChartDatum[] = [
+    { name: "Pending", value: stats.bookingCounts.pending, color: "#f59e0b" },
+    {
+      name: "Confirmed",
+      value: stats.bookingCounts.confirmed,
+      color: "#22c55e",
+    },
+    { name: "Rejected", value: stats.bookingCounts.rejected, color: "#ef4444" },
+    {
+      name: "Cancelled",
+      value: stats.bookingCounts.cancelled,
+      color: "#94a3b8",
+    },
+    {
+      name: "Completed",
+      value: stats.bookingCounts.completed,
+      color: "#3b82f6",
+    },
+  ];
+  const inquiryStatusData: PieChartDatum[] = [
+    { name: "New", value: stats.inquiryCounts.new, color: "#3b82f6" },
+    {
+      name: "In Progress",
+      value: stats.inquiryCounts.inProgress,
+      color: "#f59e0b",
+    },
+    {
+      name: "Responded",
+      value: stats.inquiryCounts.responded,
+      color: "#22c55e",
+    },
+    { name: "Closed", value: stats.inquiryCounts.closed, color: "#94a3b8" },
+  ];
 
   return (
     <div className="mx-auto max-w-7xl">
-
       {/* WELCOME SECTION */}
 
       <div className="mb-7 rounded-2xl bg-gradient-to-r from-blue-700 to-blue-500 p-5 text-white shadow-lg sm:p-6">
-        <p className="text-sm text-blue-100">
-          Welcome to Rent.lk
-        </p>
+        <p className="text-sm text-blue-100">Welcome to Rent.lk</p>
 
         <h3 className="mt-2 text-xl font-bold sm:text-2xl">
           Hello, {adminName}!
         </h3>
 
         <p className="mt-2 max-w-xl text-sm leading-6 text-blue-100">
-          Manage website content, rental services, gallery images,
-          bookings and customer inquiries from your dashboard.
+          Manage website content, rental services, gallery images, bookings and
+          customer inquiries from your dashboard.
         </p>
       </div>
 
@@ -371,9 +405,7 @@ export default function DashboardContent({
 
       <div className="mb-7">
         <div className="mb-4">
-          <h3 className="text-lg font-bold text-slate-900">
-            Quick Actions
-          </h3>
+          <h3 className="text-lg font-bold text-slate-900">Quick Actions</h3>
 
           <p className="mt-1 text-sm text-slate-500">
             Quickly access your dashboard management tools.
@@ -381,7 +413,6 @@ export default function DashboardContent({
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
           <Link
             href="/admin/dashboard/content/categories"
             className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
@@ -410,9 +441,7 @@ export default function DashboardContent({
             </div>
 
             <div>
-              <h4 className="font-semibold text-slate-900">
-                Manage Bookings
-              </h4>
+              <h4 className="font-semibold text-slate-900">Manage Bookings</h4>
 
               <p className="mt-1 text-xs text-slate-500">
                 View and manage rental bookings
@@ -429,9 +458,7 @@ export default function DashboardContent({
             </div>
 
             <div>
-              <h4 className="font-semibold text-slate-900">
-                Manage Inquiries
-              </h4>
+              <h4 className="font-semibold text-slate-900">Manage Inquiries</h4>
 
               <p className="mt-1 text-xs text-slate-500">
                 View customer messages
@@ -448,16 +475,13 @@ export default function DashboardContent({
             </div>
 
             <div>
-              <h4 className="font-semibold text-slate-900">
-                Dashboard
-              </h4>
+              <h4 className="font-semibold text-slate-900">Dashboard</h4>
 
               <p className="mt-1 text-xs text-slate-500">
                 View dashboard overview
               </p>
             </div>
           </Link>
-
         </div>
       </div>
 
@@ -474,8 +498,7 @@ export default function DashboardContent({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             title="Total Services"
             value={stats.totalServices}
@@ -501,21 +524,12 @@ export default function DashboardContent({
           />
 
           <StatCard
-            title="Portfolio Projects"
-            value={stats.totalPortfolioProjects}
-            description="Total database records"
-            icon={Home}
-            iconStyle="bg-orange-50 text-orange-600"
-          />
-
-          <StatCard
             title="Customer Inquiries"
             value={stats.totalInquiries}
             description="Total customer inquiries"
             icon={MessageSquare}
             iconStyle="bg-emerald-50 text-emerald-600"
           />
-
         </div>
       </section>
 
@@ -543,7 +557,6 @@ export default function DashboardContent({
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-
           <StatusCard
             title="Pending"
             value={stats.bookingCounts.pending}
@@ -573,7 +586,6 @@ export default function DashboardContent({
             value={stats.bookingCounts.completed}
             color="text-blue-600"
           />
-
         </div>
       </section>
 
@@ -591,7 +603,6 @@ export default function DashboardContent({
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
           <StatusCard
             title="New Inquiries"
             value={stats.inquiryCounts.new}
@@ -615,7 +626,6 @@ export default function DashboardContent({
             value={stats.inquiryCounts.closed}
             color="text-slate-600"
           />
-
         </div>
       </section>
 
@@ -632,9 +642,7 @@ export default function DashboardContent({
           </div>
 
           <div>
-            <h3 className="font-bold text-slate-900">
-              Business Overview
-            </h3>
+            <h3 className="font-bold text-slate-900">Business Overview</h3>
 
             <p className="mt-1 text-xs text-slate-500">
               Current booking and inquiry workload.
@@ -643,13 +651,10 @@ export default function DashboardContent({
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-
           <div className="rounded-xl bg-amber-50 p-4">
             <div className="flex items-center gap-2 text-amber-700">
               <AlertCircle size={18} />
-              <span className="text-sm font-medium">
-                Pending Bookings
-              </span>
+              <span className="text-sm font-medium">Pending Bookings</span>
             </div>
 
             <p className="mt-2 text-2xl font-bold text-amber-800">
@@ -660,9 +665,7 @@ export default function DashboardContent({
           <div className="rounded-xl bg-blue-50 p-4">
             <div className="flex items-center gap-2 text-blue-700">
               <MessageSquare size={18} />
-              <span className="text-sm font-medium">
-                New Inquiries
-              </span>
+              <span className="text-sm font-medium">New Inquiries</span>
             </div>
 
             <p className="mt-2 text-2xl font-bold text-blue-800">
@@ -673,9 +676,7 @@ export default function DashboardContent({
           <div className="rounded-xl bg-green-50 p-4">
             <div className="flex items-center gap-2 text-green-700">
               <CheckCircle2 size={18} />
-              <span className="text-sm font-medium">
-                Confirmed Bookings
-              </span>
+              <span className="text-sm font-medium">Confirmed Bookings</span>
             </div>
 
             <p className="mt-2 text-2xl font-bold text-green-800">
@@ -686,160 +687,45 @@ export default function DashboardContent({
           <div className="rounded-xl bg-red-50 p-4">
             <div className="flex items-center gap-2 text-red-700">
               <XCircle size={18} />
-              <span className="text-sm font-medium">
-                Rejected Bookings
-              </span>
+              <span className="text-sm font-medium">Rejected Bookings</span>
             </div>
 
             <p className="mt-2 text-2xl font-bold text-red-800">
               {stats.bookingCounts.rejected.toLocaleString("en-US")}
             </p>
           </div>
-
         </div>
       </section>
 
-      {/* BOTTOM SECTIONS */}
+      {/* STATUS ANALYSIS */}
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-
-        {/* RECENT ACTIVITY */}
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="mb-5 flex items-center justify-between">
-            <div>
-              <h3 className="font-bold text-slate-900">
-                Recent Activity
-              </h3>
-
-              <p className="mt-1 text-xs text-slate-400">
-                Latest records from your database
-              </p>
-            </div>
-
-            <Clock3 size={19} className="text-slate-400" />
-          </div>
-
-          <div className="space-y-5">
-            {recentActivities.length > 0 ? (
-              recentActivities.map((activity) => {
-                const config = activityConfig[activity.type];
-                const Icon = config.icon;
-
-                return (
-                  <div
-                    key={activity.id}
-                    className="flex items-start gap-3"
-                  >
-                    <div className={`rounded-xl p-2 ${config.style}`}>
-                      <Icon size={18} />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-800">
-                        {config.label}
-                      </p>
-
-                      <p className="mt-1 break-words text-sm text-slate-600">
-                        {activity.description}
-                      </p>
-
-                      <p className="mt-1 text-xs text-slate-400">
-                        {formatActivityDate(activity.createdAt)}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })
-            ) : (
-              <div className="rounded-xl bg-slate-50 px-4 py-8 text-center">
-                <Clock3
-                  className="mx-auto mb-2 text-slate-400"
-                  size={24}
-                />
-
-                <p className="text-sm font-medium text-slate-600">
-                  No recent records yet.
-                </p>
-
-                <p className="mt-1 text-xs text-slate-400">
-                  New services, bookings and inquiries will appear here.
-                </p>
-              </div>
-            )}
-          </div>
+      <section className="mb-8">
+        <div className="mb-4">
+          <h3 className="text-lg font-bold text-slate-900">Status Analysis</h3>
+          <p className="mt-1 text-sm text-slate-500">
+            Distribution of booking and customer inquiry statuses.
+          </p>
         </div>
 
-        {/* PROJECT INFORMATION */}
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h3 className="mb-5 font-bold text-slate-900">
-            Project Information
-          </h3>
-
-          <div className="space-y-4">
-
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <span className="text-sm text-slate-500">
-                Project Name
-              </span>
-
-              <span className="text-right text-sm font-semibold text-slate-800">
-                Rent.lk
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <span className="text-sm text-slate-500">
-                Website Type
-              </span>
-
-              <span className="text-right text-sm font-semibold text-slate-800">
-                Rental Services
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <span className="text-sm text-slate-500">
-                Database
-              </span>
-
-              <span className="text-right text-sm font-semibold text-slate-800">
-                Supabase
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
-              <span className="text-sm text-slate-500">
-                Admin Role
-              </span>
-
-              <span className="text-right text-sm font-semibold text-slate-800">
-                {admin.role}
-              </span>
-            </div>
-
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-slate-500">
-                Admin Panel
-              </span>
-
-              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                Connected
-              </span>
-            </div>
-
-          </div>
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+          <StatusPieChart
+            title="Booking Status"
+            description="Breakdown of all rental bookings."
+            data={bookingStatusData}
+          />
+          <StatusPieChart
+            title="Inquiry Status"
+            description="Breakdown of customer inquiries."
+            data={inquiryStatusData}
+          />
         </div>
-
-      </div>
+      </section>
 
       {/* FOOTER */}
 
       <footer className="mt-8 text-center text-xs text-slate-400">
-        © 2026 Rent.lk Admin Dashboard. All rights reserved.
+        Â© 2026 Rent.lk Admin Dashboard. All rights reserved.
       </footer>
-
     </div>
   );
 }

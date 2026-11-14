@@ -5,6 +5,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/website/navbar";
 import Footer from "@/components/website/footer";
+import ConditionalFooter from "@/components/website/conditional-footer";
+import SiteThemeProvider from "@/components/website/site-theme-provider";
 import { getSiteSettings } from "@/lib/prisma/site-settings";
 import "./globals.css";
 
@@ -77,16 +79,22 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <TooltipProvider>
-          <Suspense fallback={null}>
-            <Navbar
-              siteName={settings?.siteName || "Rent.lk"}
-              logoUrl={settings?.logoUrl || null}
-            />
-          </Suspense>
+          <SiteThemeProvider>
+            <Suspense fallback={null}>
+              <Navbar
+                siteName={settings?.siteName || "Rent.lk"}
+                logoUrl={settings?.logoUrl || null}
+              />
+            </Suspense>
 
-          {children}
+            {children}
 
-          <Footer />
+            <Suspense fallback={null}>
+              <ConditionalFooter>
+                <Footer />
+              </ConditionalFooter>
+            </Suspense>
+          </SiteThemeProvider>
         </TooltipProvider>
       </body>
     </html>

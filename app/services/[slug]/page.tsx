@@ -1,4 +1,5 @@
 
+import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
@@ -91,9 +92,13 @@ export default async function ServiceDetailsPage({
               {/* Service Image */}
               <div className="relative overflow-hidden bg-slate-100">
                 {service.imageUrl ? (
-                  <img
+                  <Image
                     src={service.imageUrl}
                     alt={service.name}
+                    width={1400}
+                    height={900}
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 66vw"
                     className="h-72 w-full object-cover sm:h-96"
                   />
                 ) : (
@@ -164,8 +169,8 @@ export default async function ServiceDetailsPage({
             <aside className="space-y-6 lg:sticky lg:top-8">
               {/* Booking Card */}
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-                <div className="bg-gradient-to-br from-blue-700 to-blue-950 p-7 text-white">
-                  <p className="text-sm font-semibold text-blue-200">
+                <div className="bg-gradient-to-br from-blue-50 via-white to-sky-50 p-7 text-slate-900">
+                  <p className="text-sm font-extrabold uppercase tracking-wider text-blue-700">
                     RENT.LK
                   </p>
 
@@ -291,7 +296,7 @@ export default async function ServiceDetailsPage({
           {/* ==========================================
               BOTTOM NAVIGATION
           ========================================== */}
-          <div className="mt-12 rounded-3xl bg-gradient-to-r from-blue-700 to-blue-950 px-7 py-10 text-center sm:px-12">
+          <div className="mt-12 rounded-3xl bg-blue-700 px-7 py-10 text-center text-white shadow-xl shadow-blue-900/10 sm:px-12">
             <h2 className="text-2xl font-extrabold text-white sm:text-3xl">
               Looking for More Rental Services?
             </h2>

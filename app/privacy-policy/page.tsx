@@ -21,25 +21,25 @@ export default async function PrivacyPolicyPage() {
 
   return (
     <main className="min-h-screen bg-slate-50">
-      <section className="bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 px-6 py-20 text-white">
+      <section className="bg-white px-6 pb-12 pt-32 text-slate-900">
         <div className="mx-auto max-w-4xl">
           <Link
             href="/"
-            className="mb-10 inline-flex font-semibold text-blue-200 transition hover:text-white"
+            className="mb-8 inline-flex font-semibold text-slate-500 transition hover:text-blue-700"
           >
             ← Back to Home
           </Link>
 
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-blue-300">
+          <p className="mb-4 text-xs font-extrabold uppercase tracking-[0.2em] text-blue-700">
             Rent.lk Legal Information
           </p>
 
-          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">
+          <h1 className="text-4xl font-black leading-tight tracking-tight text-slate-950 sm:text-5xl">
             {page.title}
           </h1>
 
           {page.description && (
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-blue-100">
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
               {page.description}
             </p>
           )}

@@ -189,6 +189,10 @@ export default function SettingsForm({ settings }: SettingsFormProps) {
               rows={3}
               className={inputClass}
             />
+            <p className="mt-2 text-sm text-slate-500">
+              Paste a Google Maps embed or share URL. If it is not embeddable,
+              the map will use the business address instead.
+            </p>
           </div>
         </div>
       </section>

@@ -8,42 +8,33 @@ const supabaseHostname = supabaseUrl
   : null;
 
 const nextConfig: NextConfig = {
-  // Next.js Cache Components
   cacheComponents: true,
   partialPrefetching: true,
 
-  // External Image Configuration
   images: {
+    qualities: [70, 75, 80],
+
     remotePatterns: [
-      // Unsplash Images
       {
         protocol: "https",
         hostname: "images.unsplash.com",
         pathname: "/**",
       },
-
-      // Google Images
       {
         protocol: "https",
         hostname: "encrypted-tbn0.gstatic.com",
         pathname: "/**",
       },
-
-      // Facebook CDN Images
       {
         protocol: "https",
         hostname: "scontent.fcmb1-2.fna.fbcdn.net",
         pathname: "/**",
       },
-
-      // OpenAI Images
       {
         protocol: "https",
         hostname: "images.openai.com",
         pathname: "/**",
       },
-
-      // Supabase Storage Images
       ...(supabaseHostname
         ? [
             {
@@ -61,7 +52,6 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // Tailwind CSS Turbopack Configuration
   turbopack: {
     rules: {
       "*.css": {
