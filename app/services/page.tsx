@@ -5,11 +5,9 @@ import { connection } from "next/server";
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarCheck,
   CheckCircle2,
   ChevronRight,
   Layers3,
-  Search,
   Sparkles,
   MoveUpRight,
 } from "lucide-react";
@@ -40,15 +38,20 @@ export default async function ServicesPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#071B36]">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_20%,rgba(37,99,235,0.45),transparent_35%),radial-gradient(circle_at_90%_80%,rgba(14,165,233,0.25),transparent_35%)]" />
+      {/* HERO SECTION */}
+      <section className="relative isolate min-h-[620px] overflow-hidden bg-slate-950 lg:min-h-[calc(100vh-5rem)]">
+        <Image
+          src="/images/service.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
 
-        <div className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full border border-blue-300/10" />
-        <div className="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full border border-blue-300/10" />
-
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 sm:px-10 lg:grid-cols-2 lg:py-32">
-          <div>
+        <div className="relative mx-auto grid min-h-[620px] max-w-7xl items-center px-6 py-24 sm:px-10 lg:min-h-[calc(100vh-5rem)] lg:py-32">
+          <div className="relative z-10">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
               <Sparkles size={15} />
               Discover Rent.lk
@@ -57,7 +60,7 @@ export default async function ServicesPage() {
 
             <h1 className="mt-7 max-w-2xl text-5xl font-black leading-[1.1] tracking-tight text-white sm:text-6xl lg:text-7xl">
               Rental Solutions
-              <span className="mt-3 block text-blue-400">
+              <span className="mt-3 block bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">
                 Made Simple.
               </span>
             </h1>
@@ -97,93 +100,6 @@ export default async function ServicesPage() {
               <div className="flex items-center gap-2">
                 <CheckCircle2 size={18} className="text-cyan-400" />
                 Easy Booking Requests
-              </div>
-            </div>
-          </div>
-
-          {/* HERO INFORMATION CARD */}
-          <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
-            <div className="absolute -inset-5 rounded-[2.5rem] bg-blue-500/20 blur-3xl" />
-
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur-md">
-              <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-blue-600 via-blue-800 to-[#071B36] p-7 sm:p-9">
-                <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border-[35px] border-white/10" />
-                <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full border-[35px] border-cyan-300/10" />
-
-                <div className="relative flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">
-                      RENT.LK COLLECTION
-                    </p>
-
-                    <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-                      Find Your Service
-                    </h2>
-
-                    <p className="mt-2 text-sm text-blue-100/80">
-                      Everything you need in one place.
-                    </p>
-                  </div>
-
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white backdrop-blur">
-                    <Search size={27} />
-                  </div>
-                </div>
-
-                <div className="relative mt-9 grid grid-cols-2 gap-4">
-                  <div className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-cyan-300">
-                      <Layers3 size={22} />
-                    </div>
-
-                    <p className="mt-5 text-4xl font-black text-white">
-                      {publishedServices.length}
-                    </p>
-
-                    <p className="mt-1 text-sm font-medium text-blue-100/80">
-                      Available Services
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-cyan-300">
-                      <CalendarCheck size={22} />
-                    </div>
-
-                    <p className="mt-5 text-4xl font-black text-white">
-                      {categories.length}
-                    </p>
-
-                    <p className="mt-1 text-sm font-medium text-blue-100/80">
-                      Categories
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative mt-5 rounded-2xl border border-white/10 bg-white/10 p-5 backdrop-blur">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-300 text-blue-950">
-                      <CheckCircle2 size={22} />
-                    </div>
-
-                    <div>
-                      <p className="font-bold text-white">
-                        Simple & Convenient
-                      </p>
-                      <p className="mt-1 text-xs text-blue-100/80">
-                        Explore, select and request
-                      </p>
-                    </div>
-                  </div>
-
-                  <Link
-                    href="#all-services"
-                    className="mt-5 flex items-center justify-between rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-blue-800 transition hover:bg-blue-50"
-                  >
-                    Browse All Services
-                    <ArrowRight size={18} />
-                  </Link>
-                </div>
               </div>
             </div>
           </div>
@@ -274,6 +190,7 @@ export default async function ServicesPage() {
                 <p className="text-2xl font-black text-slate-950">
                   {publishedServices.length}
                 </p>
+
                 <p className="text-xs font-semibold text-slate-500">
                   Published Services
                 </p>
@@ -404,11 +321,12 @@ export default async function ServicesPage() {
                               </p>
                             )}
 
-                            {service.description && (
-                              <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-500">
-                                {service.description}
-                              </p>
-                            )}
+                            {typeof service.description === "string" &&
+                              service.description && (
+                                <p className="mt-3 line-clamp-3 text-sm leading-7 text-slate-500">
+                                  {service.description}
+                                </p>
+                              )}
 
                             <div className="mt-auto">
                               {service.priceLabel && (

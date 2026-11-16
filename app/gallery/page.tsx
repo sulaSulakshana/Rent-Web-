@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Images,
   Sparkles,
-  Camera,
   Grid3X3,
   Eye,
   Star,
@@ -29,13 +28,19 @@ export default async function GalleryPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#071B36]">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_10%_20%,rgba(37,99,235,0.45),transparent_35%),radial-gradient(circle_at_90%_80%,rgba(14,165,233,0.25),transparent_35%)]" />
+      <section className="relative isolate min-h-[620px] overflow-hidden bg-slate-950 lg:min-h-[calc(100vh-5rem)]">
+        <Image
+          src="/images/gallery.webp"
+          alt=""
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="-z-20 object-cover object-center"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
 
-        <div className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full border border-blue-300/10" />
-        <div className="absolute -right-16 -top-16 -z-10 h-64 w-64 rounded-full border border-blue-300/10" />
-
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 sm:px-10 lg:grid-cols-2 lg:py-28">
+        <div className="relative mx-auto grid min-h-[620px] max-w-7xl items-center px-6 py-24 sm:px-10 lg:min-h-[calc(100vh-5rem)] lg:py-28">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
               <Sparkles size={15} />
@@ -93,71 +98,6 @@ export default async function GalleryPage() {
                 </p>
                 <p className="mt-1 text-sm text-blue-200/70">
                   Featured Items
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* HERO VISUAL */}
-          <div className="relative mx-auto w-full max-w-xl lg:ml-auto">
-            <div className="absolute -inset-5 rounded-[2.5rem] bg-blue-500/20 blur-3xl" />
-
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-white/10 p-3 shadow-2xl backdrop-blur">
-              <div className="relative min-h-[390px] overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-blue-500 via-blue-700 to-[#071B36] sm:min-h-[470px]">
-                {galleryItems[0] && (
-                  <Image
-                    src={galleryItems[0].imageUrl}
-                    alt={galleryItems[0].altText || galleryItems[0].title}
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover opacity-75"
-                  />
-                )}
-
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071B36] via-[#071B36]/20 to-blue-950/10" />
-
-                <div className="absolute left-7 top-7 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/20 bg-white/15 text-white backdrop-blur">
-                  <Camera size={27} />
-                </div>
-
-                <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-                  <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-300">
-                    THE RENT.LK COLLECTION
-                  </p>
-
-                  <h2 className="mt-4 max-w-sm text-4xl font-black leading-tight text-white sm:text-5xl">
-                    Explore Our World.
-                  </h2>
-
-                  <p className="mt-4 max-w-sm text-sm leading-7 text-blue-100/80">
-                    A closer look at the services and collections we offer.
-                  </p>
-
-                  <div className="mt-7 flex items-center gap-3">
-                    <div className="flex -space-x-2">
-                      <span className="h-9 w-9 rounded-full border-2 border-white/50 bg-blue-300" />
-                      <span className="h-9 w-9 rounded-full border-2 border-white/50 bg-cyan-300" />
-                      <span className="h-9 w-9 rounded-full border-2 border-white/50 bg-indigo-300" />
-                    </div>
-
-                    <span className="text-xs font-semibold text-white/80">
-                      Discover the collection
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute -bottom-5 -left-4 hidden items-center gap-3 rounded-2xl bg-white p-4 shadow-xl sm:flex">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
-                <Images size={23} />
-              </div>
-              <div>
-                <p className="font-bold text-slate-900">Visual Stories</p>
-                <p className="text-xs text-slate-500">
-                  Explore Rent.lk
                 </p>
               </div>
             </div>

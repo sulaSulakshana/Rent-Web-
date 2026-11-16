@@ -11,10 +11,6 @@ import {
   ShieldCheck,
   MoveUpRight,
   Sparkles,
-  Building2,
-  Car,
-  Tractor,
-  Clock3,
   ChevronRight,
 } from "lucide-react";
 
@@ -29,34 +25,26 @@ function SectionHeading({
   eyebrow,
   title,
   description,
-  light = false,
+  centered = false,
 }: {
   eyebrow: string;
   title: string;
   description?: string | null;
-  light?: boolean;
+  centered?: boolean;
 }) {
   return (
-    <div className="max-w-2xl">
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700">
-        <Sparkles size={13} />
+    <div className={`max-w-2xl ${centered ? "mx-auto text-center" : ""}`}>
+      <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-700">
+        <Sparkles size={14} />
         {eyebrow}
       </div>
 
-      <h2
-        className={`text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-[48px] ${
-          light ? "text-white" : "text-slate-950"
-        }`}
-      >
+      <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-[46px]">
         {title}
       </h2>
 
       {description && (
-        <p
-          className={`mt-5 max-w-xl text-sm leading-8 sm:text-base ${
-            light ? "text-slate-300" : "text-slate-500"
-          }`}
-        >
+        <p className="mt-5 text-sm leading-8 text-slate-600 sm:text-base">
           {description}
         </p>
       )}
@@ -78,12 +66,8 @@ export default async function Home() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
         <div className="text-center">
-          <h1 className="text-5xl font-black text-[#102b50]">
-            Rent<span className="text-blue-600">.lk</span>
-          </h1>
-          <p className="mt-3 text-slate-500">
-            Welcome to Rent.lk
-          </p>
+          <h1 className="text-5xl font-black text-slate-950">Rent.lk</h1>
+          <p className="mt-3 text-slate-500">Welcome to Rent.lk</p>
         </div>
       </main>
     );
@@ -101,38 +85,33 @@ export default async function Home() {
     : "/videos/hero.mp4";
 
   const popularRentals = sections.find(
-    (section) => section.sectionKey === "popular_rentals"
+    (section) => section.sectionKey === "popular_rentals",
   );
 
   const customerReviews = sections.find(
-    (section) => section.sectionKey === "customer_reviews"
+    (section) => section.sectionKey === "customer_reviews",
   );
 
   const otherSections = sections.filter(
     (section) =>
       section.sectionKey !== "hero" &&
       section.sectionKey !== "popular_rentals" &&
-      section.sectionKey !== "customer_reviews"
+      section.sectionKey !== "customer_reviews",
   );
 
   const categories = Array.from(
     new Set(
       services
         .map((service) => service.category?.name)
-        .filter((name): name is string => Boolean(name))
-    )
+        .filter((name): name is string => Boolean(name)),
+    ),
   );
-
-  const rentalTypes = [
-    { icon: Building2, label: "Properties", color: "bg-blue-50 text-blue-700" },
-    { icon: Car, label: "Vehicles", color: "bg-orange-50 text-orange-600" },
-    { icon: Tractor, label: "Equipment", color: "bg-emerald-50 text-emerald-700" },
-  ];
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
+
       <style>{`
-        @keyframes rentReveal {
+        @keyframes rentFadeUp {
           from {
             opacity: 0;
             transform: translateY(30px);
@@ -144,24 +123,32 @@ export default async function Home() {
         }
 
         @keyframes rentFloat {
-          0%, 100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-9px);
-          }
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
         }
 
         .rent-reveal {
-          animation: rentReveal .8s ease-out both;
+          animation: rentFadeUp .85s ease-out both;
         }
 
         .rent-reveal-delay {
-          animation: rentReveal .8s ease-out .2s both;
+          animation: rentFadeUp .85s ease-out .18s both;
+        }
+
+        .rent-reveal-delay-2 {
+          animation: rentFadeUp .85s ease-out .35s both;
         }
 
         .rent-float {
           animation: rentFloat 5s ease-in-out infinite;
+        }
+
+        .rent-image {
+          transition: transform .8s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .rent-card:hover .rent-image {
+          transform: scale(1.06);
         }
 
         .rent-card {
@@ -169,25 +156,14 @@ export default async function Home() {
         }
 
         .rent-card:hover {
-          transform: translateY(-6px);
-        }
-
-        .rent-image {
-          transition: transform .7s cubic-bezier(.2,.7,.2,1);
-        }
-
-        .rent-card:hover .rent-image {
-          transform: scale(1.07);
-        }
-
-        .rent-soft-grid {
-          background-image: radial-gradient(#bfdbfe 1px, transparent 1px);
-          background-size: 22px 22px;
+          transform: translateY(-5px);
+          box-shadow: 0 22px 50px rgba(15, 45, 100, .10);
         }
 
         @media (prefers-reduced-motion: reduce) {
           .rent-reveal,
           .rent-reveal-delay,
+          .rent-reveal-delay-2,
           .rent-float {
             animation: none !important;
           }
@@ -199,13 +175,13 @@ export default async function Home() {
         }
       `}</style>
 
-      {/* HERO SECTION */}
+      {/* =====================================
+          HERO SECTION
+      ===================================== */}
 
-      <section
-        id="home"
-        className="relative isolate flex min-h-[760px] w-full items-center overflow-hidden bg-[#102b50] sm:min-h-[840px] lg:min-h-[900px]"
-      >
-        {hero && (
+      {hero && (
+        <section id="home" className="relative isolate flex min-h-[720px] w-full items-center overflow-hidden bg-slate-950 sm:min-h-[790px] lg:min-h-[850px]">
+
           <video
             key={heroVideoUrl}
             src={heroVideoUrl}
@@ -217,246 +193,265 @@ export default async function Home() {
             preload="metadata"
             aria-hidden="true"
             tabIndex={-1}
-            className="absolute inset-0 z-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
-        )}
 
-        <div className="absolute inset-0 z-[1] bg-slate-950/35" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#071a33]/90 via-[#102b50]/60 to-transparent" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#071a33]/60 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-slate-950/30" />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-20 pt-32 sm:px-8 lg:px-14 lg:pb-28">
-          <div className="max-w-4xl rent-reveal">
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-xl sm:text-xs">
-              <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
-              Welcome to Rent.lk
-              <span className="text-white/50">|</span>
-              Your Rental Partner
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/15" />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-slate-950/15" />
+
+          <div className="absolute inset-0 bg-blue-950/10" />
+
+          <div className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-20 pt-36 sm:px-8 sm:pb-28 lg:px-16">
+
+            <div className="max-w-4xl">
+
+              <div className="rent-reveal inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.2em] text-white backdrop-blur-xl sm:text-xs">
+                <span className="h-2 w-2 rounded-full bg-blue-400 shadow-[0_0_15px_#60a5fa]" />
+                Welcome to Rent.lk
+                <span className="text-white/40">|</span>
+                Your Rental Partner
+              </div>
+
+              <h1 className="rent-reveal-delay mt-8 max-w-4xl text-balance text-4xl font-black leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl lg:text-[82px]">
+                {hero.title}
+              </h1>
+
+              {hero.subtitle && (
+                <p className="rent-reveal-delay-2 mt-7 max-w-2xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9">
+                  {hero.subtitle}
+                </p>
+              )}
+
+              <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-xs font-semibold text-white/90 sm:text-sm">
+
+                <span className="flex items-center gap-2">
+                  <ShieldCheck size={19} className="text-blue-300" />
+                  Trusted Rental Partner
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <CheckCircle2 size={19} className="text-blue-300" />
+                  Multiple Categories
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <Phone size={19} className="text-blue-300" />
+                  Direct Contact
+                </span>
+
+              </div>
+
+              <div className="mt-10 flex flex-wrap gap-4">
+
+                <Link
+                  href={hero.buttonUrl || "/services"}
+                  className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-blue-950/30 transition hover:-translate-y-1 hover:bg-blue-500"
+                >
+                  {hero.buttonText || "Explore Rentals"}
+                  <ArrowRight
+                    size={19}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/10 px-8 py-4 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-slate-950"
+                >
+                  Contact Us
+                  <MoveUpRight size={18} />
+                </Link>
+
+              </div>
+
             </div>
 
-            <h1 className="mt-8 max-w-4xl text-balance text-4xl font-black leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl lg:text-[76px]">
-              {hero?.title || "Find Everything You Need to Rent."}
-            </h1>
+            <div className="mt-16 hidden max-w-2xl items-center gap-10 border-t border-white/25 pt-7 text-xs font-semibold text-white/80 sm:flex">
 
-            {hero?.subtitle && (
-              <p className="mt-6 max-w-2xl text-sm leading-8 text-white/80 sm:text-lg sm:leading-9">
-                {hero.subtitle}
-              </p>
-            )}
-
-            {!hero?.subtitle && (
-              <p className="mt-6 max-w-2xl text-sm leading-8 text-white/80 sm:text-lg">
-                Discover rental solutions, explore available services and
-                connect with us to find exactly what you need.
-              </p>
-            )}
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href={hero?.buttonUrl || "/services"}
-                className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-bold text-white shadow-xl shadow-blue-950/30 transition hover:-translate-y-1 hover:bg-blue-500"
-              >
-                {hero?.buttonText || "Explore Rentals"}
-                <ArrowRight
-                  size={19}
-                  className="transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full border border-white/50 bg-white/10 px-8 py-4 text-sm font-bold text-white backdrop-blur-lg transition hover:bg-white hover:text-[#102b50]"
-              >
-                Contact Us
-                <MoveUpRight size={18} />
-              </Link>
-            </div>
-
-            <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 text-xs font-semibold text-white/90 sm:text-sm">
-              <span className="flex items-center gap-2">
-                <ShieldCheck size={18} className="text-cyan-300" />
+              <div>
+                <strong className="block text-2xl font-black text-white">01</strong>
                 Easy Rental Search
-              </span>
-              <span className="flex items-center gap-2">
-                <CheckCircle2 size={18} className="text-cyan-300" />
+              </div>
+
+              <div className="h-10 border-l border-white/25" />
+
+              <div>
+                <strong className="block text-2xl font-black text-white">02</strong>
                 Multiple Categories
-              </span>
-              <span className="flex items-center gap-2">
-                <Phone size={18} className="text-cyan-300" />
+              </div>
+
+              <div className="h-10 border-l border-white/25" />
+
+              <div>
+                <strong className="block text-2xl font-black text-white">03</strong>
                 Direct Contact
-              </span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div className="rent-float absolute bottom-12 right-10 z-10 hidden lg:flex">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md">
+              <ArrowRight size={27} className="rotate-45" />
             </div>
           </div>
-        </div>
 
-        <div className="absolute bottom-0 left-0 right-0 z-[2] h-20 bg-gradient-to-t from-white to-transparent" />
+        </section>
+      )}
 
-        <div className="absolute bottom-12 right-10 z-10 hidden h-14 w-14 items-center justify-center rounded-full border border-white/40 text-white backdrop-blur-md lg:flex">
-          <ArrowRight size={24} className="rotate-45" />
-        </div>
-      </section>
+      {/* =====================================
+          INTRODUCTION
+      ===================================== */}
 
-      {/* RENTAL CATEGORY STRIP */}
+      <section id="about" className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28">
 
-      <section
-        id={services.length === 0 ? "services" : undefined}
-        className="relative z-10 mx-auto -mt-2 max-w-7xl px-5 sm:px-8"
-      >
-        <div className="grid gap-4 rounded-3xl border border-slate-100 bg-white p-5 shadow-[0_20px_60px_rgba(15,23,42,0.08)] sm:grid-cols-3 sm:p-7">
-          {rentalTypes.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <Link
-                key={item.label}
-                href="/services"
-                className={`group flex items-center gap-4 rounded-2xl p-4 transition hover:bg-slate-50 ${
-                  index !== 0 ? "sm:border-l sm:border-slate-100 sm:pl-7" : ""
-                }`}
-              >
-                <span
-                  className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${item.color} transition group-hover:scale-110`}
-                >
-                  <Icon size={27} />
-                </span>
-                <span className="flex-1">
-                  <span className="block text-base font-extrabold text-slate-900">
-                    {item.label}
-                  </span>
-                  <span className="mt-1 block text-xs text-slate-500">
-                    Explore rental options
-                  </span>
-                </span>
-                <ChevronRight
-                  size={20}
-                  className="text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
-                />
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ABOUT SECTION */}
-
-      <section
-        id="about"
-        className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28"
-      >
-        <div className="absolute right-0 top-10 h-72 w-72 rounded-full bg-blue-50/70 blur-3xl" />
+        <div className="absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/50 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
+
           <div className="rent-card group relative">
-            <div className="relative h-[330px] overflow-hidden rounded-[30px] bg-slate-100 sm:h-[460px]">
+
+            <div className="relative h-[340px] overflow-hidden rounded-[32px] bg-slate-100 sm:h-[460px]">
+
               <Image
-                src="/images/gallery.webp"
-                alt="Rent.lk rental collection"
+                src="/images/about%20us.jpg"
+                alt="Discover Rent.lk rental services"
                 fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 55vw"
                 className="rent-image object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#102b50]/80 via-transparent to-transparent" />
 
-              <div className="absolute left-6 top-6 rounded-full bg-white px-5 py-3 text-xs font-extrabold text-blue-800 shadow-lg">
-                Discover Rent.lk
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
+
+              <div className="absolute left-6 top-6 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-xl">
+                RENT.LK
               </div>
 
-              <div className="absolute bottom-7 left-7 right-7 text-white">
+              <div className="absolute bottom-7 left-7 right-7 text-white sm:bottom-10 sm:left-10">
+
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">
-                  One convenient destination
+                  Discover More
                 </p>
-                <h3 className="mt-3 text-2xl font-black sm:text-3xl">
-                  Your needs. Our rental solutions.
+
+                <h3 className="mt-3 max-w-md text-2xl font-extrabold sm:text-3xl">
+                  Everything You Need, In One Place.
                 </h3>
+
               </div>
+
             </div>
 
-            <div className="rent-float absolute -bottom-7 -right-2 rounded-2xl border border-blue-50 bg-white p-5 shadow-xl sm:-right-7">
+            <div className="absolute -bottom-6 -right-3 hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-xl sm:block lg:-right-7">
+
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
-                  <ShieldCheck size={22} />
-                </span>
-                <div>
-                  <p className="text-sm font-black text-slate-900">
-                    Rent.lk
-                  </p>
-                  <p className="text-xs text-slate-500">
-                    Your rental partner
-                  </p>
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <ShieldCheck size={25} />
                 </div>
+
+              
               </div>
+
             </div>
+
           </div>
 
-          <div className="rent-reveal-delay pt-4">
+          <div className="rent-reveal-delay">
+
             <SectionHeading
               eyebrow="About Rent.lk"
-              title="A smarter way to find what you need."
-              description="Rent.lk brings rental options together in one convenient place. Find the right service, explore your options and connect directly with our team."
+              title="A Simpler Way To Find What You Need To Rent."
+              description="Rent.lk brings rental options together in one convenient place. Explore available services, discover different rental solutions and connect directly with our team."
             />
 
-            <div className="mt-8 space-y-4">
+            <div className="mt-9 grid grid-cols-3 gap-3">
+
               {[
-                "Explore different rental categories.",
-                "Discover available services in one place.",
-                "Get in touch with our team easily.",
-              ].map((text) => (
-                <div key={text} className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                    <CheckCircle2 size={16} />
+                { icon: "🏠", label: "Properties" },
+                { icon: "🚗", label: "Vehicles" },
+                { icon: "🚜", label: "Equipment" },
+              ].map((item) => (
+
+                <Link
+                  key={item.label}
+                  href="/services"
+                  className="group flex flex-col items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/60 px-2 py-6 text-center transition hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-50"
+                >
+                  <span className="text-3xl transition-transform group-hover:scale-110">
+                    {item.icon}
                   </span>
-                  <span className="text-sm font-semibold text-slate-700">
-                    {text}
+
+                  <span className="text-xs font-extrabold text-slate-700 sm:text-sm">
+                    {item.label}
                   </span>
-                </div>
+
+                </Link>
+
               ))}
+
             </div>
 
             <Link
               href="/about"
-              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-[#102b50] px-7 py-4 text-sm font-bold text-white transition hover:bg-blue-700"
+              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-blue-600 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
             >
-              Discover More
+              Discover Our Story
               <ArrowRight
                 size={18}
                 className="transition-transform group-hover:translate-x-1"
               />
             </Link>
+
           </div>
+
         </div>
+
       </section>
 
-      {/* POPULAR SERVICES */}
+      {/* =====================================
+          POPULAR SERVICES
+      ===================================== */}
 
       {services.length > 0 && (
-        <section
-          id="services"
-          className="bg-[#f4f8ff] px-5 py-20 sm:px-8 lg:py-28"
-        >
+        <section id="services" className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-28">
+
           <div className="mx-auto max-w-7xl">
+
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+
               <SectionHeading
-                eyebrow="Explore Our Collection"
-                title="Popular Rental Services"
-                description="Discover our available rental solutions and find the right option for your requirements."
+                eyebrow="Our Services"
+                title="Explore Popular Rentals"
+                description="Discover our popular rental solutions and find the right service for your needs."
               />
 
               <Link
                 href="/services"
-                className="hidden items-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white sm:inline-flex"
+                className="group hidden items-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3.5 text-sm font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white sm:inline-flex"
               >
-                View All Services <ArrowRight size={17} />
+                View All Services
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
+
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {services.slice(0, 4).map((service, index) => (
+
+              {services.slice(0, 4).map((service) => (
+
                 <article
                   key={service.id}
-                  className="rent-card group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm hover:shadow-2xl hover:shadow-blue-900/10"
+                  className="rent-card group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
                 >
+
                   <Link href={`/services/${service.slug}`} className="block">
-                    <div className="relative h-48 overflow-hidden bg-slate-100">
+
+                    <div className="relative h-52 overflow-hidden bg-slate-100">
+
                       <Image
                         src={service.imageUrl || "/images/gallery.webp"}
                         alt={service.name}
@@ -467,17 +462,17 @@ export default async function Home() {
                         className="rent-image object-cover"
                       />
 
-                      <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-sm font-black text-blue-700 shadow">
-                        0{index + 1}
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent opacity-60" />
+
+                      <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-blue-700 shadow-lg transition group-hover:bg-blue-600 group-hover:text-white">
+                        <MoveUpRight size={19} />
                       </span>
 
-                      <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition group-hover:scale-110">
-                        <MoveUpRight size={18} />
-                      </span>
                     </div>
 
-                    <div className="p-5">
-                      <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-blue-600">
+                    <div className="p-6">
+
+                      <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">
                         {service.category?.name || "Rental Service"}
                       </p>
 
@@ -485,148 +480,168 @@ export default async function Home() {
                         {service.name}
                       </h3>
 
-                      <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+
                         <span className="text-sm font-bold text-slate-600">
                           {service.priceLabel || "Contact for Price"}
                         </span>
-                        <ArrowRight
-                          size={18}
-                          className="text-blue-600 transition group-hover:translate-x-1"
-                        />
+
+                        <ArrowRight size={18} className="text-blue-600" />
+
                       </div>
+
                     </div>
+
                   </Link>
+
                 </article>
+
               ))}
+
             </div>
 
-            <div className="mt-10 text-center sm:hidden">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white"
-              >
-                View All Services <ArrowRight size={17} />
-              </Link>
-            </div>
           </div>
+
         </section>
       )}
 
-      {/* WHY CHOOSE US */}
+      {/* =====================================
+          WHY CHOOSE RENT.LK
+      ===================================== */}
 
-      <section className="relative overflow-hidden bg-[#102b50] px-5 py-20 sm:px-8 lg:py-24">
-        <div className="absolute inset-0 rent-soft-grid opacity-[0.08]" />
+      <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-24">
+
+        <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-50 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-200">
-              <Sparkles size={14} />
-              Why Choose Rent.lk
-            </div>
 
-            <h2 className="text-3xl font-black text-white sm:text-4xl lg:text-5xl">
-              Rental Search Made Simple
-            </h2>
+          <SectionHeading
+            eyebrow="Why Choose Us"
+            title="Rental Search Made Simple."
+            description="We make it easier to explore rental options, discover services and get in touch with our team."
+            centered
+          />
 
-            <p className="mt-5 text-sm leading-8 text-blue-100/70 sm:text-base">
-              Explore rental options and get connected with the information
-              and support you need.
-            </p>
-          </div>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
 
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
             {[
               {
                 icon: CheckCircle2,
+                number: "01",
                 title: "Multiple Rentals",
                 description:
-                  "Explore different rental categories and services in one convenient place.",
-                color: "bg-blue-500/15 text-cyan-300",
+                  "Discover different rental categories and services in one convenient place.",
               },
               {
                 icon: Search,
+                number: "02",
                 title: "Easy to Explore",
                 description:
-                  "Browse services, images and important information quickly.",
-                color: "bg-orange-500/15 text-orange-300",
+                  "Browse available services, images and important information quickly.",
               },
               {
                 icon: Phone,
+                number: "03",
                 title: "Direct Contact",
                 description:
                   "Connect with our team through phone, WhatsApp or our contact form.",
-                color: "bg-emerald-500/15 text-emerald-300",
               },
             ].map((item) => {
+
               const Icon = item.icon;
 
               return (
-                <div
-                  key={item.title}
-                  className="rent-card rounded-3xl border border-white/10 bg-white/[0.07] p-8 backdrop-blur-sm hover:bg-white/[0.12]"
-                >
-                  <span
-                    className={`flex h-14 w-14 items-center justify-center rounded-2xl ${item.color}`}
-                  >
-                    <Icon size={25} />
-                  </span>
 
-                  <h3 className="mt-7 text-xl font-extrabold text-white">
+                <article
+                  key={item.title}
+                  className="rent-card rounded-3xl border border-blue-100 bg-white p-8 shadow-sm"
+                >
+
+                  <div className="flex items-center justify-between">
+
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                      <Icon size={25} />
+                    </div>
+
+                    <span className="text-3xl font-black text-blue-100">
+                      {item.number}
+                    </span>
+
+                  </div>
+
+                  <h3 className="mt-7 text-xl font-extrabold text-slate-900">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-7 text-blue-100/70">
+                  <p className="mt-4 text-sm leading-8 text-slate-600">
                     {item.description}
                   </p>
-                </div>
+
+                </article>
+
               );
+
             })}
+
           </div>
+
         </div>
+
       </section>
 
-      {/* ALL RENTAL SERVICES */}
+      {/* =====================================
+          ALL RENTAL SERVICES
+      ===================================== */}
 
       {popularRentals && (
-        <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
+        <section className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-28">
+
           <div className="mx-auto max-w-7xl">
+
             <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+
               <SectionHeading
-                eyebrow="Browse Our Services"
-                title="Find the Right Rental for You"
+                eyebrow="Browse All Rentals"
+                title="Our Rental Collection"
                 description={
                   popularRentals.subtitle ||
-                  "Explore our complete collection of rental services."
+                  "Explore our rental services and discover the right solution for your needs."
                 }
               />
 
               <Link
                 href="/services"
-                className="hidden items-center gap-2 text-sm font-bold text-blue-700 hover:text-blue-500 sm:inline-flex"
+                className="group hidden items-center gap-2 text-sm font-extrabold text-blue-700 transition hover:text-blue-900 sm:inline-flex"
               >
-                Explore All <ArrowRight size={18} />
+                Explore All
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </Link>
+
             </div>
 
             <div className="mx-auto mb-10 max-w-3xl">
+
               <Link
                 href="/services"
                 aria-label="Search all rental services"
-                className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-[#f8faff] px-5 py-5 text-sm text-slate-500 shadow-sm transition hover:border-blue-300 hover:bg-white hover:shadow-lg"
+                className="flex items-center gap-4 rounded-2xl border border-blue-100 bg-white px-5 py-5 shadow-sm transition hover:border-blue-300 hover:shadow-lg"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <Search size={21} />
                 </span>
-                <span className="flex-1 font-medium">
+
+                <span className="flex-1 text-sm font-semibold text-slate-500">
                   Search by service or category...
                 </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
-                  <ArrowRight size={18} />
-                </span>
+
+                <ArrowRight size={20} className="text-blue-600" />
+
               </Link>
 
               {categories.length > 0 && (
-                <div className="mt-5 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+
                   <Link
                     href="/services"
                     className="rounded-full bg-blue-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm"
@@ -635,31 +650,41 @@ export default async function Home() {
                   </Link>
 
                   {categories.map((category) => (
+
                     <Link
                       key={category}
                       href="/services"
-                      className="rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-700"
+                      className="rounded-full border border-blue-100 bg-white px-5 py-2.5 text-xs font-bold text-slate-600 transition hover:border-blue-400 hover:text-blue-700"
                     >
                       {category}
                     </Link>
+
                   ))}
+
                 </div>
               )}
 
-              <p className="mt-5 text-xs font-medium text-slate-400">
-                {services.length} rental services available
+              <p className="mt-5 text-center text-xs font-semibold text-slate-400">
+                {services.length} Rental Services Available
               </p>
+
             </div>
 
             {services.length > 0 ? (
+
               <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+
                 {services.map((service) => (
+
                   <article
                     key={service.id}
-                    className="rent-card group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.05)] hover:shadow-xl hover:shadow-blue-900/10"
+                    className="rent-card group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
                   >
+
                     <Link href={`/services/${service.slug}`} className="block">
-                      <div className="relative h-56 overflow-hidden bg-slate-100">
+
+                      <div className="relative h-60 overflow-hidden bg-slate-100">
+
                         <Image
                           src={service.imageUrl || "/images/gallery.webp"}
                           alt={service.name}
@@ -671,25 +696,26 @@ export default async function Home() {
                         />
 
                         {service.isFeatured && (
-                          <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-lg">
-                            <Star size={12} fill="currentColor" />
+                          <span className="absolute left-5 top-5 rounded-full bg-blue-600 px-4 py-2 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-lg">
                             Featured
                           </span>
                         )}
 
-                        <span className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-white text-blue-700 shadow-lg transition group-hover:bg-blue-600 group-hover:text-white">
-                          <MoveUpRight size={20} />
+                        <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-blue-700 shadow-lg transition group-hover:bg-blue-600 group-hover:text-white">
+                          <MoveUpRight size={19} />
                         </span>
+
                       </div>
 
-                      <div className="p-6">
+                      <div className="p-7">
+
                         {service.category?.name && (
-                          <p className="text-[10px] font-extrabold uppercase tracking-[0.17em] text-blue-600">
+                          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">
                             {service.category.name}
                           </p>
                         )}
 
-                        <h3 className="mt-3 text-xl font-extrabold tracking-tight text-slate-900 transition group-hover:text-blue-700">
+                        <h3 className="mt-3 text-xl font-extrabold text-slate-900 transition group-hover:text-blue-700">
                           {service.name}
                         </h3>
 
@@ -700,79 +726,112 @@ export default async function Home() {
                         )}
 
                         <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
-                          <span className="font-bold text-slate-800">
-                            {service.priceLabel || "Contact for details"}
+
+                          {service.priceLabel ? (
+                            <span className="font-extrabold text-slate-800">
+                              {service.priceLabel}
+                            </span>
+                          ) : (
+                            <span className="text-sm text-slate-500">
+                              Contact for details
+                            </span>
+                          )}
+
+                          <span className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-blue-700">
+                            View Details
+                            <ChevronRight size={16} />
                           </span>
 
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">
-                            View Details
-                          </span>
                         </div>
+
                       </div>
+
                     </Link>
 
-                    <div className="px-6 pb-6">
+                    <div className="px-7 pb-7">
+
                       <Link
                         href={`/booking?service=${service.id}`}
-                        className="block rounded-full bg-[#102b50] px-5 py-3.5 text-center text-sm font-bold text-white transition hover:bg-blue-600"
+                        className="block rounded-full bg-blue-600 px-5 py-4 text-center text-sm font-extrabold text-white shadow-md shadow-blue-600/15 transition hover:bg-blue-700"
                       >
                         Book This Service
+                        <ArrowRight size={17} className="ml-2 inline" />
                       </Link>
+
                     </div>
+
                   </article>
+
                 ))}
+
               </div>
+
             ) : (
-              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-12 text-center">
+
+              <div className="rounded-3xl border border-blue-100 bg-white p-12 text-center">
+
                 <p className="font-bold text-slate-800">
                   No rental services available yet.
                 </p>
+
                 <p className="mt-2 text-sm text-slate-500">
                   Please check back soon for our latest services.
                 </p>
+
               </div>
+
             )}
 
             {popularRentals.body && (
-              <p className="mx-auto mt-10 max-w-3xl whitespace-pre-wrap text-center text-sm leading-8 text-slate-500">
+              <p className="mx-auto mt-10 max-w-3xl whitespace-pre-wrap text-center text-sm leading-8 text-slate-600">
                 {popularRentals.body}
               </p>
             )}
+
           </div>
+
         </section>
       )}
 
-      {/* GALLERY */}
+      {/* =====================================
+          GALLERY
+      ===================================== */}
 
-      <section
-        id="gallery"
-        className="bg-[#f4f8ff] px-5 py-20 sm:px-8 lg:py-28"
-      >
+      <section id="gallery" className="bg-white px-5 py-20 sm:px-8 lg:py-28">
+
         <div className="mx-auto max-w-7xl">
+
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+
             <SectionHeading
               eyebrow="Our Gallery"
-              title="Explore Our Collection"
-              description="Take a closer look at our rental services and available collections."
+              title="A Closer Look At Our Collection."
+              description="Explore our rental services, available collections and recent highlights."
             />
 
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3 text-sm font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-6 py-3.5 text-sm font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
             >
-              View Gallery <ArrowRight size={18} />
+              Explore Gallery
+              <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
+
           </div>
 
           {galleryItems.length > 0 ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+
+            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+
               {galleryItems.map((item, index) => (
+
                 <article
                   key={item.id}
-                  className={`rent-card group relative overflow-hidden rounded-3xl bg-slate-200 ${
+                  className={`rent-card group relative overflow-hidden rounded-3xl bg-slate-100 ${
                     index === 0 ? "col-span-2 row-span-2" : ""
                   }`}
                 >
+
                   <div
                     className={`relative overflow-hidden ${
                       index === 0
@@ -780,6 +839,7 @@ export default async function Home() {
                         : "h-52 sm:h-64 lg:h-[255px]"
                     }`}
                   >
+
                     <Image
                       src={item.imageUrl}
                       alt={item.altText || item.title}
@@ -790,11 +850,12 @@ export default async function Home() {
                       className="rent-image object-cover"
                     />
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071a33]/90 via-[#071a33]/10 to-transparent opacity-90 transition group-hover:opacity-100" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
 
-                    <div className="absolute bottom-0 left-0 w-full p-4 sm:p-7">
+                    <div className="absolute bottom-0 left-0 w-full p-4 sm:p-6">
+
                       {item.category && (
-                        <span className="mb-2 inline-block rounded-full bg-white/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                        <span className="mb-2 inline-block text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-200">
                           {item.category}
                         </span>
                       )}
@@ -804,56 +865,62 @@ export default async function Home() {
                       </h3>
 
                       {item.description && (
-                        <p className="mt-2 line-clamp-2 text-xs leading-6 text-white/75 sm:text-sm">
+                        <p className="mt-2 line-clamp-2 text-xs leading-6 text-white/80 sm:text-sm">
                           {item.description}
                         </p>
                       )}
+
                     </div>
 
-                    <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-blue-700 opacity-0 shadow-lg transition group-hover:opacity-100">
-                      <MoveUpRight size={18} />
-                    </span>
                   </div>
+
                 </article>
+
               ))}
+
             </div>
+
           ) : (
-            <div className="rounded-3xl border border-slate-200 bg-white p-12 text-center">
+
+            <div className="rounded-3xl border border-blue-100 bg-blue-50/50 p-12 text-center">
+
               <p className="font-bold text-slate-800">
                 Gallery images will be displayed here soon.
               </p>
+
               <p className="mt-2 text-sm text-slate-500">
                 Please publish gallery images from the Admin Dashboard.
               </p>
+
             </div>
+
           )}
+
         </div>
+
       </section>
 
-      {/* CUSTOMER REVIEWS */}
+      {/* =====================================
+          CUSTOMER REVIEWS
+      ===================================== */}
 
       {customerReviews && (
-        <section className="bg-white px-5 py-20 sm:px-8 lg:py-28">
+
+        <section className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-28">
+
           <div className="mx-auto max-w-7xl">
-            <div className="mx-auto mb-12 max-w-2xl text-center">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-700">
-                <Star size={13} />
-                Customer Experiences
-              </div>
 
-              <h2 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl lg:text-[48px]">
-                {customerReviews.title || "What Our Customers Say"}
-              </h2>
-
-              {customerReviews.subtitle && (
-                <p className="mt-5 leading-8 text-slate-500">
-                  {customerReviews.subtitle}
-                </p>
-              )}
-            </div>
+            <SectionHeading
+              eyebrow="Customer Experiences"
+              title={customerReviews.title || "What Our Customers Say"}
+              description={customerReviews.subtitle}
+              centered
+            />
 
             {customerReviews.imageUrl && (
-              <div className="rent-card group relative mb-12 h-64 overflow-hidden rounded-3xl bg-slate-100 sm:h-96">
+
+              <div className="rent-card group relative mt-12 h-64 overflow-hidden rounded-3xl bg-slate-100 sm:h-96">
+
                 <Image
                   src={customerReviews.imageUrl}
                   alt={customerReviews.title || "Customer Reviews"}
@@ -863,42 +930,48 @@ export default async function Home() {
                   sizes="(max-width: 768px) 100vw, 1200px"
                   className="rent-image object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102b50]/40 to-transparent" />
+
               </div>
+
             )}
 
             {testimonials.length > 0 ? (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+              <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
                 {testimonials.map((testimonial) => (
+
                   <article
                     key={testimonial.id}
-                    className="rent-card rounded-3xl border border-slate-100 bg-[#f8faff] p-7 hover:bg-white hover:shadow-xl hover:shadow-blue-900/10"
+                    className="rent-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm"
                   >
+
                     <div className="mb-6 flex gap-1 text-amber-400">
+
                       {Array.from(
                         {
                           length: Math.min(
                             5,
-                            Math.max(0, testimonial.rating ?? 5)
+                            Math.max(0, testimonial.rating ?? 5),
                           ),
                         },
                         (_, index) => (
-                          <Star
-                            key={index}
-                            size={17}
-                            fill="currentColor"
-                          />
-                        )
+                          <Star key={index} size={17} fill="currentColor" />
+                        ),
                       )}
+
                     </div>
 
                     <p className="text-sm leading-8 text-slate-600">
                       “{testimonial.message}”
                     </p>
 
-                    <div className="mt-7 flex items-center gap-3 border-t border-slate-200 pt-5">
+                    <div className="mt-7 flex items-center gap-3 border-t border-slate-100 pt-6">
+
                       {testimonial.photoUrl ? (
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-slate-200">
+
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-slate-100">
+
                           <Image
                             src={testimonial.photoUrl}
                             alt={testimonial.customerName}
@@ -908,117 +981,167 @@ export default async function Home() {
                             unoptimized
                             className="object-cover"
                           />
+
                         </div>
+
                       ) : (
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 font-bold text-white">
+
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 font-extrabold text-white">
                           {testimonial.customerName.charAt(0).toUpperCase()}
                         </div>
+
                       )}
 
                       <div>
+
                         <h3 className="text-sm font-extrabold text-slate-900">
                           {testimonial.customerName}
                         </h3>
 
                         {(testimonial.customerRole ||
                           testimonial.companyName) && (
+
                           <p className="mt-1 text-xs text-slate-500">
-                            {[
-                              testimonial.customerRole,
-                              testimonial.companyName,
-                            ]
+                            {[testimonial.customerRole, testimonial.companyName]
                               .filter(Boolean)
                               .join(" • ")}
                           </p>
+
                         )}
+
                       </div>
+
                     </div>
+
                   </article>
+
                 ))}
+
               </div>
+
             ) : (
-              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-10 text-center text-slate-500">
+
+              <div className="mt-12 rounded-3xl border border-blue-100 bg-white p-10 text-center text-slate-500">
                 Customer reviews will be displayed here soon.
               </div>
+
             )}
 
             {customerReviews.body && (
-              <p className="mx-auto mt-9 max-w-3xl whitespace-pre-wrap text-center leading-8 text-slate-500">
+
+              <p className="mx-auto mt-9 max-w-3xl whitespace-pre-wrap text-center text-sm leading-8 text-slate-600">
                 {customerReviews.body}
               </p>
+
             )}
 
-            <div className="mt-10 text-center">
+            <div className="mt-12 text-center">
+
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-bold text-white transition hover:bg-blue-700"
+                className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
               >
-                Share Your Experience <ArrowRight size={18} />
+                Share Your Experience
+                <ArrowRight size={18} />
               </Link>
+
             </div>
+
           </div>
+
         </section>
+
       )}
 
-      {/* CONTACT CTA */}
+      {/* =====================================
+          CONTACT CALL TO ACTION
+      ===================================== */}
 
-      <section
-        id="contact"
-        className="bg-[#f4f8ff] px-5 py-16 sm:px-8 lg:py-24"
-      >
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#102b50] px-6 py-16 text-center sm:px-12 sm:py-20">
-          <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full border border-white/10" />
-          <div className="absolute -right-5 -top-12 h-52 w-52 rounded-full border border-white/10" />
-          <div className="absolute -bottom-40 -left-20 h-96 w-96 rounded-full border border-white/10" />
+      <section id="contact" className="bg-white px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-9">
+
+        <div className="relative mx-auto flex min-h-[520px] max-w-[1600px] items-center justify-center overflow-hidden rounded-[32px] bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 px-5 py-16 text-center shadow-2xl shadow-blue-900/15 sm:min-h-[560px] sm:rounded-[36px] sm:px-12 sm:py-20 lg:min-h-[690px] lg:rounded-[44px]">
+
+          <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/10" />
+
+          <div className="absolute -bottom-44 -left-24 h-[450px] w-[450px] rounded-full border border-white/10" />
+
+          <div className="absolute right-20 top-20 h-32 w-32 rounded-full bg-cyan-300/10 blur-3xl" />
 
           <div className="relative z-10 mx-auto max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-200">
-              <Clock3 size={14} />
-              Let's Get Started
+
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-100">
+              <Sparkles size={15} />
+              Let&apos;s Get Started
             </div>
 
-            <h2 className="mt-6 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to Find What You Need?
+            <h2 className="mt-7 text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
+              Ready To Find What You{" "}
+              <span className="lg:block">Need?</span>
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-blue-100/75 sm:text-base">
-              We are here to help you explore rental solutions and find the
-              right option. Get in touch with our team today.
+            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-blue-100 sm:text-lg">
+              We are here to help you find the right rental and make your experience simple. Get in touch with our team today.
             </p>
 
-            <Link
-              href="/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-9 py-4 text-sm font-extrabold text-[#102b50] shadow-xl transition hover:-translate-y-1 hover:bg-blue-50"
-            >
-              Get In Touch
-              <ArrowRight size={19} />
-            </Link>
+            <div className="mt-9 flex flex-wrap justify-center gap-4">
+
+              <Link
+                href="/contact"
+                className="group inline-flex items-center justify-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-extrabold text-blue-800 transition hover:-translate-y-1 hover:bg-blue-50 sm:px-10 sm:py-5"
+              >
+                Contact Our Team
+                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+              </Link>
+
+              <Link
+                href="/booking"
+                className="inline-flex items-center justify-center gap-3 rounded-full border border-white/40 bg-white/10 px-8 py-4 text-sm font-extrabold text-white backdrop-blur-md transition hover:bg-white/20 sm:px-10 sm:py-5"
+              >
+                Book A Rental
+                <MoveUpRight size={18} />
+              </Link>
+
+            </div>
+
           </div>
+
         </div>
+
       </section>
 
-      {/* OTHER CMS SECTIONS */}
+      {/* =====================================
+          OTHER CMS SECTIONS
+      ===================================== */}
 
       {otherSections.map((section) => (
+
         <section
           key={section.id}
-          className="bg-white px-5 py-20 sm:px-8 lg:py-24"
+          className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-24"
         >
+
           <div className="mx-auto max-w-7xl text-center">
+
             {section.title && (
+
               <h2 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
                 {section.title}
               </h2>
+
             )}
 
             {section.subtitle && (
-              <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-500">
+
+              <p className="mx-auto mt-5 max-w-2xl leading-8 text-slate-600">
                 {section.subtitle}
               </p>
+
             )}
 
             {section.imageUrl && (
+
               <div className="rent-card group relative mt-10 h-72 overflow-hidden rounded-3xl bg-slate-100 sm:h-[420px]">
+
                 <Image
                   src={section.imageUrl}
                   alt={section.title || "Rent.lk"}
@@ -1028,29 +1151,41 @@ export default async function Home() {
                   sizes="(max-width: 768px) 100vw, 1200px"
                   className="rent-image object-cover"
                 />
+
               </div>
+
             )}
 
             {section.body && (
+
               <p className="mx-auto mt-8 max-w-3xl whitespace-pre-wrap leading-8 text-slate-600">
                 {section.body}
               </p>
+
             )}
 
             {section.buttonText && section.buttonUrl && (
+
               <div className="mt-9">
+
                 <Link
                   href={section.buttonUrl}
-                  className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-bold text-white transition hover:bg-blue-700"
+                  className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-extrabold text-white transition hover:bg-blue-700"
                 >
                   {section.buttonText}
                   <ArrowRight size={18} />
                 </Link>
+
               </div>
+
             )}
+
           </div>
+
         </section>
+
       ))}
+
     </main>
   );
 }

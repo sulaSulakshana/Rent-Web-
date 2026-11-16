@@ -1,5 +1,4 @@
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,9 +7,6 @@ import {
   MessageCircle,
   Phone,
   Send,
-  Sparkles,
-  Clock,
-  Headphones,
 } from "lucide-react";
 
 import ContactForm from "./contact-form";
@@ -38,120 +34,6 @@ export default async function ContactPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-
-      {/* HERO SECTION */}
-      <section className="relative isolate overflow-hidden bg-[#071a36]">
-
-        <Image
-          src="/images/contact.jpg"
-          alt="Contact the Rent.lk team"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-
-        <div className="absolute inset-0 bg-[#06152d]/80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06152d] via-[#08234b]/90 to-blue-900/50" />
-
-        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-cyan-400/10 blur-3xl" />
-
-        <div className="relative mx-auto grid min-h-[480px] max-w-7xl items-center gap-12 px-5 pb-16 pt-36 sm:px-8 sm:pb-20 lg:grid-cols-[1.15fr_0.85fr]">
-
-          <div className="max-w-3xl rent-fade-up">
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-300/30 bg-blue-400/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-200 backdrop-blur">
-              <Sparkles size={15} />
-              We are here to help
-            </div>
-
-            <h1 className="mt-7 text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-7xl">
-              Let's make your
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-indigo-300">
-                next rental easier.
-              </span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-8 text-blue-100/85 sm:text-lg">
-              Have a question or looking for a rental service?
-              Get in touch with our team. We are ready to help you
-              find the right solution for your needs.
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-4">
-
-              <a
-                href="#contact-form"
-                className="inline-flex items-center gap-3 rounded-xl bg-blue-600 px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-blue-950/30 transition duration-300 hover:-translate-y-1 hover:bg-blue-500"
-              >
-                Send an inquiry
-                <ArrowRight size={18} />
-              </a>
-
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/20"
-                >
-                  <MessageCircle size={18} />
-                  WhatsApp us
-                </a>
-              )}
-
-            </div>
-          </div>
-
-          {/* HERO INFORMATION CARD */}
-          <div className="relative hidden lg:block">
-
-            <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-blue-500/20 to-cyan-400/10 blur-2xl" />
-
-            <div className="relative rounded-[2rem] border border-white/15 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
-
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 text-white shadow-lg shadow-blue-950/30">
-                <Headphones size={30} />
-              </div>
-
-              <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-300">
-                Customer support
-              </p>
-
-              <h2 className="mt-3 text-3xl font-black leading-tight text-white">
-                We're ready to listen and help.
-              </h2>
-
-              <p className="mt-4 text-sm leading-7 text-blue-100/80">
-                Share your requirements with us. Our team will help
-                you understand the available rental options and
-                guide you through the process.
-              </p>
-
-              <div className="mt-8 space-y-4 border-t border-white/15 pt-6">
-
-                <div className="flex items-center gap-3 text-sm font-semibold text-white">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/15 text-cyan-300">
-                    <MessageCircle size={18} />
-                  </span>
-                  Easy communication
-                </div>
-
-                <div className="flex items-center gap-3 text-sm font-semibold text-white">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-400/15 text-cyan-300">
-                    <Clock size={18} />
-                  </span>
-                  Helpful assistance
-                </div>
-
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
       {/* CONTACT INFORMATION + FORM */}
       <section className="relative px-5 py-20 sm:px-8 sm:py-28">
 

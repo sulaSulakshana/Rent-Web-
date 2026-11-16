@@ -1,10 +1,12 @@
+
 "use client";
 
 import {
   createContext,
   Suspense,
   useContext,
-  useSyncExternalStore,
+  useEffect,
+  useState,
   type ReactNode,
 } from "react";
 import { usePathname } from "next/navigation";
@@ -17,37 +19,6 @@ type SiteThemeContextValue = {
 };
 
 const SiteThemeContext = createContext<SiteThemeContextValue | null>(null);
-
-function subscribeToThemeChanges(onChange: () => void) {
-  window.addEventListener("rentlk-theme-change", onChange);
-  window.addEventListener("storage", onChange);
-
-  return () => {
-    window.removeEventListener("rentlk-theme-change", onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
-function subscribeToHydration() {
-  return () => {};
-}
-
-function getClientHydrationSnapshot() {
-  return true;
-}
-
-function getServerHydrationSnapshot() {
-  return false;
-}
-
-function getThemeSnapshot(): SiteTheme {
-  // Public website uses a consistent light theme.
-  return "light";
-}
-
-function getServerThemeSnapshot(): SiteTheme {
-  return "light";
-}
 
 export function useSiteTheme() {
   const context = useContext(SiteThemeContext);
@@ -67,13 +38,15 @@ function SiteThemeContent({
   theme: SiteTheme;
 }) {
   const pathname = usePathname();
-  return pathname === "/admin" || pathname.startsWith("/admin/") ? (
-    children
-  ) : (
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return children;
+  }
+
+  return (
     <div
       className="contents"
       data-site-theme={theme}
-      suppressHydrationWarning
     >
       {children}
     </div>
@@ -85,21 +58,37 @@ export default function SiteThemeProvider({
 }: {
   children: ReactNode;
 }) {
-  const savedTheme = useSyncExternalStore(
-    subscribeToThemeChanges,
-    getThemeSnapshot,
-    getServerThemeSnapshot
-  );
-  const hasHydrated = useSyncExternalStore(
-    subscribeToHydration,
-    getClientHydrationSnapshot,
-    getServerHydrationSnapshot
-  );
-  const theme = hasHydrated ? savedTheme : "light";
+  const [theme, setTheme] = useState<SiteTheme>("light");
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("rentlk-site-theme");
+
+    if (savedTheme === "dark" || savedTheme === "light") {
+      setTheme(savedTheme);
+    }
+
+    const syncTheme = () => {
+      const currentTheme =
+        window.localStorage.getItem("rentlk-site-theme");
+
+      setTheme(currentTheme === "dark" ? "dark" : "light");
+    };
+
+    window.addEventListener("storage", syncTheme);
+    window.addEventListener("rentlk-theme-change", syncTheme);
+
+    return () => {
+      window.removeEventListener("storage", syncTheme);
+      window.removeEventListener("rentlk-theme-change", syncTheme);
+    };
+  }, []);
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
+    const nextTheme: SiteTheme =
+      theme === "dark" ? "light" : "dark";
+
     window.localStorage.setItem("rentlk-site-theme", nextTheme);
+    setTheme(nextTheme);
     window.dispatchEvent(new Event("rentlk-theme-change"));
   };
 
@@ -107,16 +96,14 @@ export default function SiteThemeProvider({
     <SiteThemeContext.Provider value={{ theme, toggleTheme }}>
       <Suspense
         fallback={
-          <div
-            className="contents"
-            data-site-theme={theme}
-            suppressHydrationWarning
-          >
+          <div className="contents" data-site-theme={theme}>
             {children}
           </div>
         }
       >
-        <SiteThemeContent theme={theme}>{children}</SiteThemeContent>
+        <SiteThemeContent theme={theme}>
+          {children}
+        </SiteThemeContent>
       </Suspense>
     </SiteThemeContext.Provider>
   );
