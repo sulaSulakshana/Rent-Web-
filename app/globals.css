@@ -4,6 +4,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@keyframes testimonialReviewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.testimonial-review-enter {
+  animation: testimonialReviewEnter 450ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-review-enter {
+    animation: none;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -239,9 +261,25 @@
 }
 
 [data-site-theme="light"] footer {
-  background-color: #e8f0fc;
-  color: #10234d;
-  border-color: #c6d9f1;
+  background-color: #081426;
+  color: #f1f7ff;
+  border-color: #081426;
+}
+
+[data-site-theme="light"] footer .footer-copyright {
+  background-color: #10243b;
+}
+
+[data-site-theme="light"] footer .footer-brand > p,
+[data-site-theme="light"] footer .footer-main nav a,
+[data-site-theme="light"] footer .footer-copyright p,
+[data-site-theme="light"] footer .footer-copyright a {
+  color: #cbd5e1;
+}
+
+[data-site-theme="light"] footer .footer-brand > a span.text-slate-950,
+[data-site-theme="light"] footer .footer-main nav h2 {
+  color: #f8fafc;
 }
 
 /* =========================================
@@ -314,9 +352,13 @@
 
 /* Dark mode footer */
 [data-site-theme="dark"] footer {
-  background-color: #e8f0fc;
+  background-color: transparent;
   color: #10234d;
   border-color: #c6d9f1;
+}
+
+[data-site-theme="dark"] footer .footer-copyright {
+  background-color: #10243b;
 }
 
 [data-site-theme="dark"] footer [class~="text-slate-400"],
@@ -688,6 +730,10 @@ body {
   background-color: #081426 !important;
   color: #f1f7ff !important;
   border-color: rgb(148 183 230 / 18%) !important;
+}
+
+[data-site-theme="dark"] footer .footer-copyright {
+  background-color: #10243b !important;
 }
 
 [data-site-theme="dark"] footer [class~="text-slate-400"],

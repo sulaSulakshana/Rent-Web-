@@ -6,59 +6,56 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
-  Compass,
-  HeartHandshake,
-  Lightbulb,
-  ShieldCheck,
+  Layers3,
+  Search,
   Target,
-  Users,
-  Zap,
+  Phone,
   Eye,
 } from "lucide-react";
 
 import { getPageBySlug } from "@/lib/prisma/pages";
+import { getAllServiceCategories } from "@/lib/prisma/service-categories";
+import { getAllServices } from "@/lib/prisma/services";
 
 export const instant = false;
 
-const featureItems = [
+const gettingStartedSteps = [
   {
-    icon: ShieldCheck,
-    title: "Trusted Solutions",
-    description:
-      "A reliable rental experience designed around convenience, transparency and confidence.",
+    number: "01",
+    title: "Explore",
+    description: "Start with the rental categories and services.",
   },
   {
-    icon: Zap,
-    title: "Simple & Convenient",
-    description:
-      "Explore rental options through a simple and user-friendly experience.",
+    number: "02",
+    title: "Find your fit",
+    description: "Browse the options and choose what suits your needs.",
   },
   {
-    icon: HeartHandshake,
-    title: "Customer Focused",
+    number: "03",
+    title: "Get in touch",
     description:
-      "We focus on making every step of your rental journey easier and more convenient.",
+      "Contact us to ask about details and availability.",
   },
 ];
 
-const values = [
+const reasons = [
   {
-    icon: ShieldCheck,
-    title: "Trust",
+    icon: Layers3,
+    title: "Many categories",
     description:
-      "We believe that trust and transparency are essential to a better rental experience.",
+      "Explore vehicles, properties, event items, equipment, tools and electronics in one place.",
   },
   {
-    icon: Lightbulb,
-    title: "Innovation",
+    icon: Search,
+    title: "Easy to explore",
     description:
-      "We continuously look for better ways to make finding rental solutions easier.",
+      "Browse our services and find a category that fits what you are looking for.",
   },
   {
-    icon: Users,
-    title: "Customer First",
+    icon: Phone,
+    title: "A clear next step",
     description:
-      "We value customer needs and aim to create a smooth experience for everyone.",
+      "Get in touch with our team when you need more information about a rental.",
   },
 ];
 
@@ -91,7 +88,49 @@ export default async function AboutPage() {
     );
   }
 
-  const sections = page.sections.filter((section) => section.isVisible);
+  const [allServices, allCategories] = await Promise.all([
+    getAllServices(),
+    getAllServiceCategories(),
+  ]);
+  const sections = page.sections.filter((section) => {
+    if (!section.isVisible) return false;
+
+    const title = section.title?.trim().toLowerCase() ?? "";
+    const blockedTitles = [
+      "who we are",
+      "about rent.lk",
+      "about rent.lk -",
+      "our story",
+      "get to know us better.",
+      "making rentals simple",
+      "our mission",
+      "a better rental experience",
+      "our vision",
+    ];
+
+    return !blockedTitles.includes(title);
+  });
+  const publishedServices = allServices.filter(
+    (service) =>
+      service.status === "PUBLISHED" && service.category.isActive,
+  );
+  const categories = allCategories.filter(
+    (category) =>
+      category.isActive &&
+      publishedServices.some((service) => service.categoryId === category.id),
+  );
+  const categoryDescriptions: Record<string, string> = {
+    "property-rental":
+      "Houses, rooms and other properties available for rent.",
+    "event-rental": "Chairs, tables, tents and other items for your events.",
+    "equipment-rental":
+      "Professional equipment available for short and long-term rent.",
+    "tools-machinery-rental":
+      "Tools and machinery for construction and other work.",
+    "electronics-rental": "Electronic devices and equipment available for rent.",
+    "vehicle-rental":
+      "Discover reliable and affordable vehicle rental services in Sri Lanka. Choose from cars, vans, SUVs, and other vehicles for your personal, business, and travel needs.",
+  };
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
@@ -130,10 +169,10 @@ export default async function AboutPage() {
 
             <div className="mt-10 flex flex-wrap gap-4">
               <Link
-                href="/services"
+                href="/services#all-services"
                 className="group inline-flex items-center gap-3 rounded-full bg-blue-500 px-7 py-4 font-bold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:-translate-y-1 hover:bg-blue-400"
               >
-                Explore Our Services
+                Browse Our Services
                 <ArrowRight
                   size={19}
                   className="transition-transform group-hover:translate-x-1"
@@ -181,143 +220,165 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="relative bg-white px-6 py-24 lg:px-10 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-          <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-1 w-10 rounded-full bg-blue-600" />
-              <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
-                Who We Are
-              </span>
-            </div>
-
-            <h2 className="max-w-xl text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
-              We Believe Renting Should Be
-              <span className="text-blue-600"> Simple.</span>
+      {/* RENTAL CATEGORIES */}
+      <section className="bg-slate-50 px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+              What you can explore
+            </p>
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+              Different rentals, all in one place.
             </h2>
-
-            <p className="mt-7 text-base leading-8 text-slate-600">
-              Rent.lk is built around the idea of making rental experiences
-              simpler and more accessible. We aim to help people discover
-              suitable rental options without unnecessary complications.
+            <p className="mt-5 leading-8 text-slate-600">
+              Start with a category and discover the services that may suit
+              what you need.
             </p>
-
-            <p className="mt-5 text-base leading-8 text-slate-600">
-              Our focus is on convenience, user-friendly access and a better
-              way to explore rental solutions. We want every visitor to have a
-              clear and comfortable experience when discovering what they need.
-            </p>
-
-            <Link
-              href="/services"
-              className="group mt-9 inline-flex items-center gap-3 font-bold text-blue-600 transition hover:gap-5"
-            >
-              Discover Our Services
-              <ArrowRight size={19} />
-            </Link>
           </div>
 
-          <div className="relative">
-            <div className="absolute -left-5 -top-5 h-32 w-32 rounded-3xl bg-blue-100" />
+          {categories.length > 0 ? (
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {categories.map((category) => {
+                const categoryServices = publishedServices.filter(
+                  (service) => service.categoryId === category.id,
+                );
+                const imageUrl =
+                  category.imageUrl ||
+                  categoryServices.find((service) => service.imageUrl)
+                    ?.imageUrl ||
+                  "/images/service.webp";
+                const description =
+                  categoryDescriptions[category.slug] ||
+                  category.description ||
+                  `Explore available ${category.name.toLowerCase()} services and find an option that suits your needs.`;
 
-            <div className="relative grid grid-cols-2 gap-4">
-              <div className="relative mt-12 min-h-[260px] overflow-hidden rounded-[2rem] bg-gradient-to-br from-blue-600 to-blue-800 p-7 text-white shadow-xl">
-                <Target size={34} />
-                <h3 className="mt-10 text-2xl font-bold">Our Purpose</h3>
-                <p className="mt-3 text-sm leading-6 text-blue-100">
-                  Making rental discovery easier and more convenient.
-                </p>
-              </div>
+                return (
+                  <article
+                    key={category.id}
+                    className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                  >
+                    <Link
+                      href={`/services#category-${category.slug}`}
+                      className="block"
+                    >
+                      <div className="relative h-56 overflow-hidden bg-slate-200">
+                        <Image
+                          src={imageUrl}
+                          alt={category.name}
+                          fill
+                          unoptimized
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
+                      </div>
 
-              <div className="relative min-h-[260px] overflow-hidden rounded-[2rem] bg-slate-100 p-7 text-slate-900 shadow-lg">
-                <Eye size={34} className="text-blue-600" />
-                <h3 className="mt-10 text-2xl font-bold">Our Vision</h3>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
-                  Creating a better and more accessible rental experience.
-                </p>
-              </div>
-
-              <div className="col-span-2 rounded-[2rem] border border-blue-100 bg-blue-50 p-7 sm:p-8">
-                <div className="flex items-start gap-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white text-blue-600 shadow-sm">
-                    <Compass size={28} />
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-bold text-slate-900">
-                      Our Direction
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-slate-600">
-                      We continue to focus on convenience, clarity and
-                      customer-focused rental solutions.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                      <div className="p-6">
+                        <h3 className="text-xl font-extrabold text-slate-900">
+                          {category.name}
+                        </h3>
+                        <p className="mt-3 min-h-14 text-sm leading-7 text-slate-600">
+                          {description}
+                        </p>
+                        <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-700">
+                          Browse services
+                          <ArrowRight
+                            size={17}
+                            className="transition-transform group-hover:translate-x-1"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  </article>
+                );
+              })}
             </div>
+          ) : (
+            <div className="rounded-3xl border border-blue-100 bg-white p-10 text-center">
+              <p className="font-bold text-slate-800">
+                Rental categories will be displayed here soon.
+              </p>
+              <Link
+                href="/services"
+                className="mt-5 inline-flex items-center gap-2 font-bold text-blue-700"
+              >
+                Browse services
+                <ArrowRight size={17} />
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* GETTING STARTED */}
+      <section className="bg-white px-6 py-20 lg:px-10 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+              Getting started
+            </p>
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+              Your next step is simple.
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {gettingStartedSteps.map((step) => (
+              <article
+                key={step.number}
+                className="rounded-3xl border border-slate-100 bg-slate-50 p-8"
+              >
+                <span className="text-sm font-extrabold tracking-widest text-blue-600">
+                  {step.number}
+                </span>
+                <h3 className="mt-5 text-2xl font-extrabold text-slate-900">
+                  {step.title}
+                </h3>
+                <p className="mt-3 leading-7 text-slate-600">
+                  {step.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* MISSION AND VISION */}
-      <section className="bg-slate-50 px-6 py-24 lg:px-10">
+      {/* VISION AND MISSION */}
+      <section className="bg-slate-50 px-6 py-20 lg:px-10 lg:py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
-              Our Mission & Vision
-            </span>
-
-            <h2 className="mt-5 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-              What Drives Us Forward?
-            </h2>
-
-            <p className="mt-5 leading-8 text-slate-600">
-              Our direction is guided by a simple goal: creating a better
-              rental experience for everyone.
+          <div className="mb-12 text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+              What guides us
             </p>
+            <h2 className="mt-4 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
+              Vision &amp; mission
+            </h2>
           </div>
 
           <div className="grid gap-7 md:grid-cols-2">
-            <div className="group rounded-[2rem] bg-[#071B36] p-9 text-white shadow-xl transition duration-300 hover:-translate-y-2 sm:p-12">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500 text-white">
-                <Target size={32} />
-              </div>
-
-              <p className="mt-9 text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
-                Our Mission
+            <article className="rounded-[2rem] bg-[#071B36] p-9 text-white shadow-xl sm:p-12">
+              <Target size={32} className="text-cyan-300" />
+              <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
+                Our mission
               </p>
-
-              <h3 className="mt-4 text-3xl font-black">
-                Making Renting Easier.
-              </h3>
-
-              <p className="mt-5 max-w-lg leading-8 text-blue-100/75">
-                To provide a convenient and user-friendly platform that helps
-                people explore rental options and discover suitable solutions
-                with greater ease.
+              <h3 className="mt-4 text-3xl font-black">Our Mission</h3>
+              <p className="mt-5 leading-8 text-blue-100/80">
+                To connect customers with suitable rental services.
               </p>
-            </div>
+            </article>
 
-            <div className="group rounded-[2rem] border border-blue-100 bg-white p-9 shadow-xl transition duration-300 hover:-translate-y-2 sm:p-12">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-                <Eye size={32} />
-              </div>
-
-              <p className="mt-9 text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
-                Our Vision
+            <article className="rounded-[2rem] border border-blue-100 bg-white p-9 shadow-xl sm:p-12">
+              <Eye size={32} className="text-blue-600" />
+              <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+                Our vision
               </p>
-
               <h3 className="mt-4 text-3xl font-black text-slate-900">
-                A Better Rental Future.
+                Our Vision
               </h3>
-
-              <p className="mt-5 max-w-lg leading-8 text-slate-600">
-                To create a trusted and accessible rental experience where
-                discovering rental solutions becomes simple, clear and
-                convenient.
+              <p className="mt-5 leading-8 text-slate-600">
+                To become a trusted rental platform in Sri Lanka.
               </p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
@@ -337,17 +398,17 @@ export default async function AboutPage() {
             </div>
 
             <h2 className="text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-              What Makes Us Different?
+              Built around a simpler search.
             </h2>
 
             <p className="mt-5 leading-8 text-slate-600">
-              We focus on the things that matter when discovering rental
-              solutions.
+              Explore rental options, find a category and get in touch with
+              our team.
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {featureItems.map((item, index) => {
+            {reasons.map((item, index) => {
               const Icon = item.icon;
 
               return (
@@ -381,52 +442,6 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* CORE VALUES */}
-      <section className="relative overflow-hidden bg-blue-50 px-6 py-24 lg:px-10">
-        <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-blue-200/50 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl">
-          <div className="mb-14 max-w-2xl">
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
-              What We Believe
-            </span>
-
-            <h2 className="mt-5 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-              Our Core Values
-            </h2>
-
-            <p className="mt-5 leading-8 text-slate-600">
-              The principles that guide the experience we aim to create.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {values.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <div
-                  key={item.title}
-                  className="rounded-[1.75rem] border border-white bg-white/90 p-8 shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
-                >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white">
-                    <Icon size={27} />
-                  </div>
-
-                  <h3 className="mt-7 text-2xl font-bold text-slate-900">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-4 leading-7 text-slate-600">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* CMS ABOUT SECTIONS */}
       {sections.length > 0 && (
         <section className="bg-white px-6 py-24 lg:px-10">
@@ -442,103 +457,72 @@ export default async function AboutPage() {
             </div>
 
             <div className="space-y-20">
-              {sections.map((section, index) => (
-                <div
-                  key={section.id}
-                  className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-16 ${
-                    index % 2 === 1 ? "lg:[&>*:first-child]:order-2" : ""
-                  }`}
-                >
-                  <div className="relative overflow-hidden rounded-[2rem] bg-slate-100">
-                    {section.imageUrl ? (
-                      <div className="relative h-[300px] sm:h-[420px]">
-                        <img
-                          src={section.imageUrl}
-                          alt={section.title ?? "About Rent.lk"}
-                          className="h-full w-full object-cover transition duration-700 hover:scale-105"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex h-[300px] items-center justify-center bg-gradient-to-br from-blue-100 to-cyan-50 sm:h-[420px]">
-                        <Compass size={80} className="text-blue-300" />
+              {sections.map((section, index) => {
+                const hideVisionImage =
+                  section.title?.trim().toLowerCase() === "our vision";
+                const shouldShowImage = !hideVisionImage && Boolean(section.imageUrl);
+
+                return (
+                  <div
+                    key={section.id}
+                    className={`grid items-center gap-10 lg:gap-16 ${
+                      shouldShowImage
+                        ? `lg:grid-cols-2 ${
+                            index % 2 === 1
+                              ? "lg:[&>*:first-child]:order-2"
+                              : ""
+                          }`
+                        : "grid-cols-1"
+                    }`}
+                  >
+                    {shouldShowImage && (
+                      <div className="relative overflow-hidden rounded-[2rem] bg-slate-100">
+                        <div className="relative h-[300px] sm:h-[420px]">
+                          <Image
+                            src={section.imageUrl!}
+                            alt={section.title ?? "About Rent.lk"}
+                            fill
+                            unoptimized
+                            className="object-cover transition duration-700 hover:scale-105"
+                          />
+                        </div>
                       </div>
                     )}
-                  </div>
 
-                  <div>
-                    <div className="mb-5 flex items-center gap-3">
-                      <span className="h-1 w-10 rounded-full bg-blue-600" />
+                    <div>
+                      <div className="mb-5 flex items-center gap-3">
+                        <span className="h-1 w-10 rounded-full bg-blue-600" />
 
-                      <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
-                        {section.subtitle || "Our Story"}
-                      </span>
+                        <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
+                          {section.subtitle || "Our Story"}
+                        </span>
+                      </div>
+
+                      <h3 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
+                        {section.title}
+                      </h3>
+
+                      {section.content !== null &&
+                        section.content !== undefined && (
+                          <div className="mt-7 whitespace-pre-line text-base leading-8 text-slate-600">
+                            {typeof section.content === "string"
+                              ? section.content
+                              : JSON.stringify(section.content)}
+                          </div>
+                        )}
+
+                      <div className="mt-8 flex items-center gap-3 text-sm font-semibold text-blue-600">
+                        <CheckCircle2 size={20} />
+                        Building a better rental experience
+                      </div>
                     </div>
-
-                    <h3 className="text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
-                      {section.title}
-                    </h3>
-
-                    {section.content !== null &&
-                      section.content !== undefined && (
-                        <div className="mt-7 whitespace-pre-line text-base leading-8 text-slate-600">
-                          {typeof section.content === "string"
-                            ? section.content
-                            : JSON.stringify(section.content)}
-                        </div>
-                      )}
-
-                    <div className="mt-8 flex items-center gap-3 text-sm font-semibold text-blue-600">
-                      <CheckCircle2 size={20} />
-                      Building a better rental experience
-                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
       )}
-
-      {/* FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#071B36] px-6 py-24 lg:px-10">
-        <div className="absolute -left-32 -top-32 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="absolute -bottom-40 right-0 h-96 w-96 rounded-full bg-cyan-400/15 blur-3xl" />
-
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 md:flex-row md:items-center">
-          <div className="max-w-2xl">
-            <span className="text-sm font-bold uppercase tracking-[0.2em] text-cyan-300">
-              LET'S GET STARTED
-            </span>
-
-            <h2 className="mt-5 text-4xl font-black leading-tight text-white sm:text-5xl">
-              Looking for a Better Rental Experience?
-            </h2>
-
-            <p className="mt-5 max-w-xl leading-8 text-blue-100/75">
-              Explore our services and discover a simpler way to find the
-              rental solutions you need.
-            </p>
-          </div>
-
-          <div className="flex shrink-0 flex-wrap gap-4">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-3 rounded-full bg-blue-500 px-7 py-4 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-blue-400"
-            >
-              Explore Services
-              <ArrowRight size={19} />
-            </Link>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-3 rounded-full border border-white/30 px-7 py-4 font-bold text-white transition duration-300 hover:bg-white hover:text-[#071B36]"
-            >
-              Contact Us
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

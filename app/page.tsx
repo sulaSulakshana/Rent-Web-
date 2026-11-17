@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -6,7 +5,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Search,
-  Star,
   Phone,
   ShieldCheck,
   MoveUpRight,
@@ -14,10 +12,12 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+import AboutIntroduction from "@/components/website/about-introduction";
 import { getPageBySlug } from "@/lib/prisma/pages";
 import { getPublishedServices } from "@/lib/prisma/services";
 import { getPublishedTestimonials } from "@/lib/prisma/testimonials";
 import { getPublishedGalleryItems } from "@/lib/prisma/gallery";
+import TestimonialCarousel from "@/components/website/testimonial-carousel";
 
 export const instant = false;
 
@@ -26,25 +26,41 @@ function SectionHeading({
   title,
   description,
   centered = false,
+  dark = false,
 }: {
   eyebrow: string;
   title: string;
   description?: string | null;
   centered?: boolean;
+  dark?: boolean;
 }) {
   return (
     <div className={`max-w-2xl ${centered ? "mx-auto text-center" : ""}`}>
-      <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-700">
+      <div
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] ${
+          dark
+            ? "border-white/10 bg-white/5 text-blue-200"
+            : "border-blue-100 bg-blue-50 text-blue-700"
+        }`}
+      >
         <Sparkles size={14} />
         {eyebrow}
       </div>
 
-      <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-[46px]">
+      <h2
+        className={`mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[46px] ${
+          dark ? "text-white" : "text-slate-950"
+        }`}
+      >
         {title}
       </h2>
 
       {description && (
-        <p className="mt-5 text-sm leading-8 text-slate-600 sm:text-base">
+        <p
+          className={`mt-5 text-sm leading-8 sm:text-base ${
+            dark ? "text-slate-300" : "text-slate-600"
+          }`}
+        >
           {description}
         </p>
       )}
@@ -304,124 +320,21 @@ export default async function Home() {
       )}
 
       {/* =====================================
-          INTRODUCTION
+          ABOUT RENT.LK
       ===================================== */}
 
-      <section id="about" className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-28">
-
-        <div className="absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/50 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-
-          <div className="rent-card group relative">
-
-            <div className="relative h-[340px] overflow-hidden rounded-[32px] bg-slate-100 sm:h-[460px]">
-
-              <Image
-                src="/images/about%20us.jpg"
-                alt="Discover Rent.lk rental services"
-                fill
-                unoptimized
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="rent-image object-cover"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent" />
-
-              <div className="absolute left-6 top-6 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white shadow-xl">
-                RENT.LK
-              </div>
-
-              <div className="absolute bottom-7 left-7 right-7 text-white sm:bottom-10 sm:left-10">
-
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-200">
-                  Discover More
-                </p>
-
-                <h3 className="mt-3 max-w-md text-2xl font-extrabold sm:text-3xl">
-                  Everything You Need, In One Place.
-                </h3>
-
-              </div>
-
-            </div>
-
-            <div className="absolute -bottom-6 -right-3 hidden rounded-2xl border border-blue-100 bg-white p-5 shadow-xl sm:block lg:-right-7">
-
-              <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <ShieldCheck size={25} />
-                </div>
-
-              
-              </div>
-
-            </div>
-
-          </div>
-
-          <div className="rent-reveal-delay">
-
-            <SectionHeading
-              eyebrow="About Rent.lk"
-              title="A Simpler Way To Find What You Need To Rent."
-              description="Rent.lk brings rental options together in one convenient place. Explore available services, discover different rental solutions and connect directly with our team."
-            />
-
-            <div className="mt-9 grid grid-cols-3 gap-3">
-
-              {[
-                { icon: "🏠", label: "Properties" },
-                { icon: "🚗", label: "Vehicles" },
-                { icon: "🚜", label: "Equipment" },
-              ].map((item) => (
-
-                <Link
-                  key={item.label}
-                  href="/services"
-                  className="group flex flex-col items-center gap-3 rounded-2xl border border-blue-100 bg-blue-50/60 px-2 py-6 text-center transition hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-50"
-                >
-                  <span className="text-3xl transition-transform group-hover:scale-110">
-                    {item.icon}
-                  </span>
-
-                  <span className="text-xs font-extrabold text-slate-700 sm:text-sm">
-                    {item.label}
-                  </span>
-
-                </Link>
-
-              ))}
-
-            </div>
-
-            <Link
-              href="/about"
-              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-blue-600 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
-            >
-              Discover Our Story
-              <ArrowRight
-                size={18}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-
-          </div>
-
-        </div>
-
-      </section>
+      <AboutIntroduction />
 
       {/* =====================================
           POPULAR SERVICES
       ===================================== */}
 
       {services.length > 0 && (
-        <section id="services" className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-28">
+        <section id="services" className="bg-slate-50 px-5 py-14 sm:px-8 lg:py-20">
 
           <div className="mx-auto max-w-7xl">
 
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
 
               <SectionHeading
                 eyebrow="Our Services"
@@ -509,7 +422,7 @@ export default async function Home() {
           WHY CHOOSE RENT.LK
       ===================================== */}
 
-      <section className="relative overflow-hidden bg-white px-5 py-20 sm:px-8 lg:py-24">
+      <section className="relative overflow-hidden bg-white px-5 py-14 sm:px-8 lg:py-20">
 
         <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue-50 blur-3xl" />
 
@@ -522,7 +435,7 @@ export default async function Home() {
             centered
           />
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
 
             {[
               {
@@ -594,11 +507,11 @@ export default async function Home() {
       ===================================== */}
 
       {popularRentals && (
-        <section className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-28">
+        <section className="bg-slate-50 px-5 py-14 sm:px-8 lg:py-20">
 
           <div className="mx-auto max-w-7xl">
 
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
 
               <SectionHeading
                 eyebrow="Browse All Rentals"
@@ -621,23 +534,38 @@ export default async function Home() {
 
             <div className="mx-auto mb-10 max-w-3xl">
 
-              <Link
-                href="/services"
-                aria-label="Search all rental services"
-                className="flex items-center gap-4 rounded-2xl border border-blue-100 bg-white px-5 py-5 shadow-sm transition hover:border-blue-300 hover:shadow-lg"
+              <form
+                action="/services#all-services"
+                method="get"
+                role="search"
+                className="flex items-center gap-4 rounded-2xl border border-blue-100 bg-white px-5 py-4 shadow-sm transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-100"
               >
 
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <Search size={21} />
+                  <Search size={21} aria-hidden="true" />
                 </span>
 
-                <span className="flex-1 text-sm font-semibold text-slate-500">
-                  Search by service or category...
-                </span>
+                <label htmlFor="home-service-search" className="sr-only">
+                  Search by service or category
+                </label>
+                <input
+                  id="home-service-search"
+                  name="q"
+                  type="search"
+                  placeholder="Search by service or category..."
+                  autoComplete="off"
+                  className="min-w-0 flex-1 bg-transparent text-sm font-semibold text-slate-700 outline-none placeholder:text-slate-500"
+                />
 
-                <ArrowRight size={20} className="text-blue-600" />
+                <button
+                  type="submit"
+                  aria-label="Search services"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-blue-600 transition hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                  <ArrowRight size={20} aria-hidden="true" />
+                </button>
 
-              </Link>
+              </form>
 
               {categories.length > 0 && (
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -797,11 +725,11 @@ export default async function Home() {
           GALLERY
       ===================================== */}
 
-      <section id="gallery" className="bg-white px-5 py-20 sm:px-8 lg:py-28">
+      <section id="gallery" className="bg-white px-5 py-14 sm:px-8 lg:py-20">
 
         <div className="mx-auto max-w-7xl">
 
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
 
             <SectionHeading
               eyebrow="Our Gallery"
@@ -821,24 +749,16 @@ export default async function Home() {
 
           {galleryItems.length > 0 ? (
 
-            <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
 
-              {galleryItems.map((item, index) => (
+              {galleryItems.map((item) => (
 
                 <article
                   key={item.id}
-                  className={`rent-card group relative overflow-hidden rounded-3xl bg-slate-100 ${
-                    index === 0 ? "col-span-2 row-span-2" : ""
-                  }`}
+                  className="rent-card group relative overflow-hidden rounded-3xl bg-slate-100"
                 >
 
-                  <div
-                    className={`relative overflow-hidden ${
-                      index === 0
-                        ? "h-64 sm:h-80 lg:h-full lg:min-h-[530px]"
-                        : "h-52 sm:h-64 lg:h-[255px]"
-                    }`}
-                  >
+                  <div className="relative h-52 overflow-hidden sm:h-60 lg:h-64">
 
                     <Image
                       src={item.imageUrl}
@@ -906,7 +826,7 @@ export default async function Home() {
 
       {customerReviews && (
 
-        <section className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-28">
+        <section className="bg-slate-950 px-5 py-14 sm:px-8 lg:py-20">
 
           <div className="mx-auto max-w-7xl">
 
@@ -915,11 +835,12 @@ export default async function Home() {
               title={customerReviews.title || "What Our Customers Say"}
               description={customerReviews.subtitle}
               centered
+              dark
             />
 
             {customerReviews.imageUrl && (
 
-              <div className="rent-card group relative mt-12 h-64 overflow-hidden rounded-3xl bg-slate-100 sm:h-96">
+              <div className="rent-card group relative mx-auto mt-10 h-48 max-w-4xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 sm:h-64">
 
                 <Image
                   src={customerReviews.imageUrl}
@@ -936,92 +857,11 @@ export default async function Home() {
             )}
 
             {testimonials.length > 0 ? (
-
-              <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
-                {testimonials.map((testimonial) => (
-
-                  <article
-                    key={testimonial.id}
-                    className="rent-card rounded-3xl border border-slate-100 bg-white p-7 shadow-sm"
-                  >
-
-                    <div className="mb-6 flex gap-1 text-amber-400">
-
-                      {Array.from(
-                        {
-                          length: Math.min(
-                            5,
-                            Math.max(0, testimonial.rating ?? 5),
-                          ),
-                        },
-                        (_, index) => (
-                          <Star key={index} size={17} fill="currentColor" />
-                        ),
-                      )}
-
-                    </div>
-
-                    <p className="text-sm leading-8 text-slate-600">
-                      “{testimonial.message}”
-                    </p>
-
-                    <div className="mt-7 flex items-center gap-3 border-t border-slate-100 pt-6">
-
-                      {testimonial.photoUrl ? (
-
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-slate-100">
-
-                          <Image
-                            src={testimonial.photoUrl}
-                            alt={testimonial.customerName}
-                            fill
-                            sizes="48px"
-                            quality={75}
-                            unoptimized
-                            className="object-cover"
-                          />
-
-                        </div>
-
-                      ) : (
-
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 font-extrabold text-white">
-                          {testimonial.customerName.charAt(0).toUpperCase()}
-                        </div>
-
-                      )}
-
-                      <div>
-
-                        <h3 className="text-sm font-extrabold text-slate-900">
-                          {testimonial.customerName}
-                        </h3>
-
-                        {(testimonial.customerRole ||
-                          testimonial.companyName) && (
-
-                          <p className="mt-1 text-xs text-slate-500">
-                            {[testimonial.customerRole, testimonial.companyName]
-                              .filter(Boolean)
-                              .join(" • ")}
-                          </p>
-
-                        )}
-
-                      </div>
-
-                    </div>
-
-                  </article>
-
-                ))}
-
-              </div>
+              <TestimonialCarousel testimonials={testimonials} />
 
             ) : (
 
-              <div className="mt-12 rounded-3xl border border-blue-100 bg-white p-10 text-center text-slate-500">
+              <div className="mt-12 rounded-3xl border border-slate-800 bg-slate-900 p-10 text-center text-slate-400">
                 Customer reviews will be displayed here soon.
               </div>
 
@@ -1029,85 +869,17 @@ export default async function Home() {
 
             {customerReviews.body && (
 
-              <p className="mx-auto mt-9 max-w-3xl whitespace-pre-wrap text-center text-sm leading-8 text-slate-600">
+              <p className="mx-auto mt-9 max-w-3xl whitespace-pre-wrap text-center text-sm leading-8 text-slate-300">
                 {customerReviews.body}
               </p>
 
             )}
-
-            <div className="mt-12 text-center">
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
-              >
-                Share Your Experience
-                <ArrowRight size={18} />
-              </Link>
-
-            </div>
 
           </div>
 
         </section>
 
       )}
-
-      {/* =====================================
-          CONTACT CALL TO ACTION
-      ===================================== */}
-
-      <section id="contact" className="bg-white px-4 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-9">
-
-        <div className="relative mx-auto flex min-h-[520px] max-w-[1600px] items-center justify-center overflow-hidden rounded-[32px] bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 px-5 py-16 text-center shadow-2xl shadow-blue-900/15 sm:min-h-[560px] sm:rounded-[36px] sm:px-12 sm:py-20 lg:min-h-[690px] lg:rounded-[44px]">
-
-          <div className="absolute -right-20 -top-32 h-96 w-96 rounded-full border border-white/10" />
-
-          <div className="absolute -bottom-44 -left-24 h-[450px] w-[450px] rounded-full border border-white/10" />
-
-          <div className="absolute right-20 top-20 h-32 w-32 rounded-full bg-cyan-300/10 blur-3xl" />
-
-          <div className="relative z-10 mx-auto max-w-3xl">
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-blue-100">
-              <Sparkles size={15} />
-              Let&apos;s Get Started
-            </div>
-
-            <h2 className="mt-7 text-3xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
-              Ready To Find What You{" "}
-              <span className="lg:block">Need?</span>
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-blue-100 sm:text-lg">
-              We are here to help you find the right rental and make your experience simple. Get in touch with our team today.
-            </p>
-
-            <div className="mt-9 flex flex-wrap justify-center gap-4">
-
-              <Link
-                href="/contact"
-                className="group inline-flex items-center justify-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-extrabold text-blue-800 transition hover:-translate-y-1 hover:bg-blue-50 sm:px-10 sm:py-5"
-              >
-                Contact Our Team
-                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                href="/booking"
-                className="inline-flex items-center justify-center gap-3 rounded-full border border-white/40 bg-white/10 px-8 py-4 text-sm font-extrabold text-white backdrop-blur-md transition hover:bg-white/20 sm:px-10 sm:py-5"
-              >
-                Book A Rental
-                <MoveUpRight size={18} />
-              </Link>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
 
       {/* =====================================
           OTHER CMS SECTIONS
@@ -1117,7 +889,7 @@ export default async function Home() {
 
         <section
           key={section.id}
-          className="bg-slate-50 px-5 py-20 sm:px-8 lg:py-24"
+          className="bg-slate-50 px-5 py-14 sm:px-8 lg:py-20"
         >
 
           <div className="mx-auto max-w-7xl text-center">

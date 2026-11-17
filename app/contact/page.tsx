@@ -1,4 +1,4 @@
-
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,7 +6,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from "lucide-react";
 
 import ContactForm from "./contact-form";
@@ -19,359 +18,187 @@ export const metadata = {
 };
 
 export default async function ContactPage() {
-  // Existing CMS settings and map URL logic remain unchanged.
   const settings = await getSiteSettings();
-
   const mapEmbedUrl = getGoogleMapsEmbedUrl(
     settings?.mapEmbedUrl,
-    settings?.address
+    settings?.address,
   );
-
   const whatsappNumber = settings?.whatsappNumber?.replace(/[^0-9]/g, "");
   const whatsappUrl = whatsappNumber
     ? `https://wa.me/${whatsappNumber}`
     : null;
 
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      {/* CONTACT INFORMATION + FORM */}
-      <section className="relative px-5 py-20 sm:px-8 sm:py-28">
+    <main className="min-h-screen overflow-hidden bg-slate-50 text-slate-900">
+      <section className="relative isolate overflow-hidden bg-slate-950">
+        <Image
+          src="/images/about%20us.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-slate-950/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-blue-950/25" />
 
-        <div className="absolute left-0 top-20 -z-0 h-72 w-72 rounded-full bg-blue-100/60 blur-3xl" />
-        <div className="absolute bottom-0 right-0 -z-0 h-72 w-72 rounded-full bg-cyan-100/50 blur-3xl" />
-
-        <div className="relative z-10 mx-auto max-w-7xl">
-
-          <div className="mb-14 max-w-2xl">
-
-            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">
-              <MessageCircle size={14} />
-              Get in touch
-            </div>
-
-            <h2 className="mt-5 text-3xl font-black tracking-tight text-slate-950 sm:text-5xl">
-              Let's start a
-              <span className="text-blue-600"> conversation.</span>
-            </h2>
-
-            <p className="mt-5 text-base leading-8 text-slate-600">
-              Whether you have a question, need more information,
-              or want to discuss a rental requirement, we'd love
-              to hear from you.
+        <div className="relative mx-auto flex min-h-[280px] max-w-7xl items-end px-5 pb-10 pt-28 sm:min-h-[320px] sm:px-8 sm:pb-12">
+          <div className="max-w-3xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-blue-300">
+              We&apos;re here to help
             </p>
-
+            <h1 className="mt-3 text-4xl font-black uppercase tracking-tight text-white sm:text-5xl">
+              Contact
+            </h1>
+            <p className="mt-3 text-sm text-slate-200 sm:text-base">
+              Contact our team for rental information.
+            </p>
+            <Link
+              href="#contact-form"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500"
+            >
+              Contact us <ArrowRight size={16} />
+            </Link>
           </div>
+        </div>
+      </section>
 
-          <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+      <section
+        id="contact-details"
+        className="bg-slate-50 px-5 py-8 sm:px-8 sm:py-12"
+      >
+        <div className="mx-auto grid max-w-6xl items-start gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="space-y-5">
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] sm:p-6">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">
+                Get in touch
+              </p>
+              <h2 className="mt-2 text-2xl font-black text-slate-950">
+                Contact Rent
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Choose the easiest way to reach our team. We&apos;re happy to
+                help you find the right rental.
+              </p>
 
-            {/* LEFT CONTACT DETAILS */}
-            <div className="space-y-7">
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-
-                {/* PHONE */}
-                <div className="group flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
-
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition group-hover:bg-blue-600 group-hover:text-white">
-                    <Phone size={23} />
-                  </div>
-
+              <div className="mt-5 space-y-2.5">
+                <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                    <MapPin size={17} />
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
-                      Call us
+                    <p className="text-xs text-slate-500">Visit us</p>
+                    <p className="break-words text-sm font-semibold text-slate-900">
+                      {settings?.address || "Business address will be added soon."}
                     </p>
+                  </div>
+                </div>
 
-                    <h3 className="mt-2 text-lg font-extrabold text-slate-900">
-                      Phone
-                    </h3>
-
+                <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                    <Phone size={17} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs text-slate-500">Call us</p>
                     {settings?.contactPhone ? (
                       <a
                         href={`tel:${settings.contactPhone}`}
-                        className="mt-2 block break-words text-sm font-medium text-slate-600 transition hover:text-blue-700"
+                        className="text-sm font-semibold text-slate-900 transition hover:text-blue-700"
                       >
                         {settings.contactPhone}
                       </a>
                     ) : (
-                      <p className="mt-2 text-sm text-slate-500">
+                      <p className="text-sm font-semibold text-slate-900">
                         Contact number will be added soon.
                       </p>
                     )}
                   </div>
-
                 </div>
 
-                {/* EMAIL */}
-                <div className="group flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
-
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700 transition group-hover:bg-indigo-600 group-hover:text-white">
-                    <Mail size={23} />
-                  </div>
-
+                <div className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                    <Mail size={17} />
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                      Email us
-                    </p>
-
-                    <h3 className="mt-2 text-lg font-extrabold text-slate-900">
-                      Email
-                    </h3>
-
+                    <p className="text-xs text-slate-500">Email us</p>
                     {settings?.contactEmail ? (
                       <a
                         href={`mailto:${settings.contactEmail}`}
-                        className="mt-2 block break-all text-sm font-medium text-slate-600 transition hover:text-blue-700"
+                        className="break-all text-sm font-semibold text-slate-900 transition hover:text-blue-700"
                       >
                         {settings.contactEmail}
                       </a>
                     ) : (
-                      <p className="mt-2 text-sm text-slate-500">
+                      <p className="text-sm font-semibold text-slate-900">
                         Email address will be added soon.
                       </p>
                     )}
                   </div>
-
                 </div>
-
-                {/* LOCATION */}
-                <div className="group flex gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl sm:col-span-2 lg:col-span-1">
-
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-700 transition group-hover:bg-cyan-600 group-hover:text-white">
-                    <MapPin size={23} />
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-cyan-700">
-                      Visit us
-                    </p>
-
-                    <h3 className="mt-2 text-lg font-extrabold text-slate-900">
-                      Location
-                    </h3>
-
-                    {settings?.address ? (
-                      <p className="mt-2 text-sm leading-7 text-slate-600">
-                        {settings.address}
-                      </p>
-                    ) : (
-                      <p className="mt-2 text-sm text-slate-500">
-                        Business address will be added soon.
-                      </p>
-                    )}
-                  </div>
-
-                </div>
-
               </div>
 
-              {/* WHATSAPP CARD */}
               {whatsappUrl && (
-                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 to-green-700 p-7 text-white shadow-xl shadow-emerald-900/10">
-
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
-
-                  <div className="relative">
-
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15">
-                      <MessageCircle size={24} />
-                    </div>
-
-                    <h3 className="mt-5 text-xl font-black">
-                      Prefer WhatsApp?
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-7 text-emerald-50">
-                      Connect with us directly through WhatsApp
-                      for your rental inquiries.
-                    </p>
-
-                    <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-emerald-700 transition hover:-translate-y-1 hover:bg-emerald-50"
-                    >
-                      Chat on WhatsApp
-                      <ArrowRight size={17} />
-                    </a>
-
-                  </div>
-                </div>
-              )}
-
-              <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-6">
-
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <Send size={19} />
-                  </div>
-
-                  <h3 className="font-extrabold text-slate-900">
-                    Have a rental requirement?
-                  </h3>
-                </div>
-
-                <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Tell us what you need. We will help you explore
-                  the services available through Rent.lk.
-                </p>
-
-                <Link
-                  href="/services"
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-blue-700 hover:text-blue-900"
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
                 >
-                  Explore our services
-                  <ArrowRight size={16} />
-                </Link>
-
-              </div>
-
-            </div>
-
-            {/* RIGHT CONTACT FORM */}
-            <div
-              id="contact-form"
-              className="scroll-mt-28 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_20px_70px_rgba(15,23,42,0.09)]"
-            >
-
-              <div className="relative overflow-hidden bg-gradient-to-br from-[#071a36] via-blue-900 to-blue-700 px-7 py-9 text-white sm:px-10">
-
-                <div className="absolute -right-12 -top-16 h-48 w-48 rounded-full border-[30px] border-white/5" />
-
-                <div className="relative">
-
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-100">
-                    <Send size={13} />
-                    Send an inquiry
-                  </div>
-
-                  <h2 className="mt-5 text-3xl font-black tracking-tight sm:text-4xl">
-                    Send us a message
-                  </h2>
-
-                  <p className="mt-3 max-w-lg text-sm leading-7 text-blue-100/85">
-                    Fill in the details below and share your
-                    requirements with our team.
-                  </p>
-
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-10">
-                <ContactForm />
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* GOOGLE MAP */}
-      {mapEmbedUrl && (
-        <section className="bg-slate-50 px-5 py-20 sm:px-8">
-
-          <div className="mx-auto max-w-7xl">
-
-            <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-
-              <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-blue-100 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-700">
-                  <MapPin size={14} />
-                  Find us
-                </div>
-
-                <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">
-                  Find our location.
-                </h2>
-
-                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-                  Find our business location and get directions
-                  using Google Maps.
-                </p>
-              </div>
-
-              {settings?.address && (
-                <div className="flex max-w-sm items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-                  <MapPin size={19} className="mt-0.5 shrink-0 text-blue-600" />
-                  <p className="text-sm leading-6 text-slate-600">
-                    {settings.address}
-                  </p>
-                </div>
+                  <MessageCircle size={17} />
+                  Chat with us on WhatsApp
+                  <ArrowRight size={15} />
+                </a>
               )}
+            </section>
 
-            </div>
-
-            <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-2 shadow-[0_15px_50px_rgba(15,23,42,0.08)]">
-
-              <iframe
-                src={mapEmbedUrl}
-                title="Rent.lk Business Location"
-                width="100%"
-                height="450"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="rounded-3xl"
-              />
-
-            </div>
-
+            {mapEmbedUrl && (
+              <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_8px_24px_rgba(15,23,42,0.08)]">
+                <div className="flex items-center justify-between px-3 py-2">
+                  <h2 className="text-sm font-bold text-slate-900">
+                    Find our location
+                  </h2>
+                  <a
+                    href={mapEmbedUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-blue-700 hover:text-blue-900"
+                  >
+                    Our location
+                  </a>
+                </div>
+                <iframe
+                  src={mapEmbedUrl}
+                  title="Rent.lk Business Location"
+                  width="100%"
+                  height="240"
+                  style={{ border: 0 }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="rounded-xl"
+                />
+              </section>
+            )}
           </div>
-        </section>
-      )}
 
-      {/* BOTTOM CTA */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20">
-
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#071a36] via-blue-900 to-blue-700 px-7 py-12 text-white shadow-2xl shadow-blue-950/15 sm:px-12 sm:py-16">
-
-          <div className="absolute -right-20 -top-32 h-80 w-80 rounded-full border-[50px] border-white/5" />
-          <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
-
-          <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-
-            <div className="max-w-2xl">
-
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-300">
-                Your next rental starts here
-              </p>
-
-              <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
-                Let's find the right solution together.
-              </h2>
-
-              <p className="mt-4 max-w-xl text-sm leading-7 text-blue-100 sm:text-base">
-                Explore our rental services and discover how
-                Rent.lk can help with your requirements.
-              </p>
-
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-extrabold text-blue-800 transition hover:-translate-y-1 hover:bg-blue-50"
-              >
-                Explore services
-                <ArrowRight size={17} />
-              </Link>
-
-              <Link
-                href="/"
-                className="inline-flex items-center rounded-xl border border-white/30 bg-white/10 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/20"
-              >
-                Back to home
-              </Link>
-
-            </div>
-
-          </div>
+          <section
+            id="contact-form"
+            className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_8px_24px_rgba(15,23,42,0.08)] sm:p-7"
+          >
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-600">
+              Send a message
+            </p>
+            <h2 className="mt-2 text-2xl font-black text-slate-950">
+              Tell us what you&apos;re looking for.
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Fill in the details below and WhatsApp will open with your
+              message ready to send.
+            </p>
+            <ContactForm />
+          </section>
         </div>
       </section>
-
     </main>
   );
 }

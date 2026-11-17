@@ -188,11 +188,11 @@ export default async function GalleryPage() {
                     </div>
                   </div>
 
-                  <div className="grid gap-6 md:grid-cols-2">
-                    {featuredItems.map((item, index) => (
+                  <div className="grid gap-5 md:grid-cols-2">
+                    {featuredItems.map((item) => (
                       <article
                         key={item.id}
-                        className="group relative min-h-[340px] overflow-hidden rounded-[2rem] bg-slate-200 shadow-md transition duration-500 hover:-translate-y-1 hover:shadow-2xl"
+                        className="group relative min-h-[260px] overflow-hidden rounded-[1.5rem] bg-slate-200 shadow-md transition duration-500 hover:-translate-y-1 hover:shadow-xl"
                       >
                         <Image
                           src={item.imageUrl}
@@ -243,18 +243,9 @@ export default async function GalleryPage() {
               )}
 
               {/* ALL GALLERY ITEMS */}
-              <div className="mt-16">
-                <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-600">
-                      Discover More
-                    </p>
-                    <h3 className="mt-2 text-2xl font-black text-slate-950 sm:text-3xl">
-                      {featuredItems.length > 0
-                        ? "More From Our Gallery"
-                        : "Our Gallery Collection"}
-                    </h3>
-                  </div>
+              <div className="mt-10">
+                <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                 
 
                   <span className="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-600">
                     {regularItems.length} Images
@@ -263,18 +254,16 @@ export default async function GalleryPage() {
 
                 {regularItems.length === 0 ? (
                   <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-                    <p className="text-sm text-slate-500">
-                      All published gallery items are currently featured.
-                    </p>
+                    
                   </div>
                 ) : (
-                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {regularItems.map((item, index) => (
                       <article
                         key={item.id}
-                        className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-blue-200 hover:shadow-xl"
+                        className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg"
                       >
-                        <div className="relative h-72 overflow-hidden bg-slate-100">
+                        <div className="relative h-56 overflow-hidden bg-slate-100">
                           <Image
                             src={item.imageUrl}
                             alt={item.altText || item.title}
@@ -336,46 +325,7 @@ export default async function GalleryPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-6 pb-20 sm:px-10 lg:pb-28">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-blue-700 px-7 py-16 shadow-xl shadow-blue-900/10 sm:px-12 lg:py-20">
-          <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-blue-400/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-cyan-400/20 blur-3xl" />
-
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-            <div className="max-w-2xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-blue-100">
-                Your Next Rental Starts Here
-              </p>
-
-              <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-                Found Something
-                <span className="block text-blue-200">You Like?</span>
-              </h2>
-
-              <p className="mt-5 leading-8 text-blue-100">
-                Explore our rental services or contact our team to find the
-                right option for your needs.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-extrabold text-blue-700 transition hover:-translate-y-1 hover:bg-blue-50"
-              >
-                View Services <ArrowRight size={18} />
-              </Link>
-
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/40 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
-              >
-                Contact Us <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      
     </main>
   );
 }

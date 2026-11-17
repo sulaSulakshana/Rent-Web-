@@ -112,16 +112,15 @@ export default async function Footer() {
   const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
 
   return (
-    <footer className="relative overflow-hidden border-t border-blue-200 bg-[#e8f0fc] text-slate-700">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-blue-600 via-sky-400 to-blue-600" />
-
+    <>
+      <footer className="relative overflow-hidden text-slate-700">
       <div className="pointer-events-none absolute -right-32 top-10 h-80 w-80 rounded-full bg-blue-100/70 blur-3xl" />
       <div className="pointer-events-none absolute -left-32 bottom-10 h-72 w-72 rounded-full bg-sky-100/70 blur-3xl" />
 
-      <div className="relative mx-auto max-w-[1536px] px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
+      <div className="footer-main relative mx-auto max-w-[1536px] px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.85fr_1.15fr] lg:gap-14">
           {/* BRAND */}
-          <div>
+          <div className="footer-brand">
             <Link
               href="/"
               aria-label={`${siteName} home`}
@@ -307,7 +306,7 @@ export default async function Footer() {
       </div>
 
       {/* COPYRIGHT */}
-      <div className="relative bg-slate-50/80">
+      <div className="footer-copyright relative">
         <div className="mx-auto flex max-w-[1536px] flex-col items-center justify-between gap-4 px-6 py-6 text-center sm:flex-row sm:px-8 sm:text-left lg:px-10">
           <p className="text-xs text-slate-500">
             © {currentYear} {siteName}. All rights reserved.
@@ -347,6 +346,7 @@ export default async function Footer() {
           <SocialIcon name="WhatsApp" size={34} />
         </a>
       )}
-    </footer>
+      </footer>
+    </>
   );
 }

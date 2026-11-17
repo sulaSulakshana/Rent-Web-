@@ -12,15 +12,22 @@ import {
   MoveUpRight,
 } from "lucide-react";
 
-import { getAllServices } from "@/lib/prisma/services";
+import { getAllServices, searchServices } from "@/lib/prisma/services";
 
 export const instant = false;
 
-export default async function ServicesPage() {
+export default async function ServicesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string | string[] }>;
+}) {
   await connection();
 
-  // Existing database logic - unchanged
-  const services = await getAllServices();
+  const { q } = await searchParams;
+  const query = typeof q === "string" ? q.trim() : "";
+  const services = query
+    ? await searchServices(query)
+    : await getAllServices();
 
   const publishedServices = services.filter(
     (service) => service.status === "PUBLISHED"
@@ -176,8 +183,9 @@ export default async function ServicesPage() {
               </h2>
 
               <p className="mt-4 max-w-2xl text-base leading-8 text-slate-500">
-                Discover our available rental services, compare your options
-                and choose the right solution for your needs.
+                {query
+                  ? `Showing rental services matching "${query}".`
+                  : "Discover our available rental services, compare your options and choose the right solution for your needs."}
               </p>
             </div>
 
@@ -192,7 +200,7 @@ export default async function ServicesPage() {
                 </p>
 
                 <p className="text-xs font-semibold text-slate-500">
-                  Published Services
+                  {query ? "Matching Services" : "Published Services"}
                 </p>
               </div>
             </div>
@@ -206,21 +214,32 @@ export default async function ServicesPage() {
               </div>
 
               <h2 className="mt-7 text-2xl font-black text-slate-950">
-                No Services Available
+                {query ? "No Matching Services" : "No Services Available"}
               </h2>
 
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500">
-                There are currently no published services. Please check again
-                later or contact our team.
+                {query
+                  ? `No services or categories matched "${query}". Try another search.`
+                  : "There are currently no published services. Please check again later or contact our team."}
               </p>
 
-              <Link
-                href="/contact"
-                className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
-              >
-                Contact Us
-                <ArrowRight size={18} />
-              </Link>
+              {query ? (
+                <Link
+                  href="/services#all-services"
+                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
+                >
+                  Browse All Services
+                  <ArrowRight size={18} />
+                </Link>
+              ) : (
+                <Link
+                  href="/contact"
+                  className="mt-8 inline-flex items-center gap-2 rounded-xl bg-blue-700 px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
+                >
+                  Contact Us
+                  <ArrowRight size={18} />
+                </Link>
+              )}
             </div>
           ) : (
             <div className="space-y-20">
@@ -390,45 +409,7 @@ export default async function ServicesPage() {
       </section>
 
       {/* CONTACT CTA */}
-      <section className="px-6 pb-20 sm:px-10 lg:pb-28">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-blue-700 px-7 py-16 shadow-xl shadow-blue-900/10 sm:px-12 sm:py-20">
-          <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full bg-blue-400/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-sky-400/20 blur-3xl" />
-
-          <div className="relative mx-auto max-w-3xl text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-blue-600 shadow-lg">
-              <Sparkles size={25} />
-            </div>
-
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-blue-100">
-              We Are Here To Help
-            </p>
-
-            <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
-              Need Help Finding
-              <span className="mt-2 block text-blue-200">
-                the Right Service?
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-blue-100 sm:text-base">
-              Have questions about our rental services? Contact our team and
-              we will help you find the right option for your requirements.
-            </p>
-
-            <Link
-              href="/contact"
-              className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-white px-8 py-4 text-sm font-bold text-blue-700 shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-50"
-            >
-              Get in Touch
-              <ArrowRight
-                size={19}
-                className="transition-transform group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-        </div>
-      </section>
+     
     </main>
   );
 }

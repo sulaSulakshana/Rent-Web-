@@ -18,7 +18,7 @@ export default async function BlogPage() {
         <Image src="/images/blog.jpg" alt="Rent.lk articles and updates" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-slate-950/65" />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/65 to-blue-950/25" />
-        <div className="relative mx-auto flex min-h-[400px] max-w-7xl items-end px-5 pb-14 pt-36 sm:px-8 sm:pb-20 lg:min-h-[480px]">
+        <div className="relative mx-auto flex min-h-svh max-w-7xl items-end px-5 pb-14 pt-36 sm:px-8 sm:pb-20">
           <div className="max-w-3xl rent-fade-up">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-blue-100 backdrop-blur"><BookOpen size={14} /> Rent.lk insights</span>
             <h1 className="mt-6 text-4xl font-black tracking-tight text-white sm:text-6xl">Ideas, updates & <span className="text-blue-300">rental tips.</span></h1>
