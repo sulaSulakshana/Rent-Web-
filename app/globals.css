@@ -447,6 +447,44 @@
   color: #a8bad2;
 }
 
+/* Navbar contrast in dark mode */
+[data-site-theme="dark"] header nav .rent-nav-shell {
+  background-color: #101f35;
+  border-color: rgb(148 183 230 / 18%);
+  box-shadow: 0 8px 24px rgb(2 8 23 / 35%);
+}
+
+[data-site-theme="dark"] header nav .rent-nav-link {
+  color: #dbeafe !important;
+}
+
+[data-site-theme="dark"] header nav .rent-nav-link:hover {
+  background-color: #1e3a5f;
+  color: #ffffff !important;
+}
+
+[data-site-theme="dark"] header nav .rent-nav-link[aria-current="page"] {
+  color: #ffffff !important;
+}
+
+[data-site-theme="dark"] header nav .navbar-brand-fallback {
+  color: #f1f7ff;
+}
+
+[data-site-theme="dark"] header nav .rent-mobile-menu {
+  background-color: #101f35;
+  border-color: rgb(148 183 230 / 18%);
+}
+
+[data-site-theme="dark"] header nav .rent-mobile-menu a:not([href="/booking"]) {
+  color: #dbeafe;
+}
+
+[data-site-theme="dark"] header nav .rent-mobile-menu a:not([href="/booking"]):hover {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
 /* =========================================
    COLORFUL UI HELPERS
 ========================================= */

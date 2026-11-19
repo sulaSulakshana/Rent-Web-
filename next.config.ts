@@ -12,8 +12,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
 
   images: {
-    qualities: [70, 75, 80],
+    // Supported image quality values
+    qualities: [60, 70, 75, 80, 85],
 
+    // External image sources
     remotePatterns: [
       {
         protocol: "https",

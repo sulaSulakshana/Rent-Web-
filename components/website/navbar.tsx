@@ -29,22 +29,13 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const homeSectionIds: Record<string, string> = {
-  "/": "home",
-  "/about": "about",
-  "/services": "services",
-  "/gallery": "gallery",
-  "/contact": "contact",
-};
-
 export default function Navbar({ siteName, logoUrl }: NavbarProps) {
   const pathname = usePathname();
   const { theme, toggleTheme } = useSiteTheme();
-  const isHomePage = pathname === "/";
 
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeHomeHref, setActiveHomeHref] = useState("/");
+  const [logoLoadFailed, setLogoLoadFailed] = useState(false);
 
   // Wait until the component mounts before showing the saved theme.
   useEffect(() => {
@@ -56,80 +47,16 @@ export default function Navbar({ siteName, logoUrl }: NavbarProps) {
   }, [pathname]);
 
   useEffect(() => {
-    if (!isHomePage) return;
-
-    const sections = Object.entries(homeSectionIds)
-      .map(([href, id]) => ({
-        href,
-        element: document.getElementById(id),
-      }))
-      .filter(
-        (section): section is { href: string; element: HTMLElement } =>
-          section.element instanceof HTMLElement
-      )
-      .sort((first, second) =>
-        first.element.compareDocumentPosition(second.element) &
-        Node.DOCUMENT_POSITION_FOLLOWING
-          ? -1
-          : 1
-      );
-
-    const updateActiveLink = () => {
-      const marker = window.innerHeight * 0.35;
-      let activeHref = "/";
-
-      for (const section of sections) {
-        if (section.element.getBoundingClientRect().top <= marker) {
-          activeHref = section.href;
-        } else {
-          break;
-        }
-      }
-
-      setActiveHomeHref(activeHref);
-    };
-
-    let frame = 0;
-
-    const scheduleUpdate = () => {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(updateActiveLink);
-    };
-
-    scheduleUpdate();
-
-    window.addEventListener("scroll", scheduleUpdate, {
-      passive: true,
-    });
-
-    window.addEventListener("resize", scheduleUpdate);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-    };
-  }, [isHomePage]);
+    setLogoLoadFailed(false);
+  }, [logoUrl]);
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     return null;
   }
 
   const isActive = (href: string) => {
-    if (isHomePage) return activeHomeHref === href;
-
-    if (href === "/contact" && pathname === "/contact") {
-      return false;
-    }
-
     if (href === "/") return pathname === "/";
-
     return pathname === href || pathname.startsWith(`${href}/`);
-  };
-
-  const getLinkHref = (href: string) => {
-    const sectionId = isHomePage ? homeSectionIds[href] : undefined;
-    return sectionId ? `/#${sectionId}` : href;
   };
 
   return (
@@ -144,7 +71,7 @@ export default function Navbar({ siteName, logoUrl }: NavbarProps) {
           aria-label={`${siteName} home`}
           className="group flex h-12 w-fit items-center justify-self-start rounded-xl px-2 transition-all duration-300 hover:scale-105"
         >
-          {logoUrl ? (
+          {logoUrl && !logoLoadFailed ? (
             <Image
               src={logoUrl}
               alt={siteName}
@@ -153,9 +80,10 @@ export default function Navbar({ siteName, logoUrl }: NavbarProps) {
               priority
               unoptimized
               className="h-10 w-auto max-w-[155px] object-contain sm:max-w-[180px]"
+              onError={() => setLogoLoadFailed(true)}
             />
           ) : (
-            <span className="px-3 text-2xl font-black tracking-tight text-slate-900">
+            <span className="navbar-brand-fallback px-3 text-2xl font-black tracking-tight text-slate-900">
               {siteName}
               <span className="text-blue-600">.</span>
             </span>
@@ -163,16 +91,16 @@ export default function Navbar({ siteName, logoUrl }: NavbarProps) {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden h-10 items-center gap-1 rounded-full border border-blue-100 bg-white/95 p-1 shadow-[0_8px_24px_rgba(15,23,42,0.10)] lg:flex">
+        <div className="rent-nav-shell hidden h-10 items-center gap-1 rounded-full border border-blue-100 bg-white/95 p-1 shadow-[0_8px_24px_rgba(15,23,42,0.10)] lg:flex">
           {navLinks.map((link) => {
             const active = isActive(link.href);
 
             return (
               <Link
                 key={link.href}
-                href={getLinkHref(link.href)}
+                href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex h-8 items-center justify-center rounded-full px-3 text-[13px] font-semibold transition-all duration-300 xl:px-4 ${
+                className={`rent-nav-link inline-flex h-8 items-center justify-center rounded-full px-3 text-[13px] font-semibold transition-all duration-300 xl:px-4 ${
                   active
                     ? "bg-blue-600 text-white shadow-md shadow-blue-600/30"
                     : "text-slate-700 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700"
@@ -238,7 +166,7 @@ export default function Navbar({ siteName, logoUrl }: NavbarProps) {
         <div
           id="rent-mobile-menu"
           aria-hidden={!mobileMenuOpen}
-          className={`absolute left-3 right-3 top-[calc(100%-2px)] z-50 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-xl shadow-blue-950/10 transition-all duration-300 lg:hidden sm:left-6 sm:right-6 ${
+          className={`rent-mobile-menu absolute left-3 right-3 top-[calc(100%-2px)] z-50 overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-xl shadow-blue-950/10 transition-all duration-300 lg:hidden sm:left-6 sm:right-6 ${
             mobileMenuOpen
               ? "visible max-h-[520px] translate-y-0 opacity-100"
               : "invisible max-h-0 -translate-y-2 opacity-0"
@@ -251,7 +179,7 @@ export default function Navbar({ siteName, logoUrl }: NavbarProps) {
               return (
                 <Link
                   key={link.href}
-                  href={getLinkHref(link.href)}
+                  href={link.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 ${
