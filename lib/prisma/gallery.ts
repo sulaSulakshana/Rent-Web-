@@ -186,3 +186,25 @@ export async function updateGalleryItemStatus(
     throw new Error("Unable to update gallery status.");
   }
 }
+// ==========================================
+// 8. GET PUBLISHED GALLERY ITEMS
+// ==========================================
+
+export async function getPublishedGalleryItems() {
+  try {
+    return await prisma.galleryItem.findMany({
+      where: {
+        status: "PUBLISHED",
+      },
+      orderBy: [
+        { isFeatured: "desc" },
+        { sortOrder: "asc" },
+        { createdAt: "desc" },
+      ],
+      take: 8,
+    });
+  } catch (error) {
+    console.error("Failed to fetch published gallery items:", error);
+    throw new Error("Unable to load published gallery items.");
+  }
+}

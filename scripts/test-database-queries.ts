@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 
 import { prisma } from "../lib/prisma/client";
@@ -6,7 +7,6 @@ import { getSiteSettings } from "../lib/prisma/site-settings";
 import { getAllPages, getPageBySlug } from "../lib/prisma/pages";
 import { getAllServices } from "../lib/prisma/services";
 import { getAllGalleryItems } from "../lib/prisma/gallery";
-import { getAllPortfolioProjects } from "../lib/prisma/portfolio";
 import { getAllBlogPosts } from "../lib/prisma/blog";
 import { getAllTestimonials } from "../lib/prisma/testimonials";
 import { getAllFAQs } from "../lib/prisma/faqs";
@@ -32,7 +32,6 @@ async function main() {
 
   console.log("Services:", (await getAllServices()).length);
   console.log("Gallery:", (await getAllGalleryItems()).length);
-  console.log("Portfolio:", (await getAllPortfolioProjects()).length);
   console.log("Blog Posts:", (await getAllBlogPosts()).length);
   console.log("Testimonials:", (await getAllTestimonials()).length);
   console.log("FAQs:", (await getAllFAQs()).length);

@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 
 import { requireAdmin } from "@/lib/admin/require-admin";
 import { updatePageSection } from "@/lib/prisma/page-sections";
+import { updatePage } from "@/lib/prisma/pages";
 
 export async function updatePageSectionAction(
   id: string,
@@ -47,4 +48,44 @@ export async function updatePageSectionAction(
   revalidatePath(`/admin/dashboard/content/pages/${pageId}`);
 
   return { success: true };
+}
+export async function updatePageStatusAction(
+  pageId: string,
+  _previousState: {
+    success: boolean;
+    message: string;
+  },
+  formData: FormData
+) {
+  try {
+    await requireAdmin();
+
+    const status = String(formData.get("status") || "");
+
+    if (!["DRAFT", "PUBLISHED", "ARCHIVED"].includes(status)) {
+      return {
+        success: false,
+        message: "Invalid publishing status.",
+      };
+    }
+
+    await updatePage(pageId, {
+      status: status as "DRAFT" | "PUBLISHED" | "ARCHIVED",
+    });
+
+    revalidatePath("/admin/dashboard/content/pages");
+    revalidatePath(`/admin/dashboard/content/pages/${pageId}`);
+
+    return {
+      success: true,
+      message: "Page status updated successfully!",
+    };
+  } catch (error) {
+    console.error("Update page status error:", error);
+
+    return {
+      success: false,
+      message: "Unable to update page status.",
+    };
+  }
 }
