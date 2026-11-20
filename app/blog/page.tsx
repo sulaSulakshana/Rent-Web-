@@ -74,7 +74,7 @@ export default async function BlogPage() {
             <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Need help finding a rental?</h2>
             <p className="mt-4 leading-7 text-blue-100">Explore our rental services or contact our team for assistance.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 " >
             <Link href="/services" className="rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-blue-700 transition hover:bg-blue-50">View services</Link>
             <Link href="/contact" className="rounded-xl border border-white/40 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10">Contact us</Link>
           </div>
