@@ -40,7 +40,18 @@ export default function SectionForm({
   const [title, setTitle] = useState(section.title || "");
   const [subtitle, setSubtitle] = useState(section.subtitle || "");
   const [body, setBody] = useState(section.body || "");
-  const [imageUrl, setImageUrl] = useState(section.imageUrl || "");
+  const isHeroSection = section.sectionKey === "hero";
+  const storedVideoUrl = section.imageUrl
+    ?.split(/[?#]/, 1)[0]
+    .toLowerCase()
+    .endsWith(".mp4");
+  const [imageUrl, setImageUrl] = useState(
+    isHeroSection
+      ? storedVideoUrl
+        ? section.imageUrl || ""
+        : "/videos/hero.mp4"
+      : section.imageUrl || ""
+  );
   const [buttonText, setButtonText] = useState(
     section.buttonText || ""
   );
@@ -135,14 +146,35 @@ export default function SectionForm({
 
       <div>
         <label className="text-sm font-medium text-gray-700">
-          Image URL
+          {isHeroSection ? "Hero Video URL" : "Image URL"}
         </label>
         <input
           value={imageUrl}
           onChange={(e) => setImageUrl(e.target.value)}
           className={inputClass}
-          placeholder="https://example.com/image.jpg"
+          placeholder={
+            isHeroSection
+              ? "/videos/hero.mp4 or https://example.com/video.mp4"
+              : "https://example.com/image.jpg"
+          }
         />
+        {isHeroSection && (
+          <div className="mt-3">
+            <p className="mb-2 text-xs text-gray-500">
+              Use a public MP4 URL. Leave the default path to use the current
+              site video.
+            </p>
+            <video
+              key={imageUrl}
+              src={imageUrl || "/videos/hero.mp4"}
+              controls
+              muted
+              playsInline
+              preload="metadata"
+              className="max-h-48 w-full rounded-lg bg-black object-contain"
+            />
+          </div>
+        )}
       </div>
 
       <div>

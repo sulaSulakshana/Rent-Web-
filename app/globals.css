@@ -4,12 +4,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@keyframes testimonialReviewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.testimonial-review-enter {
+  animation: testimonialReviewEnter 450ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-review-enter {
+    animation: none;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -18,11 +41,13 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -39,6 +64,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,83 +74,719 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* =========================================
+   DEFAULT THEME
+========================================= */
+
 :root {
+  color-scheme: light;
+
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: oklch(0.145 0.025 260);
+
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.145 0.025 260);
+
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.145 0.025 260);
+
+  --primary: oklch(0.52 0.24 263);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+
+  --secondary: oklch(0.96 0.025 250);
+  --secondary-foreground: oklch(0.25 0.06 260);
+
+  --muted: oklch(0.96 0.015 250);
+  --muted-foreground: oklch(0.48 0.035 260);
+
+  --accent: oklch(0.94 0.06 230);
+  --accent-foreground: oklch(0.25 0.08 260);
+
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
+
+  --border: oklch(0.91 0.025 250);
+  --input: oklch(0.91 0.025 250);
+  --ring: oklch(0.65 0.2 255);
+
+  --chart-1: oklch(0.58 0.22 260);
+  --chart-2: oklch(0.7 0.16 195);
+  --chart-3: oklch(0.72 0.18 145);
+  --chart-4: oklch(0.75 0.17 80);
+  --chart-5: oklch(0.65 0.22 320);
+
+  --radius: 0.75rem;
+
+  --sidebar: oklch(0.985 0.01 250);
+  --sidebar-foreground: oklch(0.145 0.025 260);
+  --sidebar-primary: oklch(0.52 0.24 263);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-accent: oklch(0.95 0.035 250);
+  --sidebar-accent-foreground: oklch(0.25 0.06 260);
+  --sidebar-border: oklch(0.91 0.025 250);
+  --sidebar-ring: oklch(0.65 0.2 255);
 }
 
+/* =========================================
+   SHADCN DARK THEME
+========================================= */
+
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  color-scheme: dark;
+
+  --background: oklch(0.13 0.035 260);
+  --foreground: oklch(0.96 0.015 240);
+
+  --card: oklch(0.18 0.04 260);
+  --card-foreground: oklch(0.96 0.015 240);
+
+  --popover: oklch(0.18 0.04 260);
+  --popover-foreground: oklch(0.96 0.015 240);
+
+  --primary: oklch(0.68 0.2 255);
+  --primary-foreground: oklch(0.12 0.03 260);
+
+  --secondary: oklch(0.24 0.04 260);
+  --secondary-foreground: oklch(0.96 0.015 240);
+
+  --muted: oklch(0.23 0.035 260);
+  --muted-foreground: oklch(0.72 0.035 250);
+
+  --accent: oklch(0.26 0.08 245);
+  --accent-foreground: oklch(0.96 0.015 240);
+
+  --destructive: oklch(0.65 0.2 25);
+
+  --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --ring: oklch(0.65 0.2 255);
+
+  --chart-1: oklch(0.68 0.2 255);
+  --chart-2: oklch(0.72 0.16 195);
+  --chart-3: oklch(0.72 0.18 145);
+  --chart-4: oklch(0.75 0.17 80);
+  --chart-5: oklch(0.7 0.2 320);
+
+  --sidebar: oklch(0.16 0.04 260);
+  --sidebar-foreground: oklch(0.96 0.015 240);
+  --sidebar-primary: oklch(0.68 0.2 255);
+  --sidebar-primary-foreground: oklch(0.12 0.03 260);
+  --sidebar-accent: oklch(0.24 0.04 260);
+  --sidebar-accent-foreground: oklch(0.96 0.015 240);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: oklch(0.65 0.2 255);
 }
+
+/* =========================================
+   BASE
+========================================= */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-height: 100vh;
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  ::selection {
+    background: #2563eb;
+    color: white;
+  }
+}
+
+/* =========================================
+   RENT.LK LIGHT MODE
+========================================= */
+
+[data-site-theme="light"] {
+  color-scheme: light;
+
+  --rent-background: #f5f9ff;
+  --rent-surface: #ffffff;
+  --rent-surface-soft: #edf5ff;
+  --rent-text: #10234d;
+  --rent-muted: #64748b;
+  --rent-border: #dbeafe;
+  --rent-primary: #155eef;
+}
+
+[data-site-theme="light"] main {
+  background-color: var(--rent-background);
+  color: var(--rent-text);
+}
+
+[data-site-theme="light"] main > section {
+  border-color: var(--rent-border);
+}
+
+[data-site-theme="light"] main input,
+[data-site-theme="light"] main textarea,
+[data-site-theme="light"] main select {
+  color: #10234d;
+  background-color: #ffffff;
+  border-color: #cbdcf5;
+}
+
+[data-site-theme="light"] main input::placeholder,
+[data-site-theme="light"] main textarea::placeholder {
+  color: #94a3b8;
+}
+
+[data-site-theme="light"] footer {
+  background-color: #081426;
+  color: #f1f7ff;
+  border-color: #081426;
+}
+
+[data-site-theme="light"] footer .footer-copyright {
+  background-color: #10243b;
+}
+
+[data-site-theme="light"] footer .footer-brand > p,
+[data-site-theme="light"] footer .footer-main nav a,
+[data-site-theme="light"] footer .footer-copyright p,
+[data-site-theme="light"] footer .footer-copyright a {
+  color: #cbd5e1;
+}
+
+[data-site-theme="light"] footer .footer-brand > a span.text-slate-950,
+[data-site-theme="light"] footer .footer-main nav h2 {
+  color: #f8fafc;
+}
+
+/* =========================================
+   RENT.LK DARK MODE
+========================================= */
+
+[data-site-theme="dark"] {
+  color-scheme: dark;
+
+  --rent-background: #081426;
+  --rent-surface: #101f35;
+  --rent-surface-soft: #142944;
+  --rent-text: #f1f7ff;
+  --rent-muted: #a8bad2;
+  --rent-border: rgb(148 183 230 / 16%);
+  --rent-primary: #60a5fa;
+}
+
+[data-site-theme="dark"] main {
+  background-color: var(--rent-background);
+  color: var(--rent-text);
+}
+
+[data-site-theme="dark"] main > section {
+  border-color: var(--rent-border);
+}
+
+/* Dark mode surfaces */
+[data-site-theme="dark"] main [class~="bg-white"],
+[data-site-theme="dark"] main [class~="bg-slate-50"],
+[data-site-theme="dark"] main [class~="bg-slate-100"],
+[data-site-theme="dark"] main [class~="bg-slate-200"] {
+  background-color: var(--rent-surface);
+}
+
+/* Dark mode text */
+[data-site-theme="dark"] main [class~="text-slate-950"],
+[data-site-theme="dark"] main [class~="text-slate-900"],
+[data-site-theme="dark"] main [class~="text-slate-800"],
+[data-site-theme="dark"] main [class~="text-slate-700"] {
+  color: #eaf2ff;
+}
+
+[data-site-theme="dark"] main [class~="text-slate-600"],
+[data-site-theme="dark"] main [class~="text-slate-500"],
+[data-site-theme="dark"] main [class~="text-slate-400"] {
+  color: #a8bad2;
+}
+
+/* Dark mode borders */
+[data-site-theme="dark"] main [class~="border-slate-100"],
+[data-site-theme="dark"] main [class~="border-slate-200"],
+[data-site-theme="dark"] main [class~="border-slate-300"] {
+  border-color: var(--rent-border);
+}
+
+/* Dark mode forms */
+[data-site-theme="dark"] main input,
+[data-site-theme="dark"] main textarea,
+[data-site-theme="dark"] main select {
+  background-color: #14243b;
+  color: #f1f7ff;
+  border-color: rgb(148 183 230 / 25%);
+}
+
+[data-site-theme="dark"] main input::placeholder,
+[data-site-theme="dark"] main textarea::placeholder {
+  color: #8297b5;
+}
+
+/* Dark mode footer */
+[data-site-theme="dark"] footer {
+  background-color: transparent;
+  color: #10234d;
+  border-color: #c6d9f1;
+}
+
+[data-site-theme="dark"] footer .footer-copyright {
+  background-color: #10243b;
+}
+
+[data-site-theme="dark"] footer [class~="text-slate-400"],
+[data-site-theme="dark"] footer [class~="text-slate-500"],
+[data-site-theme="dark"] footer [class~="text-slate-300"] {
+  color: #52637d;
+}
+
+/* =========================================
+   NAVBAR - LIGHT MODE
+========================================= */
+
+[data-site-theme="light"] header:not([data-home-overlay="true"]) {
+  color: #10234d;
+}
+
+[data-site-theme="light"]
+  header:not([data-home-overlay="true"])
+  nav
+  a:not([href="/booking"]) {
+  color: #243b63;
+}
+
+[data-site-theme="light"]
+  header:not([data-home-overlay="true"])
+  nav
+  a:not([href="/booking"]):hover {
+  color: #155eef;
+}
+
+[data-site-theme="light"]
+  header:not([data-home-overlay="true"])
+  nav
+  button[aria-label="Toggle light and dark mode"] {
+  color: #155eef;
+  border-color: #bfdbfe;
+  background-color: #eff6ff;
+}
+
+[data-site-theme="light"]
+  header:not([data-home-overlay="true"])
+  nav
+  button[aria-label="Toggle light and dark mode"]:hover {
+  background-color: #dbeafe;
+}
+
+/* =========================================
+   NAVBAR - DARK MODE
+========================================= */
+
+[data-site-theme="dark"] header:not([data-home-overlay="true"]) {
+  color: #f1f7ff;
+}
+
+[data-site-theme="dark"]
+  header:not([data-home-overlay="true"])
+  nav
+  a:not([href="/booking"]) {
+  color: #e5efff;
+}
+
+[data-site-theme="dark"]
+  header:not([data-home-overlay="true"])
+  nav
+  a:not([href="/booking"]):hover {
+  color: #67e8f9;
+}
+
+[data-site-theme="dark"]
+  header:not([data-home-overlay="true"])
+  nav
+  button[aria-label="Toggle light and dark mode"] {
+  color: #67e8f9;
+  border-color: rgb(103 232 249 / 30%);
+  background-color: rgb(30 64 110 / 35%);
+}
+
+[data-site-theme="dark"]
+  header:not([data-home-overlay="true"])
+  nav
+  button[aria-label="Toggle light and dark mode"]:hover {
+  background-color: rgb(30 64 110 / 65%);
+}
+
+[data-site-theme="dark"] header:not([data-home-overlay="true"]) nav p {
+  color: #a8bad2;
+}
+
+/* Navbar contrast in dark mode */
+[data-site-theme="dark"] header nav .rent-nav-shell {
+  background-color: #101f35;
+  border-color: rgb(148 183 230 / 18%);
+  box-shadow: 0 8px 24px rgb(2 8 23 / 35%);
+}
+
+[data-site-theme="dark"] header nav .rent-nav-link {
+  color: #dbeafe !important;
+}
+
+[data-site-theme="dark"] header nav .rent-nav-link:hover {
+  background-color: #1e3a5f;
+  color: #ffffff !important;
+}
+
+[data-site-theme="dark"] header nav .rent-nav-link[aria-current="page"] {
+  color: #ffffff !important;
+}
+
+[data-site-theme="dark"] header nav .navbar-brand-fallback {
+  color: #f1f7ff;
+}
+
+[data-site-theme="dark"] header nav .rent-mobile-menu {
+  background-color: #101f35;
+  border-color: rgb(148 183 230 / 18%);
+}
+
+[data-site-theme="dark"] header nav .rent-mobile-menu a:not([href="/booking"]) {
+  color: #dbeafe;
+}
+
+[data-site-theme="dark"] header nav .rent-mobile-menu a:not([href="/booking"]):hover {
+  background-color: #1e3a5f;
+  color: #ffffff;
+}
+
+/* =========================================
+   COLORFUL UI HELPERS
+========================================= */
+
+.rent-gradient-text {
+  background: linear-gradient(100deg, #155eef 0%, #06b6d4 50%, #7c3aed 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.rent-gradient-bg {
+  background: linear-gradient(120deg, #155eef 0%, #0891b2 55%, #6366f1 100%);
+}
+
+.rent-glow {
+  animation: rentGlow 5s ease-in-out infinite;
+}
+
+.rent-float {
+  animation: rentFloat 6s ease-in-out infinite;
+}
+
+.rent-fade-up {
+  animation: rentFadeUp 800ms ease-out both;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes rentFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rentFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes rentGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eaf1fb;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2563eb, #06b6d4);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1d4ed8;
+}
+
+[data-site-theme="dark"] ::-webkit-scrollbar-track {
+  background: #081426;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================
+   RENT.LK EXPERIENCE POLISH
+   Presentation-only styles. No application
+   logic or data behaviour is changed.
+========================================= */
+
+:root {
+  color-scheme: light;
+  --rent-blue: #2563eb;
+  --rent-ink: #0f172a;
+  --rent-muted: #64748b;
+  --rent-soft: #f5f8ff;
+}
+
+html {
+  scroll-padding-top: 6rem;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-site-theme="light"] main {
+  color-scheme: light;
+}
+
+[data-site-theme="light"] main input,
+[data-site-theme="light"] main textarea,
+[data-site-theme="light"] main select {
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f172a;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+[data-site-theme="light"] main input:focus,
+[data-site-theme="light"] main textarea:focus,
+[data-site-theme="light"] main select:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(59 130 246 / 12%);
+}
+
+[data-site-theme="light"] main input::placeholder,
+[data-site-theme="light"] main textarea::placeholder {
+  color: #94a3b8;
+}
+
+[data-site-theme] main a,
+[data-site-theme] main button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-site-theme] main img {
+  backface-visibility: hidden;
+}
+
+[data-site-theme] main section {
+  scroll-margin-top: 6rem;
+}
+
+.rent-fade-up {
+  animation: rentFadeUp 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rent-card-enter {
+  animation: rentCardEnter 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.rent-image-zoom {
+  overflow: hidden;
+}
+
+.rent-image-zoom img {
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.rent-image-zoom:hover img {
+  transform: scale(1.045);
+}
+
+@keyframes rentCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (hover: hover) {
+  [data-site-theme] main a[href]:not([aria-disabled="true"]) {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+    transition-duration: 220ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rent-fade-up,
+  .rent-card-enter,
+  .rent-float,
+  .rent-glow {
+    animation: none !important;
+  }
+
+  .rent-image-zoom img {
+    transition: none !important;
+  }
+}
+
+
+
+/* =========================================
+   RENT.LK THEME FIX
+========================================= */
+
+[data-site-theme="light"] {
+  color-scheme: light;
+
+  --background: #f5f9ff;
+  --foreground: #10234d;
+
+  --card: #ffffff;
+  --card-foreground: #10234d;
+
+  --popover: #ffffff;
+  --popover-foreground: #10234d;
+
+  --muted: #edf5ff;
+  --muted-foreground: #64748b;
+
+  --border: #dbeafe;
+  --input: #dbeafe;
+  --ring: #2563eb;
+}
+
+[data-site-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #081426;
+  --foreground: #f1f7ff;
+
+  --card: #101f35;
+  --card-foreground: #f1f7ff;
+
+  --popover: #101f35;
+  --popover-foreground: #f1f7ff;
+
+  --muted: #142944;
+  --muted-foreground: #a8bad2;
+
+  --secondary: #142944;
+  --secondary-foreground: #f1f7ff;
+
+  --accent: #1e3a5f;
+  --accent-foreground: #f1f7ff;
+
+  --border: rgb(148 183 230 / 18%);
+  --input: rgb(148 183 230 / 25%);
+  --ring: #60a5fa;
+
+  --sidebar: #101f35;
+  --sidebar-foreground: #f1f7ff;
+  --sidebar-border: rgb(148 183 230 / 18%);
+}
+
+/* Dark mode footer correction */
+[data-site-theme="dark"] footer {
+  background-color: #081426 !important;
+  color: #f1f7ff !important;
+  border-color: rgb(148 183 230 / 18%) !important;
+}
+
+[data-site-theme="dark"] footer .footer-copyright {
+  background-color: #10243b !important;
+}
+
+[data-site-theme="dark"] footer [class~="text-slate-400"],
+[data-site-theme="dark"] footer [class~="text-slate-500"],
+[data-site-theme="dark"] footer [class~="text-slate-300"] {
+  color: #a8bad2 !important;
+}
+
+/* Dark mode page background */
+[data-site-theme="dark"] body {
+  background-color: #081426;
+  color: #f1f7ff;
+}
+
+[data-site-theme="light"] body {
+  background-color: #f5f9ff;
+  color: #10234d;
 }

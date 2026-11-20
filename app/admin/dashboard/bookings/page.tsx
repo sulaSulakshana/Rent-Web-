@@ -14,6 +14,7 @@ export default async function BookingsPage() {
     getBookingStatusCounts(),
   ]);
 
+
   const getCount = (status: string) =>
     statusCounts.find((item) => item.status === status)?._count.id ?? 0;
 
@@ -102,8 +103,7 @@ export default async function BookingsPage() {
             Review customer requests and manage booking statuses.
           </p>
         </div>
-
-        <BookingsTable bookings={bookings} />
+          <BookingsTable bookings={bookings} />
       </div>
     </div>
   );

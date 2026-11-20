@@ -62,6 +62,9 @@ export async function updateBookingStatusAction(
     );
   }
 
+
+  
+
   await updateBookingStatus(
     data.id,
     data.status,

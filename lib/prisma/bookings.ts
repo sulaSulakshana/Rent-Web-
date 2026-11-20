@@ -121,7 +121,6 @@ export async function createBooking(data: CreateBookingInput) {
  * Update booking status and admin notes.
  */
 
-
 /**
  * Delete a booking.
  */

@@ -2,6 +2,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import {
   createBookingAction,
@@ -26,6 +27,9 @@ const initialState: BookingActionState = {
 export default function BookingForm({
   services,
 }: BookingFormProps) {
+  const searchParams = useSearchParams();
+  const selectedServiceId = searchParams.get("service");
+
   const [state, formAction, isPending] = useActionState(
     createBookingAction,
     initialState
@@ -76,8 +80,8 @@ export default function BookingForm({
             type="tel"
             name="customerPhone"
             required
-            minLength={7}
-            maxLength={30}
+            minLength={10}
+            maxLength={12}
             placeholder="Enter your phone number"
             className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
@@ -129,12 +133,17 @@ export default function BookingForm({
           {services.map((service) => (
             <label
               key={service.id}
-              className="flex cursor-pointer items-start gap-3 rounded-lg border border-gray-200 p-4 transition hover:border-blue-400 hover:bg-blue-50"
+              className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition ${
+                selectedServiceId === service.id
+                  ? "border-blue-500 bg-blue-50"
+                  : "border-gray-200 hover:border-blue-400 hover:bg-blue-50"
+              }`}
             >
               <input
                 type="checkbox"
                 name="serviceIds"
                 value={service.id}
+                defaultChecked={selectedServiceId === service.id}
                 className="mt-1 h-4 w-4 accent-blue-600"
               />
 
@@ -146,6 +155,12 @@ export default function BookingForm({
                 <span className="mt-1 block text-xs text-gray-500">
                   {service.priceLabel || "Contact us for pricing"}
                 </span>
+
+                {selectedServiceId === service.id && (
+                  <span className="mt-2 block text-xs font-semibold text-blue-600">
+                    Selected Service
+                  </span>
+                )}
               </span>
             </label>
           ))}
@@ -215,7 +230,7 @@ export default function BookingForm({
       <div className="border-t border-gray-100 pt-6">
         <button
           type="submit"
-         disabled={isPending}
+          disabled={isPending || services.length === 0}
           className="w-full rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? "Submitting..." : "Submit Booking Request"}

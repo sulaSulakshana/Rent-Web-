@@ -1,3 +1,4 @@
+
 import "dotenv/config";
 
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -51,10 +52,6 @@ async function main() {
     {
       title: "Gallery",
       slug: "gallery",
-    },
-    {
-      title: "Portfolio",
-      slug: "portfolio",
     },
     {
       title: "Blog",
