@@ -11,6 +11,7 @@ import {
   MoveUpRight,
   Sparkles,
   ChevronRight,
+  Play,
 } from "lucide-react";
 
 import AboutIntroduction from "@/components/website/about-introduction";
@@ -191,13 +192,18 @@ export default async function Home() {
         }
       `}</style>
 
-      {/* HERO SECTION */}
 
+
+
+
+    
+      {/* HERO SECTION */}
       {hero && (
         <section
           id="home"
-          className="relative isolate flex min-h-[720px] w-full items-center overflow-hidden bg-slate-950 sm:min-h-[790px] lg:min-h-[850px]"
+          className="relative isolate flex min-h-[620px] w-full items-center overflow-hidden bg-slate-950 sm:min-h-[680px] lg:min-h-[740px]"
         >
+          {/* Existing Background Video */}
           <video
             key={heroVideoUrl}
             src={heroVideoUrl}
@@ -212,88 +218,142 @@ export default async function Home() {
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
 
+          {/* Video Overlay */}
           <div className="absolute inset-0 bg-slate-950/30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/15" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-slate-950/15" />
-          <div className="absolute inset-0 bg-blue-950/10" />
 
-          <div className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-20 pt-36 sm:px-8 sm:pb-28 lg:px-16">
-            <div className="max-w-4xl">
-              <h1 className="rent-reveal-delay mt-8 max-w-4xl text-balance text-4xl font-black leading-[1.08] tracking-[-0.045em] text-white sm:text-6xl lg:text-[82px]">
-                {hero.title}
-              </h1>
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-slate-950/10" />
 
-              {hero.subtitle && (
-                <p className="rent-reveal-delay-2 mt-7 max-w-2xl text-base leading-8 text-white/80 sm:text-lg sm:leading-9">
-                  {hero.subtitle}
-                </p>
-              )}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/15" />
 
-              <div className="mt-8 flex flex-wrap gap-x-7 gap-y-4 text-xs font-semibold text-white/90 sm:text-sm">
-                <span className="flex items-center gap-2">
-                  <ShieldCheck size={19} className="text-blue-300" />
-                  Trusted Rental Partner
-                </span>
+          {/* Background Glow */}
+          <div className="pointer-events-none absolute -left-32 top-24 h-80 w-80 rounded-full bg-blue-500/20 blur-[110px]" />
 
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 size={19} className="text-blue-300" />
-                  Multiple Categories
-                </span>
+          <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-indigo-500/20 blur-[110px]" />
 
-                <span className="flex items-center gap-2">
-                  <Phone size={19} className="text-blue-300" />
-                  Direct Contact
-                </span>
-              </div>
+          {/* Hero Container */}
+          <div className="relative z-10 mx-auto w-full max-w-[1500px] px-5 pb-20 pt-36 sm:px-8 sm:pb-24 lg:px-16">
 
-              <div className="mt-10 flex flex-wrap gap-4">
-                <Link
-                  href={hero.buttonUrl || "/services"}
-                  className="group inline-flex items-center gap-3 rounded-full bg-blue-600 px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-blue-950/30 transition hover:-translate-y-1 hover:bg-blue-500"
-                >
-                  {hero.buttonText || "Explore Rentals"}
-                  <ArrowRight
-                    size={19}
-                    className="transition-transform group-hover:translate-x-1"
+            <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+
+              {/* LEFT CONTENT */}
+              <div className="max-w-3xl">
+
+                {/* Small Label */}
+                <div className="rent-reveal inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-xl">
+                  <ShieldCheck
+                    size={15}
+                    className="text-blue-300"
                   />
-                </Link>
+                  Find Your Perfect Rental
+                </div>
 
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-3 rounded-full border border-white/40 bg-white/10 px-8 py-4 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-slate-950"
-                >
-                  Contact Us
-                  <MoveUpRight size={18} />
-                </Link>
+                {/* Dynamic Heading */}
+                <h1 className="rent-reveal-delay mt-7 max-w-3xl text-balance text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-6xl lg:text-[76px]">
+                  {hero.title}
+                </h1>
+
+                {/* Dynamic Description */}
+                {hero.subtitle && (
+                  <p className="rent-reveal-delay-2 mt-6 max-w-xl text-base font-medium leading-8 text-white/80 sm:text-lg sm:leading-9">
+                    {hero.subtitle}
+                  </p>
+                )}
+
+                {/* Action Buttons */}
+                <div className="mt-9 flex flex-wrap items-center gap-4">
+
+                  {/* Primary Button */}
+                  <Link
+                    href={hero.buttonUrl || "/services"}
+                    className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-blue-950/30 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-600/30"
+                  >
+                    {hero.buttonText || "Explore Rentals"}
+
+                    <ArrowRight
+                      size={19}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </Link>
+
+                  {/* Secondary Button */}
+                  <Link
+                    href="/services"
+                    className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-4 text-sm font-bold text-white shadow-lg backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-blue-700"
+                  >
+                    Browse Services
+
+                    <MoveUpRight
+                      size={17}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </Link>
+
+                </div>
+
+                {/* Trust Information */}
+                <div className="mt-12 flex flex-wrap items-center gap-x-9 gap-y-6">
+
+                  {/* Trust Item 01 */}
+                  <div className="flex items-center gap-3">
+
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-300/25 bg-blue-500/15 text-blue-300 backdrop-blur-xl">
+                      <ShieldCheck size={21} />
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-extrabold text-white">
+                        Trusted Partner
+                      </p>
+
+                      <p className="mt-1 text-xs font-medium text-white/65">
+                        Reliable Rental Services
+                      </p>
+                    </div>
+
+                  </div>
+
+                  {/* Trust Item 02 */}
+                  <div className="flex items-center gap-3">
+
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-green-300/25 bg-green-500/15 text-green-300 backdrop-blur-xl">
+                      <CheckCircle2 size={21} />
+                    </div>
+
+                    <div>
+                      <p className="text-sm font-extrabold text-white">
+                        Multiple Categories
+                      </p>
+
+                      <p className="mt-1 text-xs font-medium text-white/65">
+                        Find What You Need
+                      </p>
+                    </div>
+
+                  </div>
+
+                </div>
               </div>
+
+              {/* RIGHT SIDE - KEEP VIDEO VISIBLE */}
+              <div className="hidden min-h-[300px] lg:block" />
+
             </div>
 
-            <div className="mt-16 hidden max-w-2xl items-center gap-10 pt-7 text-xs font-semibold text-white/80 sm:flex">
-              <div>
-                <strong className="block text-2xl font-black text-white">01</strong>
-                Easy Rental Search
-              </div>
+            {/* Scroll Indicator */}
+            <a
+              href="#services"
+              aria-label="Scroll to rental services"
+              className="absolute bottom-7 right-10 hidden flex-col items-center gap-3 text-white/75 transition hover:text-white lg:flex"
+            >
+              <span className="flex h-11 w-6 items-start justify-center rounded-full border-2 border-white/50 p-1.5">
+                <span className="h-2 w-1 rounded-full bg-white" />
+              </span>
 
-              <div className="h-10 border-l border-white/25" />
+              <span className="text-xs font-semibold tracking-wide">
+                Scroll Down
+              </span>
+            </a>
 
-              <div>
-                <strong className="block text-2xl font-black text-white">02</strong>
-                Multiple Categories
-              </div>
-
-              <div className="h-10 border-l border-white/25" />
-
-              <div>
-                <strong className="block text-2xl font-black text-white">03</strong>
-                Direct Contact
-              </div>
-            </div>
-          </div>
-
-          <div className="rent-float absolute bottom-12 right-10 z-10 hidden lg:flex">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md">
-              <ArrowRight size={27} className="rotate-45" />
-            </div>
           </div>
         </section>
       )}
