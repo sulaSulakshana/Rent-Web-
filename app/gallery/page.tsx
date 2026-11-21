@@ -318,7 +318,7 @@ export default async function GalleryPage() {
                     ))}
                   </div>
                 )}
-              </div>
+              </div >
             </>
           )}
         </div>
