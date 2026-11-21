@@ -305,7 +305,7 @@ export default async function GalleryPage() {
 
                           <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
                             <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                              Rent.lk Gallery
+                              Rent.lk Gallery.
                             </span>
 
                             <span className="flex items-center gap-1 text-xs font-bold text-blue-700">
