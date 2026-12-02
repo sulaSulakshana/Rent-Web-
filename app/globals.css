@@ -244,6 +244,64 @@
   }
 }
 
+.admin-shell {
+  font-size: 16px;
+}
+
+.admin-shell .text-\[10px\] {
+  font-size: 12px;
+}
+
+.admin-shell .text-\[11px\] {
+  font-size: 13px;
+}
+
+.admin-shell .text-xs {
+  font-size: 14px;
+  line-height: 1.35rem;
+}
+
+.admin-shell .text-sm {
+  font-size: 16px;
+  line-height: 1.55rem;
+}
+
+.admin-shell .text-base {
+  font-size: 17px;
+  line-height: 1.7rem;
+}
+
+.admin-shell .text-lg {
+  font-size: 22px;
+  line-height: 1.9rem;
+}
+
+.admin-shell .text-xl {
+  font-size: 24px;
+  line-height: 2rem;
+}
+
+.admin-shell .text-2xl {
+  font-size: 28px;
+  line-height: 2.25rem;
+}
+
+.admin-shell .text-3xl {
+  font-size: 36px;
+  line-height: 2.5rem;
+}
+
+.admin-shell input,
+.admin-shell textarea,
+.admin-shell select,
+.admin-shell button,
+.admin-shell a,
+.admin-shell label,
+.admin-shell th,
+.admin-shell td {
+  font-size: 1.05em;
+}
+
 /* =========================================
    RENT.LK LIGHT MODE
 ========================================= */

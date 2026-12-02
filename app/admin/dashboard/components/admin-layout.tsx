@@ -103,6 +103,60 @@ export default function AdminLayout({
     setIsMobileMenuOpen(false);
   }
 
+  function getPageTitle() {
+    if (pathname === "/admin/dashboard") return "Dashboard";
+    if (pathname.startsWith("/admin/dashboard/content/categories")) {
+      return "Service Categories";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/pages")) return "Home Page";
+    if (pathname.startsWith("/admin/dashboard/content/services")) return "Services";
+    if (pathname.startsWith("/admin/dashboard/content/gallery")) return "Gallery";
+    if (pathname.startsWith("/admin/dashboard/content/blog")) return "Blog";
+    if (pathname.startsWith("/admin/dashboard/content/testimonials")) return "Reviews";
+    if (pathname.startsWith("/admin/dashboard/bookings")) return "Bookings";
+    if (pathname.startsWith("/admin/dashboard/inquiries")) return "Inquiries";
+    if (pathname.startsWith("/admin/dashboard/reports")) return "Reports";
+    if (pathname.startsWith("/admin/dashboard/settings")) return "Settings";
+    return "Admin";
+  }
+
+  function getPageDescription() {
+    if (pathname === "/admin/dashboard") {
+      return "Overview of your website, bookings and customer inquiries.";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/categories")) {
+      return "Manage your rental service categories.";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/pages")) {
+      return "Manage your website pages and content.";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/services")) {
+      return "Create, update and manage all rental services.";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/gallery")) {
+      return "Manage rental photos and gallery images for your website.";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/blog")) {
+      return "Manage blog categories and website news articles.";
+    }
+    if (pathname.startsWith("/admin/dashboard/content/testimonials")) {
+      return "Manage customer reviews and testimonials.";
+    }
+    if (pathname.startsWith("/admin/dashboard/bookings")) {
+      return "View and manage customer rental booking requests.";
+    }
+    if (pathname.startsWith("/admin/dashboard/inquiries")) {
+      return "View and manage customer inquiries.";
+    }
+    if (pathname.startsWith("/admin/dashboard/reports")) {
+      return "Download booking and inquiry reports as PDF files.";
+    }
+    if (pathname.startsWith("/admin/dashboard/settings")) {
+      return "Manage your website and administrator settings.";
+    }
+    return "Manage your Rent.lk administration panel.";
+  }
+
   function Sidebar({ mobile = false }: { mobile?: boolean }) {
     return (
       <aside
@@ -240,7 +294,7 @@ export default function AdminLayout({
   }
 
   return (
-    <main className="h-screen overflow-hidden bg-[#f5f8ff] lg:flex">
+    <main className="admin-shell h-screen overflow-hidden bg-[#f5f8ff] lg:flex">
       {/* Desktop Sidebar */}
       <Sidebar />
 
@@ -259,7 +313,7 @@ export default function AdminLayout({
       )}
 
       {/* Main Content Area */}
-      <section className="flex h-screen min-w-0 flex-1 flex-col overflow-hidden lg:ml-64">
+      <section className="relative flex h-screen min-w-0 flex-1 flex-col overflow-hidden lg:ml-64">
         {/* Header */}
         <header className="relative z-20 flex min-h-20 shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-4 shadow-[0_4px_20px_rgba(15,23,42,0.03)] backdrop-blur-xl sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
@@ -269,14 +323,23 @@ export default function AdminLayout({
               aria-label="Open navigation menu"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-admin-sidebar"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 lg:hidden"
+              className="pointer-events-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 lg:hidden"
             >
               <Menu size={21} />
             </button>
+
+            <div className="min-w-0">
+              <p className="truncate text-2xl font-bold text-slate-900">
+                {getPageTitle()}
+              </p>
+              <p className="hidden truncate text-sm text-slate-500 sm:block">
+                {getPageDescription()}
+              </p>
+            </div>
           </div>
 
           {/* Header Right */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               aria-label="Notifications"

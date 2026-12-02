@@ -15,7 +15,7 @@ export default function GalleryAddButton() {
           className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
         >
           <span className="text-lg leading-none">+</span>
-          Add Construction Equipment
+          Add Gallery Item
         </button>
       </div>
 
