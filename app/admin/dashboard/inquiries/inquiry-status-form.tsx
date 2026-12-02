@@ -1,4 +1,7 @@
 
+"use client";
+
+import { useState } from "react";
 import { changeInquiryStatus } from "./actions";
 import type { InquiryStatus } from "@/generated/prisma/client";
 
@@ -13,6 +16,14 @@ export default function InquiryStatusForm({
   status,
   adminNotes,
 }: InquiryStatusFormProps) {
+  const [selectedStatus, setSelectedStatus] = useState(status);
+  const statusClasses: Record<InquiryStatus, string> = {
+    NEW: "border-blue-300 bg-blue-50 text-blue-700",
+    IN_PROGRESS: "border-amber-300 bg-amber-50 text-amber-700",
+    RESPONDED: "border-green-300 bg-green-50 text-green-700",
+    CLOSED: "border-slate-300 bg-slate-100 text-slate-700",
+  };
+
   return (
     <form
       action={changeInquiryStatus}
@@ -31,9 +42,12 @@ export default function InquiryStatusForm({
         <select
           id="status"
           name="status"
-          defaultValue={status}
+          value={selectedStatus}
+          onChange={(event) =>
+            setSelectedStatus(event.target.value as InquiryStatus)
+          }
           required
-          className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          className={`w-full rounded-lg border px-4 py-3 text-sm font-semibold outline-none focus:ring-2 focus:ring-blue-100 ${statusClasses[selectedStatus]}`}
         >
           <option value="NEW">New</option>
           <option value="IN_PROGRESS">In Progress</option>

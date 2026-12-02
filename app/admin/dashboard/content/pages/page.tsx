@@ -122,7 +122,7 @@ export default async function PagesManagementPage() {
                     <td className="px-5 py-4">
                       <Link
                         href={`/admin/dashboard/content/pages/${page.id}`}
-                        className="rounded-lg border border-blue-200 px-3 py-2 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                        className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
                       >
                         Manage Sections
                       </Link>

@@ -47,7 +47,7 @@ export default function TestimonialDeleteButton({
         type="button"
         onClick={handleDelete}
         disabled={loading}
-        className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow-sm hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Deleting..." : "Delete"}
       </button>

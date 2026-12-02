@@ -4,20 +4,42 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@keyframes testimonialReviewEnter {
+@keyframes testimonialReviewEnterNext {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateX(28px);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes testimonialReviewEnterPrevious {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
 .testimonial-review-enter {
-  animation: testimonialReviewEnter 450ms ease-out both;
+  animation-duration: 450ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.testimonial-review-next {
+  animation-name: testimonialReviewEnterNext;
+}
+
+.testimonial-review-previous {
+  animation-name: testimonialReviewEnterPrevious;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -403,6 +425,20 @@
   nav
   button[aria-label="Toggle light and dark mode"]:hover {
   background-color: #dbeafe;
+}
+
+[data-site-theme="light"] header nav .rent-nav-link {
+  color: #334155;
+}
+
+[data-site-theme="light"] header nav .rent-nav-link:hover {
+  color: #1d4ed8;
+}
+
+[data-site-theme="light"] header nav .rent-nav-link[aria-current="page"],
+[data-site-theme="light"] header nav .rent-mobile-menu a[aria-current="page"] {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
 }
 
 /* =========================================

@@ -48,7 +48,7 @@ export default function ServiceDeleteButton({
         onClick={handleDelete}
         disabled={isPending}
         title="Delete service"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-red-200 bg-white text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? (
           <Loader2 className="h-4 w-4 animate-spin" />

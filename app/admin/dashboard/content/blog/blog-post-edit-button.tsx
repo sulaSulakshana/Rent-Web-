@@ -114,7 +114,7 @@ export default function BlogPostEditButton({
           setMessage("");
           setIsOpen(true);
         }}
-        className="rounded-lg border border-blue-200 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50"
+        className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
       >
         Edit
       </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
 type Testimonial = {
@@ -102,9 +102,22 @@ export default function TestimonialCarousel({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [direction, setDirection] = useState<"previous" | "next">("next");
+  const touchStartX = useRef<number | null>(null);
   const count = testimonials.length;
   const previousIndex = (activeIndex - 1 + count) % count;
   const nextIndex = (activeIndex + 1) % count;
+
+  useEffect(() => {
+    if (count === 0) {
+      setActiveIndex(0);
+      return;
+    }
+
+    setActiveIndex((index) =>
+      index >= count ? 0 : index
+    );
+  }, [count]);
 
   useEffect(() => {
     if (count < 2 || isHovered || isFocused) {
@@ -119,11 +132,62 @@ export default function TestimonialCarousel({
   }, [count, isFocused, isHovered]);
 
   function showPrevious() {
+    if (count < 2) return;
+    setDirection("previous");
     setActiveIndex((index) => (index - 1 + count) % count);
   }
 
   function showNext() {
+    if (count < 2) return;
+    setDirection("next");
     setActiveIndex((index) => (index + 1) % count);
+  }
+
+  function showIndex(index: number) {
+    if (index === activeIndex) return;
+
+    const forwardDistance =
+      (index - activeIndex + count) % count;
+    const backwardDistance =
+      (activeIndex - index + count) % count;
+
+    setDirection(
+      forwardDistance <= backwardDistance ? "next" : "previous"
+    );
+    setActiveIndex(index);
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showPrevious();
+    }
+
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showNext();
+    }
+  }
+
+  function handleTouchEnd(event: React.TouchEvent<HTMLDivElement>) {
+    if (touchStartX.current === null) return;
+
+    const touchEndX = event.changedTouches[0]?.clientX;
+    if (touchEndX === undefined) return;
+
+    const distance = touchStartX.current - touchEndX;
+    touchStartX.current = null;
+
+    if (Math.abs(distance) < 45) return;
+    if (distance > 0) {
+      showNext();
+    } else {
+      showPrevious();
+    }
+  }
+
+  if (count === 0) {
+    return null;
   }
 
   return (
@@ -131,6 +195,12 @@ export default function TestimonialCarousel({
       aria-label="Customer reviews"
       aria-roledescription="carousel"
       className="relative mx-auto mt-12 max-w-[1480px] px-10 sm:px-14"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onTouchStart={(event) => {
+        touchStartX.current = event.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={handleTouchEnd}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocusCapture={() => setIsFocused(true)}
@@ -166,18 +236,21 @@ export default function TestimonialCarousel({
 
       <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-10">
         {count > 1 && (
-          <div
+          <button
+            type="button"
+            onClick={showPrevious}
             aria-hidden="true"
-            className="hidden -rotate-3 opacity-35 transition-opacity duration-300 md:block"
+            tabIndex={-1}
+            className="hidden -rotate-3 cursor-pointer text-left opacity-35 transition-opacity duration-300 hover:opacity-70 md:block"
           >
             <ReviewCard testimonial={testimonials[previousIndex]} />
-          </div>
+          </button>
         )}
 
         <div
           aria-live={isHovered || isFocused ? "polite" : "off"}
           aria-atomic="true"
-          className="testimonial-review-enter"
+          className={`testimonial-review-enter testimonial-review-${direction}`}
           key={testimonials[activeIndex].id}
         >
           <ReviewCard
@@ -187,12 +260,15 @@ export default function TestimonialCarousel({
         </div>
 
         {count > 1 && (
-          <div
+          <button
+            type="button"
+            onClick={showNext}
             aria-hidden="true"
-            className="hidden rotate-3 opacity-35 transition-opacity duration-300 md:block"
+            tabIndex={-1}
+            className="hidden rotate-3 cursor-pointer text-left opacity-35 transition-opacity duration-300 hover:opacity-70 md:block"
           >
             <ReviewCard testimonial={testimonials[nextIndex]} />
-          </div>
+          </button>
         )}
       </div>
 
@@ -202,7 +278,7 @@ export default function TestimonialCarousel({
             <button
               key={testimonial.id}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={() => showIndex(index)}
               aria-label={`Show review ${index + 1} of ${count}`}
               aria-current={index === activeIndex ? "true" : undefined}
               className={`h-3 rounded-full transition-all ${

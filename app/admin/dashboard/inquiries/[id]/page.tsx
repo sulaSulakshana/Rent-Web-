@@ -58,7 +58,7 @@ export default async function InquiryDetailsPage({
           <DetailItem label="Phone" value={inquiry.phone} />
           <DetailItem label="Subject" value={inquiry.subject} />
           <DetailItem label="Inquiry Type" value={inquiry.inquiryType} />
-          <DetailItem label="Status" value={inquiry.status} />
+          <InquiryStatusDetail status={inquiry.status} />
           <DetailItem label="Service Name" value={inquiry.serviceName} />
           <DetailItem label="Source Page" value={inquiry.sourcePage} />
 
@@ -131,6 +131,40 @@ function DetailItem({
       <p className="mt-1 break-words text-sm font-medium text-gray-900">
         {value || "Not provided"}
       </p>
+    </div>
+  );
+}
+
+function InquiryStatusDetail({
+  status,
+}: {
+  status: string;
+}) {
+  const statusStyles: Record<string, string> = {
+    NEW: "bg-blue-100 text-blue-700 ring-blue-200",
+    IN_PROGRESS: "bg-amber-100 text-amber-700 ring-amber-200",
+    RESPONDED: "bg-green-100 text-green-700 ring-green-200",
+    CLOSED: "bg-slate-200 text-slate-700 ring-slate-300",
+  };
+  const statusLabels: Record<string, string> = {
+    NEW: "New",
+    IN_PROGRESS: "In Progress",
+    RESPONDED: "Responded",
+    CLOSED: "Closed",
+  };
+
+  return (
+    <div>
+      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
+        Status
+      </p>
+      <span
+        className={`mt-2 inline-flex rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${
+          statusStyles[status] ?? "bg-gray-100 text-gray-700 ring-gray-200"
+        }`}
+      >
+        {statusLabels[status] ?? status}
+      </span>
     </div>
   );
 }

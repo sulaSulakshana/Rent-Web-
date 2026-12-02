@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { requireAdmin } from "@/lib/admin/require-admin";
 import { prisma } from "@/lib/prisma/client";
 import ReportExportButton from "../report-export-button";
+import { CalendarDays, MessageSquareText } from "lucide-react";
 
 export const instant = false;
 
@@ -44,29 +45,21 @@ export default async function ReportsPage() {
   ]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
-          Reports & Exports
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+          Reports &amp; Exports
         </h1>
-
         <p className="mt-2 text-sm text-gray-500">
-          Download your Rent.lk business reports as PDF files.
+          Download booking and inquiry reports as PDF files.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-
-        {/* Booking Report */}
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Booking Report
-          </h2>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Total bookings: {bookings.length}
-          </p>
-
+      <div className="grid gap-5 md:grid-cols-2">
+        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <CalendarDays className="h-10 w-10 text-blue-600" strokeWidth={2} />
+          <h2 className="mt-5 text-lg font-bold text-gray-900">Booking Report</h2>
+          <p className="mt-2 text-sm text-gray-500">{bookings.length} bookings</p>
           <div className="mt-5">
             <ReportExportButton
               filename="rent-lk-bookings.pdf"
@@ -85,16 +78,10 @@ export default async function ReportsPage() {
           </div>
         </div>
 
-        {/* Inquiry Report */}
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">
-            Inquiry Report
-          </h2>
-
-          <p className="mt-2 text-sm text-gray-500">
-            Total inquiries: {inquiries.length}
-          </p>
-
+        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+          <MessageSquareText className="h-10 w-10 text-blue-600" strokeWidth={2} />
+          <h2 className="mt-5 text-lg font-bold text-gray-900">Inquiry Report</h2>
+          <p className="mt-2 text-sm text-gray-500">{inquiries.length} inquiries</p>
           <div className="mt-5">
             <ReportExportButton
               filename="rent-lk-inquiries.pdf"

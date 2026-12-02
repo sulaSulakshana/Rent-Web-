@@ -195,7 +195,7 @@ export default function GalleryForm({
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-white px-6 py-5">
           <div>
             <h2 className="text-xl font-bold text-gray-900">
-              {isEditing ? "Edit Gallery Item" : "Add Gallery Item"}
+              {isEditing ? "Edit Construction Equipment" : "Add Construction Equipment"}
             </h2>
             <p className="mt-1 text-sm text-gray-500">
               Manage your website gallery content.

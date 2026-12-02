@@ -1,5 +1,6 @@
 
 import { getAllGalleryItems } from "@/lib/prisma/gallery";
+import GalleryAddButton from "./gallery-add-button";
 import GalleryPageContent from "./page-content";
 
 export const instant = false;
@@ -28,6 +29,8 @@ export default async function GalleryPage() {
           Manage rental photos and gallery images for your website.
         </p>
       </div>
+
+      <GalleryAddButton />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="rounded-2xl border border-gray-200 bg-white p-5">

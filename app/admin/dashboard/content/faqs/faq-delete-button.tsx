@@ -48,7 +48,7 @@ export default function FAQDeleteButton({
         type="button"
         onClick={handleDelete}
         disabled={isDeleting}
-        className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
+        className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-red-700 disabled:opacity-50"
       >
         {isDeleting ? "Deleting..." : "Delete"}
       </button>

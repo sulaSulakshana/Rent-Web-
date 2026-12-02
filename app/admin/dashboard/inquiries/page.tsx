@@ -36,11 +36,11 @@ export default async function InquiriesPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <StatCard title="Total Inquiries" count={totalInquiries} />
-        <StatCard title="New" count={newInquiries} />
-        <StatCard title="In Progress" count={inProgressInquiries} />
-        <StatCard title="Responded" count={respondedInquiries} />
-        <StatCard title="Closed" count={closedInquiries} />
+        <StatCard title="Total Inquiries" count={totalInquiries} tone="total" />
+        <StatCard title="New" count={newInquiries} tone="new" />
+        <StatCard title="In Progress" count={inProgressInquiries} tone="progress" />
+        <StatCard title="Responded" count={respondedInquiries} tone="responded" />
+        <StatCard title="Closed" count={closedInquiries} tone="closed" />
       </div>
 
       <div className="rounded-xl border border-gray-200 bg-white">
@@ -99,9 +99,7 @@ export default async function InquiriesPage() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                        {inquiry.status}
-                      </span>
+                      <InquiryStatusBadge status={inquiry.status} />
                     </td>
 
                     <td className="whitespace-nowrap px-5 py-4 text-gray-500">
@@ -111,7 +109,7 @@ export default async function InquiriesPage() {
                     <td className="whitespace-nowrap px-5 py-4 text-right">
                       <Link
                         href={`/admin/dashboard/inquiries/${inquiry.id}`}
-                        className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+                        className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
                       >
                         View
                       </Link>
@@ -130,14 +128,49 @@ export default async function InquiriesPage() {
 function StatCard({
   title,
   count,
+  tone,
 }: {
   title: string;
   count: number;
+  tone: "total" | "new" | "progress" | "responded" | "closed";
 }) {
+  const toneClasses = {
+    total: "border-gray-200",
+    new: "border-blue-200 bg-blue-50/40",
+    progress: "border-amber-200 bg-amber-50/40",
+    responded: "border-green-200 bg-green-50/40",
+    closed: "border-slate-300 bg-slate-50",
+  };
+
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5">
+    <div className={`rounded-xl border bg-white p-5 ${toneClasses[tone]}`}>
       <p className="text-sm font-medium text-gray-500">{title}</p>
       <p className="mt-2 text-3xl font-bold text-gray-900">{count}</p>
     </div>
+  );
+}
+
+function InquiryStatusBadge({ status }: { status: string }) {
+  const statusClasses: Record<string, string> = {
+    NEW: "bg-blue-100 text-blue-700 ring-blue-200",
+    IN_PROGRESS: "bg-amber-100 text-amber-700 ring-amber-200",
+    RESPONDED: "bg-green-100 text-green-700 ring-green-200",
+    CLOSED: "bg-slate-200 text-slate-700 ring-slate-300",
+  };
+  const statusLabels: Record<string, string> = {
+    NEW: "New",
+    IN_PROGRESS: "In Progress",
+    RESPONDED: "Responded",
+    CLOSED: "Closed",
+  };
+
+  return (
+    <span
+      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${
+        statusClasses[status] ?? "bg-gray-100 text-gray-700 ring-gray-200"
+      }`}
+    >
+      {statusLabels[status] ?? status}
+    </span>
   );
 }

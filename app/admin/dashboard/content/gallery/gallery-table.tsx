@@ -246,7 +246,7 @@ export default function GalleryTable({
 
                     {/* CATEGORY */}
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700">
+                      <span className="whitespace-nowrap rounded-lg bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700">
                         {item.category || "Uncategorized"}
                       </span>
                     </td>
@@ -283,7 +283,7 @@ export default function GalleryTable({
                         <button
                           type="button"
                           onClick={() => setEditingItem(item)}
-                          className="rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-600 transition hover:bg-blue-50"
+                          className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
                         >
                           Edit
                         </button>

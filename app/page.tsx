@@ -393,10 +393,10 @@ export default async function Home() {
               {services.slice(0, 4).map((service) => (
                 <article
                   key={service.id}
-                  className="rent-card group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
+                  className="rent-card group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
                 >
-                  <Link href={`/services/${service.slug}`} className="block">
-                    <div className="relative h-52 overflow-hidden bg-slate-100">
+                  <Link href={`/services/${service.slug}`} className="flex h-full flex-col">
+                    <div className="relative h-52 shrink-0 overflow-hidden bg-slate-100">
                       <Image
                         src={service.imageUrl || "/images/gallery.webp"}
                         alt={service.name}
@@ -414,7 +414,7 @@ export default async function Home() {
                       </span>
                     </div>
 
-                    <div className="p-6">
+                    <div className="flex flex-1 flex-col p-6">
                       <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">
                         {service.category?.name || "Rental Service"}
                       </p>
@@ -423,7 +423,7 @@ export default async function Home() {
                         {service.name}
                       </h3>
 
-                      <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+                      <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
                         <span className="text-sm font-bold text-slate-600">
                           {service.priceLabel || "Contact for Price"}
                         </span>
@@ -598,10 +598,10 @@ export default async function Home() {
                 {services.map((service) => (
                   <article
                     key={service.id}
-                    className="rent-card group overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
+                    className="rent-card group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-sm"
                   >
-                    <Link href={`/services/${service.slug}`} className="block">
-                      <div className="relative h-60 overflow-hidden bg-slate-100">
+                    <Link href={`/services/${service.slug}`} className="flex flex-1 flex-col">
+                      <div className="relative h-60 shrink-0 overflow-hidden bg-slate-100">
                         <Image
                           src={service.imageUrl || "/images/gallery.webp"}
                           alt={service.name}
@@ -623,7 +623,7 @@ export default async function Home() {
                         </span>
                       </div>
 
-                      <div className="p-7">
+                      <div className="flex flex-1 flex-col p-7">
                         {service.category?.name && (
                           <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-600">
                             {service.category.name}
@@ -635,12 +635,12 @@ export default async function Home() {
                         </h3>
 
                         {service.shortDescription && (
-                          <p className="mt-3 line-clamp-2 text-sm leading-7 text-slate-500">
+                          <p className="mt-3 min-h-14 line-clamp-2 text-sm leading-7 text-slate-500">
                             {service.shortDescription}
                           </p>
                         )}
 
-                        <div className="mt-6 flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
                           {service.priceLabel ? (
                             <span className="font-extrabold text-slate-800">
                               {service.priceLabel}

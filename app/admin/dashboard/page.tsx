@@ -20,6 +20,8 @@ export default async function AdminDashboardPage() {
     bookingStatusCounts,
     inquiryStatusCounts,
     monthlyAnalytics,
+    recentBookings,
+    recentInquiries,
   ] = await Promise.all([
     prisma.service.count(),
     prisma.galleryItem.count(),
@@ -38,6 +40,24 @@ export default async function AdminDashboardPage() {
     }),
 
     getMonthlyAnalytics(),
+    prisma.booking.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 3,
+      select: {
+        id: true,
+        customerName: true,
+        createdAt: true,
+      },
+    }),
+    prisma.inquiry.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 3,
+      select: {
+        id: true,
+        name: true,
+        createdAt: true,
+      },
+    }),
   ]);
 
   const bookingCounts = {
@@ -94,6 +114,10 @@ export default async function AdminDashboardPage() {
         inquiryCounts,
       }}
       monthlyAnalytics={monthlyAnalytics}
+      recentActivity={{
+        bookings: recentBookings,
+        inquiries: recentInquiries,
+      }}
     />
   );
 }

@@ -52,7 +52,7 @@ export default function GalleryDeleteButton({
         type="button"
         onClick={handleDelete}
         disabled={loading}
-        className="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Deleting..." : "Delete"}
       </button>

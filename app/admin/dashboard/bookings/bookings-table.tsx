@@ -164,7 +164,7 @@ export default function BookingsTable({
                 <td className="whitespace-nowrap px-5 py-4">
                   <a
                     href={`/admin/dashboard/bookings/${booking.id}`}
-                    className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-blue-700"
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
                   >
                     View Details
                   </a>

@@ -103,31 +103,6 @@ export default function AdminLayout({
     setIsMobileMenuOpen(false);
   }
 
-  const pageTitle =
-    pathname === "/admin/dashboard"
-      ? "Dashboard Overview"
-      : pathname.startsWith("/admin/dashboard/reports")
-        ? "Reports & Exports"
-        : pathname.startsWith("/admin/dashboard/inquiries")
-          ? "Inquiry Management"
-          : pathname.startsWith("/admin/dashboard/bookings")
-            ? "Booking Management"
-            : pathname.startsWith("/admin/dashboard/settings")
-              ? "Website Settings"
-              : pathname.startsWith("/admin/dashboard/content/categories")
-                ? "Service Categories"
-                : pathname.startsWith("/admin/dashboard/content/services")
-                  ? "Services Management"
-                  : pathname.startsWith("/admin/dashboard/content/gallery")
-                    ? "Gallery Management"
-                    : pathname.startsWith("/admin/dashboard/content/testimonials")
-                      ? "Reviews Management"
-                      : pathname.startsWith("/admin/dashboard/content/blog")
-                        ? "Blog Management"
-                        : pathname.startsWith("/admin/dashboard/content/pages")
-                          ? "Website Pages"
-                          : "Admin Management";
-
   function Sidebar({ mobile = false }: { mobile?: boolean }) {
     return (
       <aside
@@ -298,16 +273,6 @@ export default function AdminLayout({
             >
               <Menu size={21} />
             </button>
-
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-slate-500">
-                RENT.LK / ADMIN
-              </p>
-
-              <h2 className="mt-1 truncate text-xl font-black tracking-tight text-slate-950 sm:text-2xl">
-                {pageTitle}
-              </h2>
-            </div>
           </div>
 
           {/* Header Right */}
