@@ -187,12 +187,12 @@ export default async function ServiceDetailsPage({
                 <div className="p-7">
                   {/* Existing Price Label */}
                   {service.priceLabel ? (
-                    <div className="mb-7 rounded-2xl bg-blue-50 p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-blue-600">
+                    <div className="service-price-info mb-7 rounded-2xl bg-blue-50 p-5">
+                      <p className="service-price-info-label text-xs font-bold uppercase tracking-wider text-blue-600">
                         Price Information
                       </p>
 
-                      <p className="mt-2 text-2xl font-extrabold text-slate-900">
+                      <p className="service-price-info-value mt-2 text-2xl font-extrabold text-slate-900">
                         {service.priceLabel}
                       </p>
                     </div>

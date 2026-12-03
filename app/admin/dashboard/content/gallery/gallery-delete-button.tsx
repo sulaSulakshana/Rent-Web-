@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import AdminActionButton from "@/components/admin/action-button";
 import { deleteGalleryItemAction } from "./actions";
 
 type GalleryDeleteButtonProps = {
@@ -48,14 +49,15 @@ export default function GalleryDeleteButton({
 
   return (
     <div>
-      <button
+      <AdminActionButton
         type="button"
+        variant="delete"
         onClick={handleDelete}
         disabled={loading}
-        className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+        isLoading={loading}
       >
         {loading ? "Deleting..." : "Delete"}
-      </button>
+      </AdminActionButton>
 
       {error && (
         <p className="mt-1 max-w-40 text-xs text-red-600">

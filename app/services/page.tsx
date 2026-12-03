@@ -349,12 +349,12 @@ export default async function ServicesPage({
 
                             <div className="mt-auto">
                               {service.priceLabel && (
-                                <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-                                  <p className="text-[11px] font-bold uppercase tracking-widest text-blue-600">
+                                <div className="service-price-info mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+                                  <p className="service-price-info-label text-[11px] font-bold uppercase tracking-widest text-blue-600">
                                     Price Information
                                   </p>
 
-                                  <p className="mt-1 text-xl font-black text-slate-950">
+                                  <p className="service-price-info-value mt-1 text-xl font-black text-slate-950">
                                     {service.priceLabel}
                                   </p>
                                 </div>

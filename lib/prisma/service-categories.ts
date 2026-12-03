@@ -98,14 +98,18 @@ export async function updateServiceCategory(
 
 export async function deleteServiceCategory(id: string) {
   try {
-    return await prisma.serviceCategory.delete({
-      where: { id },
+    return await prisma.$transaction(async (transaction) => {
+      await transaction.service.deleteMany({
+        where: { categoryId: id },
+      });
+
+      return transaction.serviceCategory.delete({
+        where: { id },
+      });
     });
   } catch (error) {
     console.error("Failed to delete category:", error);
-    throw new Error(
-      "Unable to delete category. Check whether services are linked to it."
-    );
+    throw new Error("Unable to delete service category.");
   }
 }
 

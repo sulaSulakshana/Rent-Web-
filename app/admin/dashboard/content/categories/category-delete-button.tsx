@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import AdminActionButton from "@/components/admin/action-button";
 import { deleteCategoryAction } from "./actions";
 
 type CategoryDeleteButtonProps = {
@@ -20,7 +21,7 @@ export default function CategoryDeleteButton({
 
   async function handleDelete() {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${categoryName}"?`
+      `Are you sure you want to delete "${categoryName}" and all services in this category? This action cannot be undone.`
     );
 
     if (!confirmed) return;
@@ -47,14 +48,15 @@ export default function CategoryDeleteButton({
 
   return (
     <div className="flex flex-col gap-2">
-      <button
+      <AdminActionButton
         type="button"
+        variant="delete"
         onClick={handleDelete}
         disabled={isDeleting}
-        className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+        isLoading={isDeleting}
       >
         {isDeleting ? "Deleting..." : "Delete"}
-      </button>
+      </AdminActionButton>
 
       {message && (
         <p className="max-w-48 text-xs text-red-600">

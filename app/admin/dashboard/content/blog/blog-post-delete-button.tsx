@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import AdminActionButton from "@/components/admin/action-button";
 import { deleteBlogPostAction } from "./blog-post-actions";
 
 type Props = {
@@ -47,14 +48,15 @@ export default function BlogPostDeleteButton({
 
   return (
     <div className="flex flex-col items-end gap-1">
-      <button
+      <AdminActionButton
         type="button"
+        variant="delete"
         onClick={handleDelete}
         disabled={isLoading}
-        className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-red-700 disabled:opacity-50"
+        isLoading={isLoading}
       >
         {isLoading ? "Deleting..." : "Delete"}
-      </button>
+      </AdminActionButton>
 
       {message && (
         <p className="max-w-40 text-right text-xs text-red-600">

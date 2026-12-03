@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import GalleryForm from "./gallery-form";
 import GalleryDeleteButton from "./gallery-delete-button";
+import AdminActionButton from "@/components/admin/action-button";
 import GalleryStatusButton from "./gallery-status-button";
 
 type GalleryItem = {
@@ -280,13 +281,13 @@ export default function GalleryTable({
                     {/* ACTIONS */}
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-2">
-                        <button
+                        <AdminActionButton
                           type="button"
+                          variant="edit"
                           onClick={() => setEditingItem(item)}
-                          className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
                         >
                           Edit
-                        </button>
+                        </AdminActionButton>
 
                         <GalleryDeleteButton
                           id={item.id}

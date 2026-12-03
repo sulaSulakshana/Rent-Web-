@@ -544,9 +544,9 @@ export type ServiceSumOrderByAggregateInput = {
   sortOrder?: Prisma.SortOrder
 }
 
-export type ServiceScalarRelationFilter = {
-  is?: Prisma.ServiceWhereInput
-  isNot?: Prisma.ServiceWhereInput
+export type ServiceNullableScalarRelationFilter = {
+  is?: Prisma.ServiceWhereInput | null
+  isNot?: Prisma.ServiceWhereInput | null
 }
 
 export type ServiceCreateNestedManyWithoutCategoryInput = {
@@ -597,10 +597,12 @@ export type ServiceCreateNestedOneWithoutBookingItemsInput = {
   connect?: Prisma.ServiceWhereUniqueInput
 }
 
-export type ServiceUpdateOneRequiredWithoutBookingItemsNestedInput = {
+export type ServiceUpdateOneWithoutBookingItemsNestedInput = {
   create?: Prisma.XOR<Prisma.ServiceCreateWithoutBookingItemsInput, Prisma.ServiceUncheckedCreateWithoutBookingItemsInput>
   connectOrCreate?: Prisma.ServiceCreateOrConnectWithoutBookingItemsInput
   upsert?: Prisma.ServiceUpsertWithoutBookingItemsInput
+  disconnect?: Prisma.ServiceWhereInput | boolean
+  delete?: Prisma.ServiceWhereInput | boolean
   connect?: Prisma.ServiceWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ServiceUpdateToOneWithWhereWithoutBookingItemsInput, Prisma.ServiceUpdateWithoutBookingItemsInput>, Prisma.ServiceUncheckedUpdateWithoutBookingItemsInput>
 }

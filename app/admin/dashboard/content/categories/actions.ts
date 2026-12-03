@@ -127,6 +127,10 @@ export async function deleteCategoryAction(id: string) {
     await deleteServiceCategory(id);
 
     refreshCategories();
+    revalidatePath("/");
+    revalidatePath("/services");
+    revalidatePath("/services/[slug]", "page");
+    revalidatePath("/admin/dashboard/content/services");
 
     return {
       success: true,
@@ -137,8 +141,7 @@ export async function deleteCategoryAction(id: string) {
 
     return {
       success: false,
-      message:
-        "Unable to delete category. It may have linked services.",
+      message: "Unable to delete category and its services.",
     };
   }
 }

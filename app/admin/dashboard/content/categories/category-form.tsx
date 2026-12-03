@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import AdminActionButton from "@/components/admin/action-button";
 import {
   createCategoryAction,
   updateCategoryAction,
@@ -113,17 +114,19 @@ export default function CategoryForm({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={openForm}
-        className={
-          isEditing
-            ? "rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-            : "rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-        }
-      >
-        {isEditing ? "Edit" : "+ Add Category"}
-      </button>
+      {isEditing ? (
+        <AdminActionButton variant="edit" onClick={openForm}>
+          Edit
+        </AdminActionButton>
+      ) : (
+        <button
+          type="button"
+          onClick={openForm}
+          className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+        >
+          + Add Category
+        </button>
+      )}
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import AdminActionButton from "@/components/admin/action-button";
 import { updateTestimonialAction } from "./actions";
 
 type Testimonial = {
@@ -71,13 +72,13 @@ export default function TestimonialEditButton({ testimonial }: Props) {
 
   return (
     <>
-      <button
+      <AdminActionButton
         type="button"
+        variant="edit"
         onClick={() => setIsOpen(true)}
-        className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
       >
         Edit
-      </button>
+      </AdminActionButton>
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

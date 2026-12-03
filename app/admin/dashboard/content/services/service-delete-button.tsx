@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Trash2, Loader2 } from "lucide-react";
+import AdminActionButton from "@/components/admin/action-button";
 
 import { deleteServiceAction } from "./actions";
 
@@ -43,19 +43,16 @@ export default function ServiceDeleteButton({
 
   return (
     <div className="flex flex-col items-end gap-1">
-      <button
+      <AdminActionButton
         type="button"
+        variant="delete"
         onClick={handleDelete}
         disabled={isPending}
         title="Delete service"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-600 text-white shadow-sm transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+        isLoading={isPending}
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          <Trash2 className="h-4 w-4" />
-        )}
-      </button>
+        Delete
+      </AdminActionButton>
 
       {errorMessage && (
         <p className="max-w-40 text-right text-xs text-red-600">

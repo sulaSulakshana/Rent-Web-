@@ -5,6 +5,7 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, X, Loader2, Save } from "lucide-react";
 
+import AdminActionButton from "@/components/admin/action-button";
 import {
   createServiceAction,
   updateServiceAction,
@@ -213,28 +214,31 @@ export default function ServiceForm({
   return (
     <>
       {/* OPEN BUTTON */}
-      <button
-        type="button"
-        onClick={() => {
-          setErrorMessage("");
-          setSuccessMessage("");
-          setIsOpen(true);
-        }}
-        className={
-          service
-            ? "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
-            : "inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-        }
-      >
-        {service ? (
-          "Edit Service"
-        ) : (
-          <>
-            <Plus size={18} />
-            Add Service
-          </>
-        )}
-      </button>
+      {service ? (
+        <AdminActionButton
+          variant="edit"
+          onClick={() => {
+            setErrorMessage("");
+            setSuccessMessage("");
+            setIsOpen(true);
+          }}
+        >
+          Edit
+        </AdminActionButton>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            setErrorMessage("");
+            setSuccessMessage("");
+            setIsOpen(true);
+          }}
+          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+        >
+          <Plus size={18} />
+          Add Service
+        </button>
+      )}
 
       {/* MODAL */}
       {isOpen && (

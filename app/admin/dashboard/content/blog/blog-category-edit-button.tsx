@@ -3,6 +3,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import AdminActionButton from "@/components/admin/action-button";
 import { updateBlogCategoryAction } from "./actions";
 
 interface BlogCategory {
@@ -77,13 +78,13 @@ export default function BlogCategoryEditButton({ category }: Props) {
 
   return (
     <>
-      <button
+      <AdminActionButton
         type="button"
+        variant="edit"
         onClick={() => setOpen(true)}
-        className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
       >
         Edit
-      </button>
+      </AdminActionButton>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">

@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import AdminActionButton from "@/components/admin/action-button";
 import { deleteFAQAction } from "./actions";
 
 type FAQDeleteButtonProps = {
@@ -44,14 +45,15 @@ export default function FAQDeleteButton({
 
   return (
     <div>
-      <button
+      <AdminActionButton
         type="button"
+        variant="delete"
         onClick={handleDelete}
         disabled={isDeleting}
-        className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-red-700 disabled:opacity-50"
+        isLoading={isDeleting}
       >
         {isDeleting ? "Deleting..." : "Delete"}
-      </button>
+      </AdminActionButton>
 
       {error && (
         <p className="mt-1 text-xs text-red-600">

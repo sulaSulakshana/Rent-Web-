@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import AdminActionButton from "@/components/admin/action-button";
 import { updateFAQAction } from "./actions";
 
 type FAQEditButtonProps = {
@@ -78,13 +79,13 @@ export default function FAQEditButton({
 
   return (
     <>
-      <button
+      <AdminActionButton
         type="button"
+        variant="edit"
         onClick={() => setIsOpen(true)}
-        className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-blue-700"
       >
         Edit
-      </button>
+      </AdminActionButton>
 
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
