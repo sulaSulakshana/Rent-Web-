@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { requireAdmin } from "@/lib/admin/require-admin";
 import { getAllPages } from "@/lib/prisma/pages";
+import { pageStatusStyles } from "./page-status";
 
 export const instant = false;
 
@@ -110,7 +111,9 @@ export default async function PagesManagementPage() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+                      <span
+                        className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${pageStatusStyles[page.status]}`}
+                      >
                         {page.status}
                       </span>
                     </td>

@@ -2,8 +2,7 @@
 
 import { useActionState } from "react";
 import { updatePageStatusAction } from "./actions";
-
-type PageStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
+import { pageStatusStyles, type PageStatus } from "../page-status";
 
 type Props = {
   pageId: string;
@@ -38,11 +37,26 @@ export default function PageStatusForm({
           id="status"
           name="status"
           defaultValue={currentStatus}
-          className="rounded-lg border px-3 py-2 text-sm"
+          className={`rounded-lg border px-3 py-2 text-sm font-medium ${pageStatusStyles[currentStatus]}`}
         >
-          <option value="DRAFT">Draft</option>
-          <option value="PUBLISHED">Published</option>
-          <option value="ARCHIVED">Archived</option>
+          <option
+            value="DRAFT"
+            className="bg-amber-50 text-amber-800"
+          >
+            Draft
+          </option>
+          <option
+            value="PUBLISHED"
+            className="bg-green-50 text-green-800"
+          >
+            Published
+          </option>
+          <option
+            value="ARCHIVED"
+            className="bg-slate-100 text-slate-700"
+          >
+            Archived
+          </option>
         </select>
 
         <button

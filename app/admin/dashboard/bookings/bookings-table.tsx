@@ -62,35 +62,44 @@ export default function BookingsTable({
 
   return (
     <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+      <div className="overflow-hidden">
+        <table className="w-full table-fixed text-left text-xs">
+          <colgroup>
+            <col className="w-[14%]" />
+            <col className="w-[17%]" />
+            <col className="w-[22%]" />
+            <col className="w-[15%]" />
+            <col className="w-[12%]" />
+            <col className="w-[10%]" />
+            <col className="w-[10%]" />
+          </colgroup>
+          <thead className="bg-gray-50 text-[10px] uppercase text-gray-500">
             <tr>
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Booking Number
               </th>
 
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Customer
               </th>
 
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Services
               </th>
 
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Booking Date
               </th>
 
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Status
               </th>
 
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Created
               </th>
 
-              <th className="px-5 py-4 font-semibold">
+              <th className="px-2 py-3 font-semibold">
                 Action
               </th>
             </tr>
@@ -102,37 +111,40 @@ export default function BookingsTable({
                 key={booking.id}
                 className="transition-colors hover:bg-gray-50"
               >
-                <td className="whitespace-nowrap px-5 py-4 font-semibold text-gray-900">
+                <td className="break-all px-2 py-3 font-semibold text-gray-900">
                   {booking.bookingNumber}
                 </td>
 
-                <td className="px-5 py-4">
+                <td className="break-words px-2 py-3">
                   <p className="font-medium text-gray-900">
                     {booking.customerName}
                   </p>
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 break-all text-xs text-gray-500">
                     {booking.customerPhone}
                   </p>
 
                   {booking.customerEmail && (
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 break-all text-xs text-gray-500">
                       {booking.customerEmail}
                     </p>
                   )}
                 </td>
 
-                <td className="px-5 py-4">
-                  <div className="space-y-1">
+                <td className="px-2 py-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     {booking.items.map((item) => (
-                      <p key={item.id} className="text-gray-700">
+                      <p
+                        key={item.id}
+                        className="break-words text-gray-700"
+                      >
                         {item.serviceName} × {item.quantity}
                       </p>
                     ))}
                   </div>
                 </td>
 
-                <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                <td className="break-words px-2 py-3 text-gray-600">
                   {new Date(booking.startDateTime).toLocaleString(
                     "en-LK",
                     {
@@ -142,9 +154,9 @@ export default function BookingsTable({
                   )}
                 </td>
 
-                <td className="whitespace-nowrap px-5 py-4">
+                <td className="px-2 py-3">
                   <span
-                    className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${getStatusStyle(
+                    className={`inline-flex rounded-full px-1.5 py-1 text-[10px] font-semibold ${getStatusStyle(
                       booking.status
                     )}`}
                   >
@@ -152,7 +164,7 @@ export default function BookingsTable({
                   </span>
                 </td>
 
-                <td className="whitespace-nowrap px-5 py-4 text-gray-500">
+                <td className="break-words px-2 py-3 text-gray-500">
                   {new Date(booking.createdAt).toLocaleDateString(
                     "en-LK",
                     {
@@ -161,10 +173,10 @@ export default function BookingsTable({
                   )}
                 </td>
 
-                <td className="whitespace-nowrap px-5 py-4">
+                <td className="px-2 py-3">
                   <a
                     href={`/admin/dashboard/bookings/${booking.id}`}
-                    className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                    className="inline-flex max-w-full items-center justify-center rounded-lg bg-blue-600 px-1.5 py-1.5 text-[10px] font-semibold text-white shadow-sm transition hover:bg-blue-700"
                   >
                     View Details
                   </a>

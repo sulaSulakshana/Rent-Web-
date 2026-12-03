@@ -7,6 +7,7 @@ import { getPageById } from "@/lib/prisma/pages";
 
 import SectionEditButton from "./section-edit-button";
 import PageStatusForm from "./page-status-form";
+import { pageStatusStyles } from "../page-status";
 
 export const instant = false;
 
@@ -62,16 +63,18 @@ export default async function PageDetails({
             </p>
           </div>
 
-       <div>
-  <p className="text-sm text-gray-500">Publishing Status</p>
-  <p className="mt-1 font-semibold text-gray-900">
-    {page.status}
-  </p>
-</div>
-<PageStatusForm
-  pageId={page.id}
-  currentStatus={page.status}
-/>
+          <div>
+            <p className="text-sm text-gray-500">Publishing Status</p>
+            <span
+              className={`mt-1 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${pageStatusStyles[page.status]}`}
+            >
+              {page.status}
+            </span>
+          </div>
+          <PageStatusForm
+            pageId={page.id}
+            currentStatus={page.status}
+          />
 
           <div>
             <p className="text-sm text-gray-500">Total Sections</p>

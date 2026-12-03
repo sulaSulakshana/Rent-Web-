@@ -74,9 +74,9 @@ export default function GalleryTable({
   return (
     <div className="space-y-5">
       {/* FILTERS */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-gray-200 bg-white p-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 rounded-3xl border border-gray-200 bg-white p-4 md:grid-cols-3">
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-600">
             Search Gallery
           </label>
 
@@ -85,19 +85,19 @@ export default function GalleryTable({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, slug..."
-            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="h-12 w-full rounded-xl border border-gray-300 px-4 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
           />
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-600">
             Category
           </label>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500"
+            className="h-12 w-full rounded-xl border border-gray-300 bg-white px-4 text-sm outline-none focus:border-blue-500"
           >
             <option value="ALL">All Categories</option>
 
@@ -110,14 +110,14 @@ export default function GalleryTable({
         </div>
 
         <div>
-          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-500">
+          <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-gray-600">
             Status
           </label>
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500"
+            className="h-12 w-full rounded-xl border border-gray-300 bg-white px-4 text-sm outline-none focus:border-blue-500"
           >
             <option value="ALL">All Statuses</option>
             <option value="DRAFT">Draft</option>
