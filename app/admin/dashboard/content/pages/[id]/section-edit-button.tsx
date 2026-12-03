@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 
+import AdminActionButton from "@/components/admin/action-button";
 import SectionForm from "./section-form";
 import { updatePageSectionAction } from "./actions";
 
@@ -49,16 +50,16 @@ export default function SectionEditButton({
 
   return (
     <>
-      <button
+      <AdminActionButton
         type="button"
+        variant="edit"
         onClick={() => {
           setMessage("");
           setIsOpen(true);
         }}
-        className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
       >
         Edit Section
-      </button>
+      </AdminActionButton>
 
       {message && (
         <span className="sr-only" role="status">

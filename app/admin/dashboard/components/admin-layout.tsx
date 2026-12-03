@@ -329,7 +329,7 @@ export default function AdminLayout({
             </button>
 
             <div className="min-w-0">
-              <p className="truncate text-2xl font-bold text-slate-900">
+              <p className="admin-page-title truncate text-2xl font-bold text-slate-900">
                 {getPageTitle()}
               </p>
               <p className="hidden truncate text-sm text-slate-500 sm:block">

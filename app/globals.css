@@ -209,7 +209,6 @@
 
   html {
     @apply font-sans;
-    font-size: 17px;
     scroll-behavior: smooth;
   }
 
@@ -246,50 +245,55 @@
 }
 
 .admin-shell {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .admin-shell .text-\[10px\] {
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .admin-shell .text-\[11px\] {
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .admin-shell .text-xs {
-  font-size: 15px;
-  line-height: 1.4rem;
+  font-size: 14px;
+  line-height: 1.35rem;
 }
 
 .admin-shell .text-sm {
-  font-size: 17px;
-  line-height: 1.6rem;
+  font-size: 16px;
+  line-height: 1.55rem;
 }
 
 .admin-shell .text-base {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.7rem;
 }
 
 .admin-shell .text-lg {
-  font-size: 23px;
-  line-height: 2rem;
+  font-size: 22px;
+  line-height: 1.9rem;
 }
 
 .admin-shell .text-xl {
-  font-size: 25px;
+  font-size: 24px;
   line-height: 2rem;
 }
 
 .admin-shell .text-2xl {
-  font-size: 29px;
+  font-size: 28px;
   line-height: 2.25rem;
 }
 
 .admin-shell .text-3xl {
-  font-size: 38px;
+  font-size: 36px;
   line-height: 2.5rem;
+}
+
+.admin-shell .admin-page-title {
+  font-size: 30px;
+  line-height: 1.2;
 }
 
 .admin-shell input,
@@ -304,7 +308,7 @@
 }
 
 .admin-shell .admin-action-button {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1;
 }
 
