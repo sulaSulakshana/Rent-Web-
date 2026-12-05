@@ -312,6 +312,39 @@
   line-height: 1;
 }
 
+@media (max-width: 639px) {
+  .admin-shell .admin-page-title {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .admin-shell h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .admin-shell table {
+    font-size: 12px;
+  }
+
+  .admin-shell table th,
+  .admin-shell table td {
+    white-space: normal;
+  }
+
+  .admin-shell button,
+  .admin-shell a,
+  .admin-shell input,
+  .admin-shell select,
+  .admin-shell textarea {
+    max-width: 100%;
+  }
+
+  .admin-shell [role="dialog"],
+  .admin-shell [role="dialog"] > div {
+    max-width: calc(100vw - 24px);
+  }
+}
+
 /* =========================================
    RENT.LK LIGHT MODE
 ========================================= */

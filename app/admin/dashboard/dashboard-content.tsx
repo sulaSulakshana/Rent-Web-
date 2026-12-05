@@ -151,7 +151,7 @@ function StatusPieChart({
       <div
         className={
           compact
-            ? "mt-3 grid grid-cols-[minmax(118px,140px)_minmax(110px,1fr)] items-center gap-3"
+            ? "mt-3 grid grid-cols-1 items-center gap-3 sm:grid-cols-[minmax(118px,140px)_minmax(110px,1fr)]"
             : "mt-3 grid items-center gap-3 sm:grid-cols-[180px_1fr]"
         }
       >
@@ -272,7 +272,7 @@ export default function DashboardContent({
           <div className="absolute inset-0 bg-gradient-to-r from-[#1b63b5] via-[#1b63b5]/20 to-transparent" />
         </div>
         <div className="absolute -left-20 top-8 h-52 w-52 rounded-full border-[38px] border-white/10" />
-        <div className="relative max-w-xl px-7 py-8 sm:px-9">
+        <div className="relative max-w-xl px-4 py-7 sm:px-9 sm:py-8">
           <p className="text-sm font-medium text-blue-100">Welcome to Rent.lk</p>
           <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">
             Hello, {adminName}!
@@ -438,27 +438,27 @@ export default function DashboardContent({
           </div>
           <div className="mt-4 space-y-3">
             {recentActivity.bookings.slice(0, 2).map((booking) => (
-              <div key={booking.id} className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3">
+              <div key={booking.id} className="flex flex-col items-start gap-2 rounded-xl bg-slate-50 px-3 py-3 sm:flex-row sm:items-center sm:gap-3 sm:px-4">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                   <CheckCircle2 size={17} />
                 </div>
-                <p className="min-w-0 flex-1 truncate text-xs font-bold text-slate-700">
+                <p className="min-w-0 text-xs font-bold text-slate-700 sm:flex-1 sm:truncate">
                   New booking received - {booking.customerName}
                 </p>
-                <span className="whitespace-nowrap text-[10px] text-slate-400">
+                <span className="whitespace-nowrap pl-11 text-[10px] text-slate-400 sm:pl-0">
                   {new Date(booking.createdAt).toLocaleDateString("en-LK")}
                 </span>
               </div>
             ))}
             {recentActivity.inquiries.slice(0, 2).map((inquiry) => (
-              <div key={inquiry.id} className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3">
+              <div key={inquiry.id} className="flex flex-col items-start gap-2 rounded-xl bg-slate-50 px-3 py-3 sm:flex-row sm:items-center sm:gap-3 sm:px-4">
                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-blue-600">
                   <MessageSquare size={17} />
                 </div>
-                <p className="min-w-0 flex-1 truncate text-xs font-bold text-slate-700">
+                <p className="min-w-0 text-xs font-bold text-slate-700 sm:flex-1 sm:truncate">
                   New inquiry from {inquiry.name}
                 </p>
-                <span className="whitespace-nowrap text-[10px] text-slate-400">
+                <span className="whitespace-nowrap pl-11 text-[10px] text-slate-400 sm:pl-0">
                   {new Date(inquiry.createdAt).toLocaleDateString("en-LK")}
                 </span>
               </div>

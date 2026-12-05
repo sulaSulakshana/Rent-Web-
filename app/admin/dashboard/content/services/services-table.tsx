@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import {
   Search,
-  Pencil,
   Package,
   Filter,
 } from "lucide-react";
@@ -153,8 +152,96 @@ export default function ServicesTable({
         </p>
       </div>
 
-      {/* Services Table */}
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+      {/* Mobile Services Cards */}
+      <div className="space-y-3 md:hidden">
+        {filteredServices.length > 0 ? (
+          filteredServices.map((service) => (
+            <article
+              key={service.id}
+              className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
+            >
+              <div className="flex items-start gap-3">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-100">
+                  {service.imageUrl ? (
+                    <img
+                      src={service.imageUrl}
+                      alt={service.name}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <Package className="h-5 w-5 text-gray-400" />
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="break-words font-semibold text-gray-900">
+                    {service.name}
+                  </h3>
+                  <p className="mt-1 break-all text-xs text-gray-500">
+                    {service.slug}
+                  </p>
+                  {service.isFeatured && (
+                    <span className="mt-2 inline-block rounded-full bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-blue-700">
+                      Featured
+                    </span>
+                  )}
+                </div>
+
+                <span
+                  className={`shrink-0 rounded-full border px-2 py-1 text-[10px] font-medium ${getStatusStyle(
+                    service.status
+                  )}`}
+                >
+                  {getStatusLabel(service.status)}
+                </span>
+              </div>
+
+              <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-gray-100 pt-3">
+                <div>
+                  <dt className="text-[11px] text-gray-500">Category</dt>
+                  <dd className="mt-1 text-sm font-medium text-gray-800">
+                    {service.category.name}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] text-gray-500">Price</dt>
+                  <dd className="mt-1 text-sm font-medium text-gray-800">
+                    {service.priceLabel || "Not specified"}
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <ServiceStatusButton
+                  id={service.id}
+                  status={service.status}
+                />
+                <div className="flex items-center gap-2">
+                  <ServiceForm
+                    categories={categories}
+                    service={service}
+                  />
+                  <ServiceDeleteButton
+                    id={service.id}
+                    name={service.name}
+                  />
+                </div>
+              </div>
+            </article>
+          ))
+        ) : (
+          <div className="rounded-xl border border-gray-200 bg-white px-5 py-12 text-center">
+            <Package className="mx-auto mb-3 h-10 w-10 text-gray-300" />
+            <p className="font-semibold text-gray-700">No services found</p>
+            <p className="mt-1 text-sm text-gray-500">
+              Try changing your search or filter options.
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Services Table */}
+      <div className="hidden overflow-hidden rounded-xl border border-gray-200 bg-white md:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] text-left">
             <thead className="border-b border-gray-200 bg-gray-50">

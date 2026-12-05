@@ -315,7 +315,7 @@ export default function AdminLayout({
       {/* Main Content Area */}
       <section className="relative flex h-screen min-w-0 flex-1 flex-col overflow-hidden lg:ml-64">
         {/* Header */}
-        <header className="relative z-20 flex min-h-20 shrink-0 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 py-4 shadow-[0_4px_20px_rgba(15,23,42,0.03)] backdrop-blur-xl sm:px-8">
+        <header className="relative z-20 flex min-h-16 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3 py-3 shadow-[0_4px_20px_rgba(15,23,42,0.03)] backdrop-blur-xl sm:min-h-20 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
@@ -368,7 +368,7 @@ export default function AdminLayout({
         </header>
 
         {/* Page Content - Only This Area Scrolls */}
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-8">
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto p-3 sm:p-8">
           {children}
         </div>
       </section>
