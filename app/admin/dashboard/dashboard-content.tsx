@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  BarChart3,
   BriefcaseBusiness,
   CalendarCheck,
   CheckCircle2,
@@ -152,11 +151,11 @@ function StatusPieChart({
       <div
         className={
           compact
-            ? "mt-3 grid grid-cols-[140px_1fr] items-center gap-2"
+            ? "mt-3 grid grid-cols-[minmax(118px,140px)_minmax(110px,1fr)] items-center gap-3"
             : "mt-3 grid items-center gap-3 sm:grid-cols-[180px_1fr]"
         }
       >
-        <div className={compact ? "relative h-44" : "relative h-44"}>
+        <div className="relative h-44 min-w-0">
           {total > 0 ? (
             <>
               <ResponsiveContainer width="100%" height="100%">
@@ -326,13 +325,21 @@ export default function DashboardContent({
         </div>
       </section>
 
-      <div className="grid gap-5 xl:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-5 xl:grid-cols-[1fr_1fr_0.9fr]">
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <StatusPieChart
+            title="Booking Analytics"
+            description="Rental booking status overview"
+            data={bookingStatusData}
+          />
+        </section>
+
+        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-extrabold text-slate-900">Booking Analytics</h2>
+              <h2 className="font-extrabold text-slate-900">Booking Trend</h2>
               <p className="mt-1 text-xs text-slate-500">
-                Rental booking status overview
+                Monthly booking overview
               </p>
             </div>
             <span className="rounded-full bg-slate-50 px-3 py-1 text-[10px] text-slate-500">
@@ -340,47 +347,48 @@ export default function DashboardContent({
             </span>
           </div>
 
-          <div className="mt-4 grid items-center gap-3 md:grid-cols-[240px_1fr]">
-            <StatusPieChart
-              title="Booking Status"
-              description=""
-              data={bookingStatusData}
-              compact
-            />
-
-            <div className="h-52 min-w-0">
-              <ResponsiveContainer width="100%" height="100%">
-                <LineChart
-                  data={monthlyAnalytics}
-                  margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    strokeDasharray="3 3"
-                    vertical={false}
-                    stroke="#e2e8f0"
-                  />
-                  <XAxis
-                    dataKey="month"
-                    tick={{ fontSize: 9, fill: "#64748b" }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fontSize: 9, fill: "#64748b" }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <Tooltip />
-                  <Line
-                    type="monotone"
-                    dataKey="bookings"
-                    stroke="#2563eb"
-                    strokeWidth={3}
-                    dot={{ r: 3, fill: "#2563eb" }}
-                  />
-                </LineChart>
-              </ResponsiveContainer>
-            </div>
+          <div className="mt-4 h-52 min-w-0 sm:h-56">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart
+                data={monthlyAnalytics}
+                margin={{ top: 8, right: 8, left: -24, bottom: 0 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="#e2e8f0"
+                />
+                <XAxis
+                  dataKey="month"
+                  tick={{ fontSize: 9, fill: "#64748b" }}
+                  axisLine={false}
+                  tickLine={false}
+                  interval={0}
+                />
+                <YAxis
+                  tick={{ fontSize: 9, fill: "#64748b" }}
+                  axisLine={false}
+                  tickLine={false}
+                  allowDecimals={false}
+                  domain={[0, "dataMax + 1"]}
+                />
+                <Tooltip
+                  cursor={{ stroke: "#bfdbfe", strokeWidth: 1 }}
+                  contentStyle={{
+                    borderRadius: "10px",
+                    border: "1px solid #e2e8f0",
+                    fontSize: "12px",
+                  }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="bookings"
+                  stroke="#2563eb"
+                  strokeWidth={3}
+                  dot={{ r: 3, fill: "#2563eb" }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
           </div>
         </section>
 

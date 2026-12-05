@@ -244,7 +244,7 @@ export default async function Home() {
                     size={15}
                     className="text-blue-300"
                   />
-                  Find Your Perfect Rental
+                  
                 </div>
 
                 {/* Dynamic Heading */}
